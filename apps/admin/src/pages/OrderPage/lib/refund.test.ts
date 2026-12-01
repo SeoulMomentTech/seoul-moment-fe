@@ -173,6 +173,20 @@ describe("canWithdrawCancelRequest", () => {
     ).toBe(false);
   });
 
+  it("환불이 완료됐으면 철회할 수 없다", () => {
+    expect(
+      canWithdrawCancelRequest(
+        state({
+          cancellation: requested,
+          refund: refund({
+            status: "COMPLETED",
+            completedAt: "2026-11-25T07:00:00Z",
+          }),
+        }),
+      ),
+    ).toBe(false);
+  });
+
   it("접수가 없으면 막는다", () => {
     expect(canWithdrawCancelRequest(state())).toBe(false);
   });
