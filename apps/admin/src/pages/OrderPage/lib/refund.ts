@@ -34,9 +34,11 @@ export const canRetryInvoiceAdjustment = ({ invoiceAdjustment }: RefundState) =>
   invoiceAdjustment?.adjustStatus === "FAILED" ||
   invoiceAdjustment?.adjustStatus === "PENDING";
 
-/** 취소 접수 철회. 끝나지 않은 환불(자동 환불 포함)이 있으면 서버가 409 로 막는다 */
+/**
+ * 취소 접수 철회. 환불이 하나도 없을 때만 된다.
+ * 끝나지 않은 환불(자동 환불 포함)은 서버가 409 로 막고, 완료된 환불은 돈이 이미 나가 철회할 의미가 없다.
+ */
 export const canWithdrawCancelRequest = ({
   cancellation,
   refund,
-}: RefundState) =>
-  cancellation.requestedAt !== null && !isUnfinishedRefund(refund);
+}: RefundState) => cancellation.requestedAt !== null && refund === null;
