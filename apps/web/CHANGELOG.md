@@ -2,6 +2,16 @@
 
 All notable changes to `@seoul-moment/web` are documented here.
 
+## 1.5.1 — 2026-12-02
+
+### Fixes
+
+- Send phone numbers to SMS verification APIs without the plus sign (`2f7f573d`)
+
+### Other
+
+- Update @line/liff to 2.32.0 (`48a8ba66`)
+
 ## 1.5.0 — 2026-12-02
 
 ### Features
