@@ -36,17 +36,20 @@ export const stripHtml = (value: string) =>
 
 export const TAIWAN_DIAL_CODE = "+886";
 
+/** API 로 보내는 국가번호. 서버는 `+` 없이 숫자만 받는다 (예: `886912345678`) */
+const DIAL_CODE_DIGITS = TAIWAN_DIAL_CODE.replace(/\D/g, "");
+
 /**
- * 사용자가 입력한 대만 로컬 번호를 +886 국제 표기로 정규화한다.
- * 비숫자 문자를 제거하고 선행 886/0을 떼어낸 뒤 +886을 결합한다.
- * 예) "0912345678" -> "+886912345678"
+ * 사용자가 입력한 로컬 번호를 서버가 받는 국제 표기(`+` 없음)로 정규화한다.
+ * 비숫자 문자를 제거하고 선행 국가번호/0을 떼어낸 뒤 국가번호를 결합한다.
+ * 예) "0912345678" -> "886912345678"
  */
 export const toTaiwanPhoneNumber = (input: string): string => {
   const digits = input
     .replace(/\D/g, "")
-    .replace(/^886/, "")
+    .replace(new RegExp(`^${DIAL_CODE_DIGITS}`), "")
     .replace(/^0+/, "");
-  return `${TAIWAN_DIAL_CODE}${digits}`;
+  return `${DIAL_CODE_DIGITS}${digits}`;
 };
 
 const throttleFetchMutex = new Mutex();
