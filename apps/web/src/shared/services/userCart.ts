@@ -1,3 +1,5 @@
+import { languageMap } from "@/i18n/const";
+
 import type { CommonRes, PublicLanguageCode } from "./";
 import { api } from "./";
 
@@ -68,7 +70,22 @@ export interface UserCartBrandGroup {
   productAmount: number;
 }
 
-export interface GetUserCartRes {
+/**
+ * 국제배송비 지원 할인. 상품 합계 구간에 따라 할인액이 정해지고 합계에서 1회 차감된다.
+ * 장바구니 조회와 주문서 미리보기가 같은 필드를 내려준다.
+ */
+export interface UserInternationalDiscount {
+  /** 국제배송비 지원 할인액(NT$). 기능이 꺼져 있으면 0 */
+  internationalDiscount: number;
+  /** 다음 할인 구간의 상품 합계 기준(NT$). 기능이 꺼져 있거나 마지막 구간이면 null */
+  nextDiscountThreshold?: number | null;
+  /** 다음 구간에서 받는 할인액(NT$). 없으면 null */
+  nextDiscountAmount?: number | null;
+  /** 다음 할인 구간까지 남은 금액(NT$). 다음 구간이 없으면 0 */
+  amountToNextDiscount: number;
+}
+
+export interface GetUserCartRes extends UserInternationalDiscount {
   /** 브랜드별 묶음은 표시용이다. 배송비는 브랜드와 무관하게 주문 1건당 1회다 */
   brandGroups: UserCartBrandGroup[];
   /** 상품 금액 합 (구매 가능 라인만) */
@@ -93,6 +110,27 @@ export const getUserCart = ({ languageCode }: PublicLanguageCode) =>
       searchParams: {
         languageCode,
       },
+    })
+    .json<CommonRes<GetUserCartRes>>();
+
+export interface PostUserCartPreviewReq extends PublicLanguageCode {
+  /** 체크한 장바구니 라인 ID (1~100개). 빈 배열은 400 이라 고른 것이 없으면 부르지 않는다 */
+  cartItemIds: number[];
+}
+
+/**
+ * @description 장바구니 금액 미리보기 (체크한 상품만). 응답은 장바구니 조회와 같은 모양이고
+ * 고른 라인만 담긴다. 배송비는 본섬 기준 예상값이다. DB 를 변경하지 않는다.
+ */
+export const postUserCartPreview = ({
+  cartItemIds,
+  languageCode,
+}: PostUserCartPreviewReq) =>
+  api
+    .post("user/cart/preview", {
+      json: { cartItemIds },
+      // beforeRequest 훅은 GET 의 languageCode 쿼리만 Accept-language 로 옮긴다
+      headers: { "Accept-language": languageMap[languageCode] ?? "ko" },
     })
     .json<CommonRes<GetUserCartRes>>();
 

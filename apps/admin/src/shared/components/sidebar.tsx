@@ -11,6 +11,8 @@ import {
   BookOpenText,
   Ticket,
   Users,
+  ClipboardList,
+  Settings,
 } from "lucide-react";
 
 import { PATH } from "@shared/constants/route";
@@ -58,6 +60,17 @@ const menuItems: MenuItemConfig[] = [
     path: PATH.MEMBERS,
     label: "회원 관리",
     icon: <Users className="h-5 w-5" />,
+  },
+  {
+    id: "orders",
+    label: "주문 관리",
+    path: "",
+    icon: <ClipboardList className="h-5 w-5" />,
+    subItems: [
+      { id: "orders", label: "주문 목록", path: PATH.ORDERS },
+      { id: "shipments", label: "통관·물류", path: PATH.SHIPMENTS },
+      { id: "refunds", label: "취소/환불 내역", path: PATH.REFUNDS },
+    ],
   },
   //{
   //  id: "users",
@@ -145,9 +158,30 @@ const menuItems: MenuItemConfig[] = [
     path: PATH.PROMOTION,
     icon: <Ticket className="h-5 w-5" />,
   },
+  {
+    id: "settings",
+    label: "설정",
+    path: "",
+    icon: <Settings className="h-5 w-5" />,
+    subItems: [
+      {
+        id: "shipping-policy",
+        label: "배송비 정책",
+        path: PATH.SHIPPING_POLICY,
+      },
+      { id: "user-roles", label: "관리자 권한", path: PATH.ADMIN_ROLES },
+    ],
+  },
 ];
 
-const defaultExpandedMenus: MenuItem[] = ["users", "products", "brand", "news"];
+const defaultExpandedMenus: MenuItem[] = [
+  "orders",
+  "users",
+  "products",
+  "brand",
+  "news",
+  "settings",
+];
 
 export default function Sidebar({
   isMobileMenuOpen,

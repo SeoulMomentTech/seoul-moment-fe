@@ -1,6 +1,6 @@
 {
   "name": "@seoul-moment/web",
-  "version": "1.4.3",
+  "version": "1.5.2",
   "private": true,
   "scripts": {
     "build": "next build",
@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "catalog:stable",
-    "@line/liff": "^2.30.0",
+    "@line/liff": "^2.32.0",
     "@radix-ui/react-accordion": "catalog:stable",
     "@radix-ui/react-dialog": "catalog:stable",
     "@radix-ui/react-dropdown-menu": "catalog:stable",

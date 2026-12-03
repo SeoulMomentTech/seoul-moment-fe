@@ -2,6 +2,28 @@
 
 All notable changes to `@seoul-moment/admin` are documented here.
 
+## 0.5.0 — 2026-12-02
+
+### Features
+
+- Add admin signup approval flow (`7a042ac6`)
+- Add the admin role settings page (`8f5d88bc`)
+- Allow deleting a shipment bundle from its drawer (`8be163be`)
+- Group order, shipment, and refund pages under one order menu (`23319b54`)
+- Add the cancel/refund history page (`567a6b07`)
+- Add shipment management page and unify drawer form controls (`4ca088ff`)
+- Enable delivery, refund, and event history tabs in the order drawer (`58d5c14b`)
+- Add shipment, refund, and order fulfillment admin API services (`d3cda565`)
+- Add shipping policy settings with international discount switch (`33b3d2b3`)
+- Add order and purchase management page (`6813b622`)
+- Add order, shipping policy, and member admin API services (`bf2355c9`)
+
+### Fixes
+
+- Hide cancel-request withdraw button once a refund exists (`0e9edc22`)
+- Match Switch state styles to Radix data-state attributes (`b51a317c`)
+- Let Button asChild style the child itself so the whole button is clickable (`7d8fba52`)
+
 ## 0.4.1 — 2026-10-20
 
 ### Fixes
