@@ -2,6 +2,12 @@
 
 All notable changes to `@seoul-moment/web` are documented here.
 
+## 1.5.2 — 2026-12-03
+
+### Fixes
+
+- Stop find-password fields overflowing on narrow screens (`14eddd50`)
+
 ## 1.5.1 — 2026-12-02
 
 ### Fixes
