@@ -52,7 +52,7 @@ export function OrderStockShortage({
   return (
     <div
       className={cn(
-        "border-danger/40 bg-danger/5 text-body-4 grid gap-1 rounded-[4px] border p-4",
+        "border-danger/40 bg-danger/5 text-body-4 grid gap-1 rounded-sm border p-4",
         className,
       )}
       role="alert"

@@ -26,4 +26,4 @@ export const SECTION_OPTIONS: Array<{ label: string; value: SectionType }> = [
 
 export const FORM_INPUT_CLASS = "border-black/20 bg-white";
 export const FORM_TEXTAREA_CLASS =
-  "min-h-[88px] resize-none border-black/20 bg-white";
+  "min-h-22 resize-none border-black/20 bg-white";

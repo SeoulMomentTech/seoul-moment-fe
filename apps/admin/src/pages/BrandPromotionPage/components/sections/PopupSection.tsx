@@ -140,7 +140,7 @@ export function PopupSection({
                 type="button"
               >
                 <span
-                  className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${popup.isActive ? "left-[22px]" : "left-0.5"}`}
+                  className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${popup.isActive ? "left-5.5" : "left-0.5"}`}
                 />
               </button>
             </div>
@@ -190,7 +190,7 @@ export function PopupSection({
                       </div>
                       <FieldLabel>설명</FieldLabel>
                       <Textarea
-                        className={`${FORM_TEXTAREA_CLASS} min-h-[96px]`}
+                        className={`${FORM_TEXTAREA_CLASS} min-h-24`}
                         onChange={(event) =>
                           onChange(index, {
                             ...popup,

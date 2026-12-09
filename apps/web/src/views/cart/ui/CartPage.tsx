@@ -15,7 +15,7 @@ function CartSkeleton() {
       <Skeleton className="h-12 w-full" />
       {Array.from({ length: 3 }).map((_, index) => (
         <div
-          className="flex gap-4 border-b border-black/[0.06] py-5"
+          className="border-black/6 flex gap-4 border-b py-5"
           key={`cart-skeleton-${index + 1}`}
         >
           <Skeleton className="size-30 max-sm:size-25 shrink-0" />

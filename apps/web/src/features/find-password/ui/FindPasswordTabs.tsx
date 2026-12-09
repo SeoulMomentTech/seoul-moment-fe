@@ -29,13 +29,13 @@ export function FindPasswordTabs({
     >
       <TabsList className="h-auto w-full rounded-none bg-transparent p-0">
         <TabsTrigger
-          className="text-body-2 flex-1 rounded-none px-0 pb-[20px] pt-[12px]"
+          className="text-body-2 flex-1 rounded-none px-0 pb-5 pt-3"
           value="email"
         >
           {t("email")}
         </TabsTrigger>
         <TabsTrigger
-          className="text-body-2 flex-1 rounded-none px-0 pb-[20px] pt-[12px]"
+          className="text-body-2 flex-1 rounded-none px-0 pb-5 pt-3"
           value="phone"
         >
           {t("mobile_number")}

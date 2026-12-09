@@ -20,12 +20,12 @@ interface SlideButtonConfig {
 
 const SLIDE_BUTTON: Record<SlideButtonType, SlideButtonConfig> = {
   prev: {
-    position: "left-[14px] top-[40%]",
+    position: "left-3.5 top-[40%]",
     Icon: ChevronLeft,
     move: (swiper) => swiper.slidePrev(),
   },
   next: {
-    position: "right-[14px] top-[40%]",
+    position: "right-3.5 top-[40%]",
     Icon: ChevronRight,
     move: (swiper) => swiper.slideNext(),
   },
@@ -45,7 +45,7 @@ const SlideButton = ({ type, disabled, className }: SlideButtonProps) => {
     <Button
       className={cn(
         "z-2 absolute max-sm:hidden",
-        "h-[32px] w-[32px] rounded-full border border-white/20 bg-white p-0 shadow-sm",
+        "h-8 w-8 rounded-full border border-white/20 bg-white p-0 shadow-sm",
         "hover:bg-white",
         "disabled:cursor-not-allowed disabled:bg-white disabled:opacity-40",
         position,

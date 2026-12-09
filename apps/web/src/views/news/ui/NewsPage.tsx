@@ -26,19 +26,15 @@ function NewsPageSkeleton() {
   return (
     <section
       className={cn(
-        "mx-auto mt-[106px] flex h-[480px] w-[1280px] gap-[40px]",
-        "max-sm:h-auto max-sm:w-full max-sm:flex-col max-sm:gap-[50px]",
-        "max-sm:mt-[56px]",
+        "mt-26.5 h-120 w-7xl mx-auto flex gap-10",
+        "max-sm:gap-12.5 max-sm:h-auto max-sm:w-full max-sm:flex-col",
+        "max-sm:mt-14",
       )}
     >
-      <Skeleton
-        className={cn("h-[480px] w-[738px]", "max-sm:h-[600px] max-sm:w-full")}
-      />
-      <div
-        className={cn("flex flex-1 flex-col gap-[20px]", "max-sm:px-[20px]")}
-      >
+      <Skeleton className={cn("h-120 w-184.5", "max-sm:h-150 max-sm:w-full")} />
+      <div className={cn("flex flex-1 flex-col gap-5", "max-sm:px-5")}>
         {["a", "b", "c", "d"].map((key) => (
-          <Skeleton className="h-[90px] w-full" key={`news-skeleton-${key}`} />
+          <Skeleton className="h-22.5 w-full" key={`news-skeleton-${key}`} />
         ))}
       </div>
     </section>

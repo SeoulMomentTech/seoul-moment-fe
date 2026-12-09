@@ -5,7 +5,7 @@ import { Link } from "@/i18n/navigation";
 export function IconNic() {
   return (
     <SectionWithLabel
-      className="mt-[60px] w-full gap-[14px] px-[40px] pb-[50px]"
+      className="mt-15 pb-12.5 w-full gap-3.5 px-10"
       label={
         <div className="flex w-full items-center justify-between">
           <h2 className="text-body-1">
@@ -18,7 +18,7 @@ export function IconNic() {
       }
     >
       <div>
-        <div className="flex min-h-[600px] w-full">
+        <div className="min-h-150 flex w-full">
           <div className="flex-1 bg-gray-300" />
           <div className="flex-1 bg-gray-300" />
           <div className="flex-1 bg-gray-300" />

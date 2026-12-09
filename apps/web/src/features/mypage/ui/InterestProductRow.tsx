@@ -36,12 +36,12 @@ export function InterestProductRow({
   return (
     <Link
       className={cn(
-        "flex items-center gap-[10px] py-[16px] transition-colors hover:bg-black/[0.02]",
+        "hover:bg-black/2 flex items-center gap-2.5 py-4 transition-colors",
         className,
       )}
       href={`/product/${data.productItemId}`}
     >
-      <figure className="size-[80px] shrink-0 overflow-hidden bg-black/5">
+      <figure className="size-20 shrink-0 overflow-hidden bg-black/5">
         <Image
           alt={data.productName}
           className="h-full w-full object-cover"
@@ -51,8 +51,8 @@ export function InterestProductRow({
           width={80}
         />
       </figure>
-      <div className="flex min-w-0 flex-1 flex-col gap-[16px]">
-        <div className="flex min-w-0 flex-col gap-[10px]">
+      <div className="flex min-w-0 flex-1 flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-2.5">
           <span className="text-body-5 font-semibold text-black">
             {data.brandName}
           </span>

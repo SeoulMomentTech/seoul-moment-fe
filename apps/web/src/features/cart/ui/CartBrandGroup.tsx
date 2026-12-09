@@ -70,7 +70,7 @@ export function CartBrandGroupSection({
         {group.brandProfileImage && (
           <BaseImage
             alt=""
-            className="size-7 shrink-0 rounded-full border border-black/[0.08] object-cover"
+            className="border-black/8 size-7 shrink-0 rounded-full border object-cover"
             height={56}
             src={group.brandProfileImage}
             unoptimized

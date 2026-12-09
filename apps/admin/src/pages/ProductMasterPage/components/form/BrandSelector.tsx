@@ -34,7 +34,7 @@ export const BrandSelector = ({
         <SelectTrigger className={error ? "border-red-500" : ""}>
           <SelectValue placeholder="브랜드 선택" />
         </SelectTrigger>
-        <SelectContent className="max-h-[300px] bg-white">
+        <SelectContent className="max-h-75 bg-white">
           {brands?.map((brand) => (
             <SelectItem key={brand.id} value={brand.id.toString()}>
               {brand.nameList.find((n) => n.languageCode === "ko")?.name ||

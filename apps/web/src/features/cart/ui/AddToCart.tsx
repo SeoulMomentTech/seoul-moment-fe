@@ -131,7 +131,7 @@ export function AddToCart({ product, likeSlot }: AddToCartProps) {
     <div className="flex items-center gap-2">
       {likeSlot}
       <Button
-        className="h-12 flex-1 rounded-[4px] px-5 font-semibold"
+        className="h-12 flex-1 rounded-sm px-5 font-semibold"
         disabled={disabled || draft.isSoldOut}
         onClick={handlers.onAddToCart}
         type="button"
@@ -140,7 +140,7 @@ export function AddToCart({ product, likeSlot }: AddToCartProps) {
         {draft.isSoldOut ? t("sold_out") : t("add_to_cart")}
       </Button>
       <Button
-        className="h-12 flex-1 rounded-[4px] px-5 font-semibold"
+        className="h-12 flex-1 rounded-sm px-5 font-semibold"
         disabled={disabled || draft.isSoldOut}
         onClick={handlers.onBuyNow}
         type="button"

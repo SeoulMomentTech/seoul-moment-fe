@@ -27,11 +27,11 @@ export default function PartnerCard({
   return (
     <Card
       className={cn(
-        "group/card h-[365px] flex-1 justify-between gap-5",
-        "max-sm:h-[390px] max-sm:w-full",
+        "group/card h-91.25 flex-1 justify-between gap-5",
+        "max-sm:h-97.5 max-sm:w-full",
         className,
       )}
-      contentWrapperClassName="gap-[20px]"
+      contentWrapperClassName="gap-5"
       extraInfo={
         <a
           className={cn(
@@ -54,7 +54,7 @@ export default function PartnerCard({
         // overflow-clip이 없으면 hover 확대분이 카드 밖으로 삐져나온다.
         <div
           className={cn(
-            "h-60 w-full overflow-clip bg-slate-300 max-sm:h-[220px]",
+            "max-sm:h-55 h-60 w-full overflow-clip bg-slate-300",
             imageClassName,
           )}
         >

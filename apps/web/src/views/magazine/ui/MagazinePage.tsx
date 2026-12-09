@@ -9,25 +9,25 @@ import { NewsList } from "@widgets/news-list";
 
 export function MagazinePage() {
   return (
-    <section className={cn("mx-auto w-[1280px] pt-[56px]", "max-sm:w-full")}>
+    <section className={cn("w-7xl mx-auto pt-14", "max-sm:w-full")}>
       <MagazineFeatured />
       <LookbookSection />
       <SectionWithLabel
-        className={cn("py-[100px]", "max-sm:px-[20px] max-sm:py-[50px]")}
+        className={cn("py-25", "max-sm:py-12.5 max-sm:px-5")}
         label={
           <div
             className={cn(
-              "mb-[30px] flex w-full items-end justify-between",
-              "max-sm:mb-[20px]",
+              "mb-7.5 flex w-full items-end justify-between",
+              "max-sm:mb-5",
             )}
           >
-            <h3 className={cn("text-[32px]", "max-sm:text-[20px]")}>
+            <h3 className={cn("text-title-2", "max-sm:text-title-4")}>
               <b>NEWS & Article</b>
             </h3>
             <Link
               className={cn(
-                "text-[14px] hover:underline",
-                "max-sm:text-[13px]",
+                "text-body-3 hover:underline",
+                "max-sm:text-body-4",
               )}
               href="/"
             >

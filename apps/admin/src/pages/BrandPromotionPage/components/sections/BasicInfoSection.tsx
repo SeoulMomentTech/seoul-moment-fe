@@ -50,7 +50,10 @@ export function BasicInfoSection({
           }
           value={values.promotionId ? String(values.promotionId) : undefined}
         >
-          <SelectTrigger className="h-[48px] rounded-[10px] border-black/15 bg-white text-left" disabled={isPromotionLoading || promotionOptions.length === 0}>
+          <SelectTrigger
+            className="h-12 rounded-[10px] border-black/15 bg-white text-left"
+            disabled={isPromotionLoading || promotionOptions.length === 0}
+          >
             <SelectValue
               placeholder={
                 isPromotionLoading ? "프로모션 불러오는 중..." : "프로모션 선택"
@@ -81,7 +84,7 @@ export function BasicInfoSection({
           }
           value={values.brandId ? String(values.brandId) : undefined}
         >
-          <SelectTrigger className="h-[48px] rounded-[10px] border-black/15 bg-white text-left">
+          <SelectTrigger className="h-12 rounded-[10px] border-black/15 bg-white text-left">
             <SelectValue
               placeholder={
                 isBrandLoading ? "브랜드 불러오는 중..." : "브랜드 선택"
@@ -113,7 +116,7 @@ export function BasicInfoSection({
           type="button"
         >
           <span
-            className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${values.isActive ? "left-[22px]" : "left-0.5"}`}
+            className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${values.isActive ? "left-5.5" : "left-0.5"}`}
           />
         </button>
       </div>
@@ -130,7 +133,7 @@ export function BasicInfoSection({
                 설명 <span className="text-black">*</span>
               </FieldLabel>
               <Textarea
-                className="min-h-[120px] resize-none border-black/20 bg-white"
+                className="min-h-30 resize-none border-black/20 bg-white"
                 onChange={(event) =>
                   onChange({
                     ...values,

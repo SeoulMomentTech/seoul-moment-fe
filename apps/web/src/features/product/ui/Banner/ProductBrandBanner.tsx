@@ -45,13 +45,13 @@ export default function ProductBrandBanner({ id }: ProductBrandBannerProps) {
     <div
       className={cn(
         "mb-10 flex gap-10",
-        "max-sm:min-h-[400px] max-sm:flex-col max-sm:gap-5",
+        "max-sm:min-h-100 max-sm:flex-col max-sm:gap-5",
       )}
     >
       <div
         className={cn(
-          "h-[300px] w-[522px] bg-slate-300",
-          "max-sm:h-[207px] max-sm:w-full",
+          "h-75 w-130.5 bg-slate-300",
+          "max-sm:h-51.75 max-sm:w-full",
         )}
       >
         <Image
@@ -103,7 +103,7 @@ export default function ProductBrandBanner({ id }: ProductBrandBannerProps) {
           <Button
             className={cn(
               "w-fit",
-              "max-sm:text-body-3 max-sm:h-[38px] max-sm:w-full",
+              "max-sm:text-body-3 max-sm:h-9.5 max-sm:w-full",
             )}
             variant="outline"
           >
@@ -122,28 +122,28 @@ const BannerSkeleton = () => {
     <div
       className={cn(
         "mb-10 flex gap-10",
-        "max-sm:min-h-[400px] max-sm:flex-col max-sm:gap-5",
+        "max-sm:min-h-100 max-sm:flex-col max-sm:gap-5",
       )}
     >
       <div
         className={cn(
-          "h-[300px] min-w-[522px] bg-slate-300",
-          "max-sm:h-[207px] max-sm:min-w-full max-sm:max-w-full",
+          "h-75 min-w-130.5 bg-slate-300",
+          "max-sm:h-51.75 max-sm:min-w-full max-sm:max-w-full",
         )}
       />
       <div className="flex w-full flex-col gap-5">
         <div
           className={cn(
-            "h-10 w-[500px] bg-slate-300",
-            "max-sm:h-[30px] max-sm:w-full",
+            "w-125 h-10 bg-slate-300",
+            "max-sm:h-7.5 max-sm:w-full",
           )}
         />
         <div className={cn("flex flex-col gap-10", "max-sm:gap-5")}>
-          <div className="h-[17.5px] w-[500px] bg-slate-300 max-sm:w-full" />
+          <div className="w-125 h-[17.5px] bg-slate-300 max-sm:w-full" />
           <Button
             className={cn(
               "w-fit",
-              "max-sm:text-body-3 max-sm:h-[38px] max-sm:w-full",
+              "max-sm:text-body-3 max-sm:h-9.5 max-sm:w-full",
             )}
             variant="outline"
           >

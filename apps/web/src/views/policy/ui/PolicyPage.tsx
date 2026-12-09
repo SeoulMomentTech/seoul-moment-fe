@@ -5,8 +5,8 @@ export function PolicyPage() {
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-[820px] px-[40px] pb-[100px] pt-[60px]",
-        "max-sm:px-[20px] max-sm:pb-[50px] max-sm:pt-[40px]",
+        "max-w-205 pb-25 pt-15 mx-auto w-full px-10",
+        "max-sm:pb-12.5 max-sm:px-5 max-sm:pt-10",
       )}
     >
       <PrivacyPolicyContent />

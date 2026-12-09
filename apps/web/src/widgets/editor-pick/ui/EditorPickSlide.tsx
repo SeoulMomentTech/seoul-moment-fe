@@ -30,16 +30,16 @@ export default function EditorPickSlide({ items }: EditorPickSlideProps) {
           <StyleCard
             author={item.writer}
             category={item.newsCategoryName}
-            className="h-auto min-h-[321px] max-sm:h-[257px]"
+            className="min-h-80.25 max-sm:h-64.25 h-auto"
             date={item.createDate}
-            imageClassName="min-h-[200px] max-sm:h-[142px] max-sm:min-h-[142px]"
+            imageClassName="min-h-50 max-sm:h-35.5 max-sm:min-h-35.5"
             imageUrl={item.homeImage}
             subTitle={item.content}
             title={item.title}
           />
         </Link>
       )}
-      slideClassName="max-sm:first:pl-[20px]"
+      slideClassName="max-sm:first:pl-5"
       swiperClassName="editor-pick-swiper"
     />
   );

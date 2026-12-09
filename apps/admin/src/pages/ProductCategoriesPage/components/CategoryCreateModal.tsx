@@ -81,7 +81,7 @@ export function CategoryCreateModal({
           <div className="space-y-2">
             <Label htmlFor="categoryNameKo">카테고리 이름(한국어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               disabled={isSubmitting}
               id="categoryNameKo"
               placeholder="예: 전자기기"

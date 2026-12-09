@@ -24,7 +24,11 @@ import {
   useOptionValueModal,
   useUpdateAdminProductItemMutation,
 } from "../../hooks";
-import type { OptionValueBadge, ProductFormValues, VariantForm } from "../../types";
+import type {
+  OptionValueBadge,
+  ProductFormValues,
+  VariantForm,
+} from "../../types";
 import {
   createEmptyVariant,
   createInitialValues,
@@ -51,20 +55,20 @@ const buildInitialValues = (
   variants:
     detail.variantList.length > 0
       ? detail.variantList.map((variant) => {
-        const badges: OptionValueBadge[] = variant.optionValueList.map(
-          (value) => ({
-            id: value.id,
-            label: value.value,
-          }),
-        );
+          const badges: OptionValueBadge[] = variant.optionValueList.map(
+            (value) => ({
+              id: value.id,
+              label: value.value,
+            }),
+          );
 
-        return {
-          sku: variant.sku,
-          stockQuantity: String(variant.stockQuantity),
-          optionValueIds: badges.map((badge) => badge.id).join(", "),
-          optionValueBadgeList: badges,
-        };
-      })
+          return {
+            sku: variant.sku,
+            stockQuantity: String(variant.stockQuantity),
+            optionValueIds: badges.map((badge) => badge.id).join(", "),
+            optionValueBadgeList: badges,
+          };
+        })
       : [createEmptyVariant()],
 });
 
@@ -74,10 +78,13 @@ export default function ProductEditForm({
   const navigate = useNavigate();
   const initializedRef = useRef(false);
 
-  const { data: detailResponse, isLoading, isError } =
-    useAdminProductItemDetailQuery(productItemId, {
-      toastOnError: "상품 아이템을 불러오지 못했습니다.",
-    });
+  const {
+    data: detailResponse,
+    isLoading,
+    isError,
+  } = useAdminProductItemDetailQuery(productItemId, {
+    toastOnError: "상품 아이템을 불러오지 못했습니다.",
+  });
   const detail = detailResponse?.data;
 
   const { mutateAsync: updateProductItem, isPending } =
@@ -303,11 +310,11 @@ export default function ProductEditForm({
         />
 
         <div className="flex justify-end gap-3">
-          <Button className="w-[140px]" disabled={isPending} type="submit">
+          <Button className="w-35" disabled={isPending} type="submit">
             {isPending ? "저장 중..." : "저장"}
           </Button>
           <Button
-            className="w-[140px]"
+            className="w-35"
             disabled={isPending}
             onClick={() => navigate(PATH.PRODUCTS)}
             type="button"

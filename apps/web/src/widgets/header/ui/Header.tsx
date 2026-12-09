@@ -40,10 +40,10 @@ const ShareModal = lazy(() =>
 
 const styleMap = {
   deskTop: {
-    menu: "text-[14px] pt-[20px] pb-[20px]",
+    menu: "text-body-3 pt-5 pb-5",
   },
   mobile: {
-    menu: "text-[14px] flex justify-between h-[42px] items-center",
+    menu: "text-body-3 flex justify-between h-10.5 items-center",
   },
 };
 
@@ -59,11 +59,11 @@ function Desktop() {
   return (
     <div
       className={cn(
-        "mx-auto flex h-full w-full max-w-[1280px] items-center justify-between",
+        "mx-auto flex h-full w-full max-w-7xl items-center justify-between",
         "max-sm:hidden",
       )}
     >
-      <div className="flex items-center gap-[40px]">
+      <div className="flex items-center gap-10">
         <Link className="h-full" href="/" prefetch={ENABLE_HEADER_PREFETCH}>
           <Image
             alt=""
@@ -75,7 +75,7 @@ function Desktop() {
           />
         </Link>
         <nav aria-label="Primary">
-          <ul className="flex gap-[40px]">
+          <ul className="flex gap-10">
             <li>
               <Link
                 className={cn(
@@ -103,8 +103,8 @@ function Desktop() {
           </ul>
         </nav>
       </div>
-      <nav aria-label="Secondary" className="items-center-safe flex gap-[40px]">
-        <ul className="flex items-center gap-[40px]">
+      <nav aria-label="Secondary" className="items-center-safe flex gap-10">
+        <ul className="flex items-center gap-10">
           <li>
             <Link
               className={cn(
@@ -148,7 +148,7 @@ function Desktop() {
               <CartButton />
             </li>
           )}
-          <li className="text-body-3 h-full py-[20px]">
+          <li className="text-body-3 h-full py-5">
             <LanguageSupport />
           </li>
           <li>
@@ -182,7 +182,7 @@ function Mobile() {
         "h-full w-full max-sm:flex max-sm:items-center max-sm:justify-between",
       )}
     >
-      <div className="flex items-center gap-[10px]">
+      <div className="flex items-center gap-2.5">
         <Sheet onOpenChange={(isOpen) => setIsOpen(isOpen)} open={isOpen}>
           <SheetTrigger asChild>
             <button className="cursor-pointer" type="button">
@@ -191,10 +191,10 @@ function Mobile() {
           </SheetTrigger>
           <SheetContent
             animate={false}
-            className={cn("sm:max-w-screen flex w-full px-[20px]")}
+            className={cn("sm:max-w-screen flex w-full px-5")}
             side="left"
           >
-            <SheetHeader className="ml-[34px] flex min-h-[55px] justify-center px-0 py-0">
+            <SheetHeader className="ml-8.5 min-h-13.75 flex justify-center px-0 py-0">
               <Image alt="" height={24} src="/logo.png" width={133} />
               <SheetTitle className="sr-only" />
               <SheetDescription className="sr-only" />
@@ -284,7 +284,7 @@ function Mobile() {
                   )}
                 </ul>
               </nav>
-              <div className="flex items-center pb-[33px]">
+              <div className="pb-8.25 flex items-center">
                 {Object.entries(localeLabels).map(
                   ([code, label], index, array) => (
                     <Fragment key={code}>
@@ -305,7 +305,7 @@ function Mobile() {
           <Image alt="" height={16} preload src="/logo.png" width={133} />
         </Link>
       </div>
-      <div className="flex items-center gap-[18px]">
+      <div className="gap-4.5 flex items-center">
         <CartButton iconSize={20} />
         {hasHydrated &&
           (isAuthenticated ? (
@@ -344,7 +344,7 @@ export function Header() {
     <>
       <header
         className={cn(
-          "h-[56px] w-screen min-w-[1280px] bg-white px-[20px]",
+          "min-w-7xl h-14 w-screen bg-white px-5",
           "border-b border-b-black/5",
           "z-11 fixed left-0 top-0",
           "flex items-center",

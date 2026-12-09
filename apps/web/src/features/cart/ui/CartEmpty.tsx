@@ -34,7 +34,7 @@ export function CartEmpty() {
         <p className="text-body-3 text-neutral -mt-1.5 max-w-[34ch]">
           {t("cart_empty_description")}
         </p>
-        <Button asChild className="h-12 rounded-[4px] px-6 max-sm:w-full">
+        <Button asChild className="h-12 rounded-sm px-6 max-sm:w-full">
           <Link href="/product">{t("view_popular_products")}</Link>
         </Button>
       </div>

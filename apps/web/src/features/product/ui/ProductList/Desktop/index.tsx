@@ -35,12 +35,10 @@ export default function DeskTop({
 
   return (
     <>
-      <div
-        className={cn("flex flex-col gap-[40px] pb-[100px]", "max-sm:hidden")}
-      >
+      <div className={cn("pb-25 flex flex-col gap-10", "max-sm:hidden")}>
         <Flex
           className={cn(
-            "border-b border-black/10 max-sm:border-t max-sm:pl-[20px]",
+            "border-b border-black/10 max-sm:border-t max-sm:pl-5",
             "max-sm:hidden",
           )}
           justify="space-between"
@@ -49,7 +47,7 @@ export default function DeskTop({
             defaultValue="all"
             value={filter.categoryId?.toString() ?? "all"}
           >
-            <TabsList className="flex h-[50px] items-center gap-[30px] max-sm:h-[40px]">
+            <TabsList className="h-12.5 gap-7.5 flex items-center max-sm:h-10">
               <TabsTrigger
                 className="text-body-1"
                 onClick={handleUpdateFilter({ categoryId: null })}
@@ -70,15 +68,13 @@ export default function DeskTop({
             </TabsList>
           </Tabs>
           <SearchBar
-            className="h-[42px] w-[278px]"
+            className="h-10.5 w-69.5"
             defaultValue={filter.search ?? ""}
             key={filter.search ?? "search-bar"}
             onSearch={handleSearch}
           />
         </Flex>
-        <div
-          className={cn("flex gap-[20px]", "max-sm:flex-col max-sm:gap-[12px]")}
-        >
+        <div className={cn("flex gap-5", "max-sm:flex-col max-sm:gap-3")}>
           <BrandFilterSidebar
             currentBrandId={filter.brandId}
             handleUpdateFilter={handleUpdateFilter}

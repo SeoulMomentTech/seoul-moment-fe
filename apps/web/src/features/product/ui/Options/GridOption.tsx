@@ -14,13 +14,13 @@ export function GridOption({
   handleSelectOption,
 }: GridOptionProps) {
   return (
-    <div className="flex gap-[10px]">
+    <div className="flex gap-2.5">
       {options.map((option) => {
         const selected = selectedOptionIds.includes(option.optionId);
 
         return (
           <Button
-            className={cn("h-[46px] flex-1", selected && "bg-black text-white")}
+            className={cn("h-11.5 flex-1", selected && "bg-black text-white")}
             key={`${option.value}-${option.optionId}`}
             onClick={() => handleSelectOption(option.optionId)}
             size="sm"

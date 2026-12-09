@@ -137,7 +137,7 @@ export function SignupForm() {
 
   return (
     <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
-      <VStack className="w-full pt-[64px]" gap={16}>
+      <VStack className="w-full pt-16" gap={16}>
         <Input
           className="max-sm:h-12"
           placeholder={t("enter_email")}
@@ -169,7 +169,7 @@ export function SignupForm() {
             />
             <Button
               className={cn(
-                "text-body-3 h-[58.5px] shrink-0 rounded-[4px] py-[16px] font-semibold text-white",
+                "text-body-3 h-[58.5px] shrink-0 rounded-sm py-4 font-semibold text-white",
                 "max-sm:h-12 max-sm:py-0",
               )}
               disabled={isResendDisabled}
@@ -181,7 +181,7 @@ export function SignupForm() {
             {isCodeSent && (
               <Button
                 className={cn(
-                  "text-body-3 h-[58.5px] shrink-0 rounded-[4px] py-[16px] font-semibold text-white",
+                  "text-body-3 h-[58.5px] shrink-0 rounded-sm py-4 font-semibold text-white",
                   "max-sm:h-12 max-sm:py-0",
                 )}
                 disabled={
@@ -254,11 +254,11 @@ export function SignupForm() {
         termsOfService={termsOfService}
       />
 
-      <div className="w-full pt-[30px]">
+      <div className="pt-7.5 w-full">
         <button
           className={cn(
-            "flex w-full cursor-pointer items-center justify-center rounded-[4px]",
-            "bg-black px-[20px] py-[16px] font-semibold text-white",
+            "flex w-full cursor-pointer items-center justify-center rounded-sm",
+            "bg-black px-5 py-4 font-semibold text-white",
             "disabled:cursor-not-allowed disabled:bg-black/10 disabled:text-black/40",
             "max-md:h-12",
           )}

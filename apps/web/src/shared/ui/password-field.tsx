@@ -26,14 +26,14 @@ export function PasswordField({
     <VStack className="w-full" gap={16}>
       <div className="relative w-full">
         <Input
-          className={cn("pr-[36px] max-sm:h-12", className)}
+          className={cn("pr-9 max-sm:h-12", className)}
           type={visible ? "text" : "password"}
           value={value}
           {...props}
         />
         <button
           aria-label={visible ? "hide password" : "show password"}
-          className="absolute right-[12px] top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-black/40"
+          className="absolute right-3 top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-black/40"
           onClick={() => setVisible((prev) => !prev)}
           tabIndex={-1}
           type="button"

@@ -21,7 +21,7 @@ export function EmptyRecent({ className }: EmptyRecentProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-4 px-6 py-[60px] text-center",
+        "py-15 flex flex-col items-center justify-center gap-4 px-6 text-center",
         className,
       )}
     >

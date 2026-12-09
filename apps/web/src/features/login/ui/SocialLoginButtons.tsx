@@ -44,7 +44,7 @@ interface LinkPromptState {
 }
 
 const SOCIAL_BUTTON_CLASS = cn(
-  "flex h-12 w-full cursor-pointer items-center gap-[4px] rounded-[4px] border border-black/20 bg-white px-[20px] py-[12px]",
+  "flex h-12 w-full cursor-pointer items-center gap-1 rounded-sm border border-black/20 bg-white px-5 py-3",
   "relative",
   "disabled:cursor-not-allowed disabled:opacity-60",
 );
@@ -240,7 +240,7 @@ export function SocialLoginButtons() {
 
   return (
     <>
-      <VStack className="w-full pt-[38px] max-md:pt-[120px]" gap={8}>
+      <VStack className="pt-9.5 max-md:pt-30 w-full" gap={8}>
         <Button
           className={SOCIAL_BUTTON_CLASS}
           disabled={isBusy}
@@ -250,7 +250,7 @@ export function SocialLoginButtons() {
         >
           <Image
             alt=""
-            className="absolute left-[20px]"
+            className="absolute left-5"
             height={24}
             src="/login/google.svg"
             width={24}
@@ -270,7 +270,7 @@ export function SocialLoginButtons() {
           >
             <Image
               alt=""
-              className="absolute left-[20px]"
+              className="absolute left-5"
               height={24}
               src="/login/line.png"
               width={24}

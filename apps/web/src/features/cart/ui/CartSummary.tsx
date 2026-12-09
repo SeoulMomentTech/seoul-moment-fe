@@ -124,7 +124,7 @@ export function CartSummary({
       {/* 모바일은 하단 고정 바(CartBar)가 같은 CTA 를 들고 있다 — 두 번 그리지 않는다 */}
       <div className="max-sm:hidden">
         {orderHref ? (
-          <Button asChild className="h-12 w-full rounded-[4px] px-0">
+          <Button asChild className="h-12 w-full rounded-sm px-0">
             <Link
               className="flex w-full items-center justify-center"
               href={orderHref}
@@ -136,7 +136,7 @@ export function CartSummary({
           <>
             <Button
               aria-describedby="cart-order-hint"
-              className="h-12 w-full rounded-[4px]"
+              className="h-12 w-full rounded-sm"
               disabled
               type="button"
             >

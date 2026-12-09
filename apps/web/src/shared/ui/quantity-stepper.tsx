@@ -40,13 +40,13 @@ export function QuantityStepper({
   const canIncrease = !disabled && (max == null || value < max);
 
   const hitArea =
-    "after:absolute after:left-1/2 after:top-1/2 after:h-[44px] after:w-[40px] after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']";
+    "after:absolute after:left-1/2 after:top-1/2 after:h-11 after:w-10 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']";
 
   return (
     <div
       aria-label={label ? `${t("quantity")} - ${label}` : t("quantity")}
       className={cn(
-        "flex w-[86px] items-center gap-[8px] rounded-[4px] border border-black/20 bg-white p-[8px]",
+        "w-21.5 flex items-center gap-2 rounded-sm border border-black/20 bg-white p-2",
         disabled && "opacity-50",
         className,
       )}
@@ -55,7 +55,7 @@ export function QuantityStepper({
       <button
         aria-label={t("decrease_quantity")}
         className={cn(
-          "text-neutral relative flex cursor-pointer items-center p-[2px]",
+          "text-neutral relative flex cursor-pointer items-center p-0.5",
           hitArea,
           !canDecrease && "cursor-not-allowed text-black/20",
         )}
@@ -76,7 +76,7 @@ export function QuantityStepper({
       <button
         aria-label={t("increase_quantity")}
         className={cn(
-          "text-neutral relative flex cursor-pointer items-center p-[2px]",
+          "text-neutral relative flex cursor-pointer items-center p-0.5",
           hitArea,
           !canIncrease && "cursor-not-allowed text-black/20",
         )}

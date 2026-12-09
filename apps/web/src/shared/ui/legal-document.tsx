@@ -15,7 +15,7 @@ export function LegalDocument({
   children,
 }: PropsWithChildren<{ title: string }>) {
   return (
-    <VStack className="w-full pt-[40px]" gap={32}>
+    <VStack className="w-full pt-10" gap={32}>
       <h1 className="text-title-4 text-foreground w-full font-semibold leading-snug">
         {title}
       </h1>

@@ -35,11 +35,11 @@ export default async function NowOnSale() {
 function NowOnSaleSkeleton() {
   return (
     <SectionWithLabel
-      className={cn("w-7xl pt-[100px]", "max-sm:w-full max-sm:pt-[50px]")}
+      className={cn("w-7xl pt-25", "max-sm:pt-12.5 max-sm:w-full")}
       label={
         <div
           className={cn(
-            "mb-[30px] flex w-full items-end justify-between",
+            "mb-7.5 flex w-full items-end justify-between",
             "max-sm:mb-5 max-sm:px-5",
           )}
         >
@@ -57,12 +57,12 @@ function NowOnSaleSkeleton() {
       >
         {["1", "2", "3", "4"].map((key) => (
           <div className="flex flex-col gap-2.5" key={`skeleton-${key}`}>
-            <Skeleton className={cn("h-[305px] w-[305px]", "max-sm:size-52")} />
+            <Skeleton className={cn("h-76.25 w-76.25", "max-sm:size-52")} />
             <div className="flex flex-col gap-2">
-              <Skeleton className="h-5 w-[120px]" />
-              <Skeleton className="h-[18px] w-[200px]" />
+              <Skeleton className="w-30 h-5" />
+              <Skeleton className="h-4.5 w-50" />
             </div>
-            <Skeleton className="h-[18px] w-[100px]" />
+            <Skeleton className="h-4.5 w-25" />
           </div>
         ))}
       </div>

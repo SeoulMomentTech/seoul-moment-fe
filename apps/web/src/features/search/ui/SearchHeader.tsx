@@ -14,7 +14,7 @@ interface SearchHeaderProps {
 }
 
 const styleMap = {
-  menu: "text-[14px] pt-[20px] pb-[20px] transition-all hover:border-b hover:border-b-black hover:font-semibold",
+  menu: "text-body-3 pt-5 pb-5 transition-all hover:border-b hover:border-b-black hover:font-semibold",
 };
 
 function SearchHeader({ handleClose }: SearchHeaderProps) {
@@ -22,10 +22,10 @@ function SearchHeader({ handleClose }: SearchHeaderProps) {
     <div className="max-sm:hidden">
       <div
         className={cn(
-          "relative mx-auto flex h-full w-full max-w-[1280px] items-center justify-between",
+          "relative mx-auto flex h-full w-full max-w-7xl items-center justify-between",
         )}
       >
-        <div className="flex items-center gap-[40px]">
+        <div className="flex items-center gap-10">
           <Link className="h-full" href="/" onClick={handleClose}>
             <Image
               alt=""
@@ -35,7 +35,7 @@ function SearchHeader({ handleClose }: SearchHeaderProps) {
               width={200}
             />
           </Link>
-          <ul className="flex gap-[40px]">
+          <ul className="flex gap-10">
             <li>
               <Link
                 className={styleMap.menu}
@@ -57,20 +57,20 @@ function SearchHeader({ handleClose }: SearchHeaderProps) {
   </li>*/}
           </ul>
         </div>
-        <div className="items-center-safe flex gap-[40px]">
+        <div className="items-center-safe flex gap-10">
           <div>
             <Button
-              className="h-[32px] min-w-[100px] justify-start px-[10px]"
+              className="min-w-25 h-8 justify-start px-2.5"
               variant="outline"
             >
-              <SearchIcon className="mr-[10px]" height={16} width={16} />
-              <div className="mr-[4px] flex aspect-square w-[20px] items-center justify-center rounded-[5px] bg-black/20">
+              <SearchIcon className="mr-2.5" height={16} width={16} />
+              <div className="mr-1 flex aspect-square w-5 items-center justify-center rounded-[5px] bg-black/20">
                 <span className="text-foreground text-body-5">/</span>
               </div>
               <span className="text-body-3">를 눌러 검색하세요</span>
             </Button>
           </div>
-          <ul className="flex items-center gap-[40px]">
+          <ul className="flex items-center gap-10">
             <li>
               <Link
                 className={styleMap.menu}
@@ -89,7 +89,7 @@ function SearchHeader({ handleClose }: SearchHeaderProps) {
                 Contact
               </Link>
             </li>
-            <li className="h-[56px] py-[20px] text-[14px]">
+            <li className="text-body-3 h-14 py-5">
               <LanguageSupport />
             </li>
           </ul>

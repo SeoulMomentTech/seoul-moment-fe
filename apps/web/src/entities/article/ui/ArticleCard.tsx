@@ -34,17 +34,17 @@ export default function ArticleCard({
   return (
     <Card
       className={cn(
-        "min-h-[500px] flex-1",
-        "max-sm:min-h-[413px] max-sm:w-full",
+        "min-h-125 flex-1",
+        "max-sm:min-h-103.25 max-sm:w-full",
         className,
       )}
-      contentWrapperClassName="gap-[20px] max-sm:gap-[30px]"
+      contentWrapperClassName="gap-5 max-sm:gap-7.5"
       extraInfo={<AuthorWithDate author={author} date={date} />}
       image={
-        <figure className={cn("h-[400px] w-full", "max-sm:h-[300px]")}>
+        <figure className={cn("h-100 w-full", "max-sm:h-75")}>
           <BaseImage
             alt=""
-            className={cn("h-[400px] object-cover", "max-sm:h-[300px]")}
+            className={cn("h-100 object-cover", "max-sm:h-75")}
             height={400}
             onError={() => {
               if (imgSrc !== DEFAULT_IMAGE_SRC) {

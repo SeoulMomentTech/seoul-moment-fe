@@ -78,18 +78,18 @@ export const FilterSheet = ({
     <Sheet onOpenChange={(isOpen) => handleIsOpen(isOpen)} open={isOpen}>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
-        className="max-w-screen flex h-full w-full gap-0 pb-[180px]"
+        className="max-w-screen pb-45 flex h-full w-full gap-0"
         hideClose
         side="top"
       >
-        <SheetHeader className="flex pb-[30px] pt-[20px] text-center">
+        <SheetHeader className="pb-7.5 flex pt-5 text-center">
           <span className="font-semibold">{t("select_filter")}</span>
           <SheetTitle className="sr-only" />
           <SheetDescription className="sr-only" />
         </SheetHeader>
         <div className="flex h-full flex-col">
-          <div className="border-b border-b-black/20 pb-[10px]">
-            <div className="flex justify-between px-[20px]">
+          <div className="border-b border-b-black/20 pb-2.5">
+            <div className="flex justify-between px-5">
               <span>{t("search_result")}</span>
               <Button
                 className="h-auto w-auto p-0"
@@ -102,7 +102,7 @@ export const FilterSheet = ({
             </div>
           </div>
           <div className="scrollbar-medium flex h-full flex-col justify-between overflow-auto">
-            <div className="px-[20px] py-[10px]">
+            <div className="px-5 py-2.5">
               {typeof content === "function"
                 ? content(filter, (filter) => {
                     handleFilter(filter);
@@ -112,7 +112,7 @@ export const FilterSheet = ({
           </div>
           <FixedBox
             className={cn(
-              "flex justify-center gap-[8px] px-[20px] py-[16px]",
+              "flex justify-center gap-2 px-5 py-4",
               "border-t border-t-black/20",
             )}
             direction="bottom"

@@ -34,7 +34,7 @@ export function PromotionList({ promise }: PromotionListProps) {
   if (isEmpty) return null;
 
   return (
-    <section className="w-7xl mx-auto overflow-hidden bg-white pt-[140px] max-sm:w-auto max-sm:pt-[50px]">
+    <section className="w-7xl pt-35 max-sm:pt-12.5 mx-auto overflow-hidden bg-white max-sm:w-auto">
       <div className="w-7xl relative mx-auto max-sm:w-full">
         <div className="group relative max-sm:px-5">
           <Swiper
@@ -56,7 +56,7 @@ export function PromotionList({ promise }: PromotionListProps) {
                 key={`promotion-${promotion.promotionId}-${id}`}
               >
                 <Link
-                  className="group/item block w-[305px] max-sm:w-full"
+                  className="group/item w-76.25 block max-sm:w-full"
                   href={`/promotion/${promotion.promotionId}`}
                   prefetch
                 >
@@ -87,7 +87,7 @@ export function PromotionList({ promise }: PromotionListProps) {
           <button
             aria-label="Previous slide"
             className={cn(
-              "absolute left-[10px] top-[152px] z-10 -translate-y-1/2",
+              "top-38 absolute left-2.5 z-10 -translate-y-1/2",
               "flex h-8 w-8 items-center justify-center rounded-full border border-black/20 bg-white",
               "shadow-[0_0_4px_rgba(0,0,0,0.16)] transition-opacity",
               "hover:bg-gray-50 max-sm:hidden",
@@ -100,7 +100,7 @@ export function PromotionList({ promise }: PromotionListProps) {
           <button
             aria-label="Next slide"
             className={cn(
-              "absolute right-[10px] top-[152px] z-10 -translate-y-1/2",
+              "top-38 absolute right-2.5 z-10 -translate-y-1/2",
               "flex h-8 w-8 items-center justify-center rounded-full border border-black/20 bg-white",
               "shadow-[0_0_4px_rgba(0,0,0,0.16)] transition-opacity",
               "hover:bg-gray-50 max-sm:hidden",
@@ -118,12 +118,12 @@ export function PromotionList({ promise }: PromotionListProps) {
 
 export function PromotionListSkeleton() {
   return (
-    <section className="bg-white py-[140px] max-sm:py-[50px]">
+    <section className="py-35 max-sm:py-12.5 bg-white">
       <div className="w-7xl mx-auto px-5 max-sm:w-full max-sm:px-5">
         <div className="flex gap-5 overflow-hidden">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
-              className="flex w-[305px] shrink-0 flex-col gap-5 max-sm:w-[calc(100vw-60px)]"
+              className="w-76.25 flex shrink-0 flex-col gap-5 max-sm:w-[calc(100vw-60px)]"
               key={`promotion-skeleton-${i + 1}`}
             >
               <Skeleton className="aspect-square w-full" />

@@ -40,13 +40,13 @@ export function InterestBrandCard({ data, className }: InterestBrandCardProps) {
   return (
     <article
       className={cn(
-        "flex flex-col gap-[30px] border border-black/10 px-[20px] py-[24px]",
+        "gap-7.5 flex flex-col border border-black/10 px-5 py-6",
         "max-sm:border-x-0 max-sm:border-t-0 max-sm:px-0",
         className,
       )}
     >
-      <header className="flex items-center justify-between gap-[20px]">
-        <Link className="flex min-w-0 items-center gap-[10px]" href={brandHref}>
+      <header className="flex items-center justify-between gap-5">
+        <Link className="flex min-w-0 items-center gap-2.5" href={brandHref}>
           <Avatar className="size-10 border border-black/10">
             <AvatarFallback className="text-body-3 font-semibold">
               {data.englishBrandName.charAt(0).toUpperCase()}
@@ -56,7 +56,7 @@ export function InterestBrandCard({ data, className }: InterestBrandCardProps) {
             <span className="text-body-3 sm:text-body-2 flex items-center gap-1 truncate font-semibold text-black">
               {data.englishBrandName}
               <ChevronRight
-                className="size-[14px] shrink-0 text-black/40 sm:hidden"
+                className="size-3.5 shrink-0 text-black/40 sm:hidden"
                 strokeWidth={1.5}
               />
             </span>
@@ -83,14 +83,14 @@ export function InterestBrandCard({ data, className }: InterestBrandCardProps) {
         </button>
       </header>
 
-      <div className="scrollbar-hide flex gap-[8px] max-sm:overflow-x-auto">
+      <div className="scrollbar-hide flex gap-2 max-sm:overflow-x-auto">
         {products.map((product) => (
           <Link
-            className="flex w-[100px] shrink-0 flex-col gap-[10px]"
+            className="w-25 flex shrink-0 flex-col gap-2.5"
             href={`/product/${product.productItemId}`}
             key={product.productItemId}
           >
-            <figure className="size-[100px] overflow-hidden bg-black/5">
+            <figure className="size-25 overflow-hidden bg-black/5">
               <Image
                 alt={product.productName}
                 className="h-full w-full object-cover"
@@ -111,14 +111,14 @@ export function InterestBrandCard({ data, className }: InterestBrandCardProps) {
         {Array.from({ length: emptySlots }).map((_, i) => (
           <div
             aria-hidden
-            className="size-[100px] shrink-0 bg-black/5"
+            className="size-25 shrink-0 bg-black/5"
             key={`empty-${i + 1}`}
           />
         ))}
       </div>
 
       <Link
-        className="text-body-3 flex w-full items-center justify-center gap-1 rounded-[4px] border border-black/20 bg-white px-[16px] py-[12px] font-semibold text-black max-sm:hidden"
+        className="text-body-3 flex w-full items-center justify-center gap-1 rounded-sm border border-black/20 bg-white px-4 py-3 font-semibold text-black max-sm:hidden"
         href={brandHref}
       >
         {t("brand_more")}

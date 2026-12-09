@@ -26,11 +26,11 @@ export function Article({ promise }: ArticleProps) {
 
   return (
     <SectionWithLabel
-      className="w-7xl pt-[100px] max-sm:w-full max-sm:px-5 max-sm:py-[50px]"
+      className="w-7xl pt-25 max-sm:py-12.5 max-sm:w-full max-sm:px-5"
       label={
         <div
           className={cn(
-            "mb-[30px] flex w-full items-end justify-between",
+            "mb-7.5 flex w-full items-end justify-between",
             "max-sm:mb-5",
           )}
         >
@@ -57,7 +57,7 @@ export function ArticleContents({ data }: ArticleContentsProps) {
     <>
       {isEmpty ? (
         <Empty
-          className="h-[360px] w-full max-sm:h-60"
+          className="h-90 w-full max-sm:h-60"
           description={t("no_article_found")}
           icon={
             <FileTextIcon
@@ -81,11 +81,11 @@ export function ArticleContents({ data }: ArticleContentsProps) {
 export function ArticleSkeleton() {
   return (
     <SectionWithLabel
-      className="w-7xl pt-[100px] max-sm:w-full max-sm:px-5"
+      className="w-7xl pt-25 max-sm:w-full max-sm:px-5"
       label={
         <div
           className={cn(
-            "mb-[30px] flex w-full items-end justify-between",
+            "mb-7.5 flex w-full items-end justify-between",
             "max-sm:mb-5",
           )}
         >
@@ -114,22 +114,18 @@ function ArticleCardSkeleton({ isMobile }: ArticleCardSkeletonProps) {
   return (
     <div
       className={cn(
-        "flex h-[500px] w-[625px] flex-col gap-4",
-        "max-sm:h-[403px] max-sm:w-full",
-        isMobile && "h-[403px] w-full",
+        "h-125 w-156.25 flex flex-col gap-4",
+        "max-sm:h-100.75 max-sm:w-full",
+        isMobile && "h-100.75 w-full",
       )}
     >
       <Skeleton
-        className={cn("h-[460px] w-full", "max-sm:h-80", isMobile && "h-80")}
+        className={cn("h-115 w-full", "max-sm:h-80", isMobile && "h-80")}
       />
-      <Skeleton
-        className={cn("h-[22px] w-[320px]", "max-sm:h-5 max-sm:w-60")}
-      />
-      <Skeleton
-        className={cn("h-4 w-[420px]", "max-sm:h-3.5 max-sm:w-[260px]")}
-      />
+      <Skeleton className={cn("h-5.5 w-[320px]", "max-sm:h-5 max-sm:w-60")} />
+      <Skeleton className={cn("w-105 h-4", "max-sm:w-65 max-sm:h-3.5")} />
       <div className="flex gap-3">
-        <Skeleton className="h-3.5 w-[120px]" />
+        <Skeleton className="w-30 h-3.5" />
       </div>
     </div>
   );

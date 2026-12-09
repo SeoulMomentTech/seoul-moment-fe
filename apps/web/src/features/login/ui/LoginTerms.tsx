@@ -10,7 +10,7 @@ export function LoginTerms() {
   const t = useTranslations();
 
   return (
-    <VStack className="w-full pt-[20px]" gap={10}>
+    <VStack className="w-full pt-5" gap={10}>
       <p
         className={cn(
           "text-body-3 w-full text-center leading-none text-black/80",

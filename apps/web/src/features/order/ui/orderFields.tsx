@@ -55,7 +55,7 @@ export function ReadOnlyValue({
   return (
     <p
       className={cn(
-        "text-body-3 flex h-12 items-center rounded-[4px] border border-black/20 bg-black/5 px-3",
+        "text-body-3 flex h-12 items-center rounded-sm border border-black/20 bg-black/5 px-3",
         className,
       )}
     >

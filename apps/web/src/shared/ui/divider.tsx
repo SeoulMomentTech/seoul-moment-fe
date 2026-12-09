@@ -6,8 +6,6 @@ interface DividerProps {
 
 export default function Divider({ className }: DividerProps) {
   return (
-    <span
-      className={cn("mx-[10px] hidden h-[8px] w-px max-sm:block", className)}
-    />
+    <span className={cn("mx-2.5 hidden h-2 w-px max-sm:block", className)} />
   );
 }

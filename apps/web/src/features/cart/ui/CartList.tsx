@@ -112,7 +112,7 @@ export function CartList() {
           }
         />
         <Button
-          className="h-11 rounded-[4px] px-6"
+          className="h-11 rounded-sm px-6"
           onClick={() => void refetch()}
           type="button"
           variant="outline"

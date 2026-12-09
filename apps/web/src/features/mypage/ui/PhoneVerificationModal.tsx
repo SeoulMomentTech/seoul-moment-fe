@@ -95,7 +95,7 @@ export function PhoneVerificationModal({
         aria-describedby={undefined}
         className={cn(
           "gap-0 border-0 bg-white p-0 shadow-[0px_2px_10px_rgba(0,0,0,0.04)]",
-          "sm:w-[444px] sm:max-w-[444px] sm:rounded-[8px]",
+          "sm:w-111 sm:max-w-111 sm:rounded-lg",
           "max-sm:left-0 max-sm:top-0 max-sm:h-screen max-sm:w-screen",
           "max-sm:max-w-full max-sm:translate-x-0 max-sm:translate-y-0",
           "max-sm:rounded-none",
@@ -112,14 +112,14 @@ export function PhoneVerificationModal({
           <header
             className={cn(
               "relative w-full",
-              "sm:pr-[24px] sm:pt-[24px]",
-              "max-sm:h-14 max-sm:border-b max-sm:border-black/10 max-sm:px-[20px]",
+              "sm:pr-6 sm:pt-6",
+              "max-sm:h-14 max-sm:border-b max-sm:border-black/10 max-sm:px-5",
             )}
           >
             <DialogClose
               aria-label={t("back")}
               className={cn(
-                "absolute left-[20px] top-1/2 -translate-y-1/2 cursor-pointer outline-none",
+                "absolute left-5 top-1/2 -translate-y-1/2 cursor-pointer outline-none",
                 "sm:hidden",
               )}
             >
@@ -127,7 +127,7 @@ export function PhoneVerificationModal({
             </DialogClose>
 
             <div className="flex h-full w-full items-center sm:hidden">
-              <p className="text-body-2 text-foreground pl-[28px] font-semibold leading-none">
+              <p className="text-body-2 text-foreground pl-7 font-semibold leading-none">
                 {t("phone_verification")}
               </p>
             </div>
@@ -146,11 +146,11 @@ export function PhoneVerificationModal({
           <div
             className={cn(
               "flex w-full flex-col",
-              "sm:gap-[32px] sm:px-[24px] sm:pb-[40px] sm:pt-[8px]",
-              "max-sm:flex-1 max-sm:gap-[32px] max-sm:px-[20px] max-sm:pb-[20px] max-sm:pt-[50px]",
+              "sm:gap-8 sm:px-6 sm:pb-10 sm:pt-2",
+              "max-sm:pt-12.5 max-sm:flex-1 max-sm:gap-8 max-sm:px-5 max-sm:pb-5",
             )}
           >
-            <div className="flex w-full flex-col gap-[20px]">
+            <div className="flex w-full flex-col gap-5">
               <DialogTitle
                 className={cn(
                   "text-foreground w-full text-center font-semibold leading-none",
@@ -175,8 +175,8 @@ export function PhoneVerificationModal({
                   <HStack
                     align="center"
                     className={cn(
-                      "h-[58.5px] flex-1 rounded-[4px] border border-black/20 bg-white",
-                      "px-[12px] py-[16px]",
+                      "h-[58.5px] flex-1 rounded-sm border border-black/20 bg-white",
+                      "px-3 py-4",
                       "focus-within:border-foreground",
                       isVerified && "bg-black/5",
                     )}
@@ -201,7 +201,7 @@ export function PhoneVerificationModal({
                     />
                   </HStack>
                   <Button
-                    className="h-[58.5px] shrink-0 rounded-[4px] py-[16px] font-semibold"
+                    className="h-[58.5px] shrink-0 rounded-sm py-4 font-semibold"
                     disabled={isSendDisabled}
                     onClick={() => onSendCode(phone)}
                     type="button"
@@ -221,8 +221,8 @@ export function PhoneVerificationModal({
                   <HStack
                     align="center"
                     className={cn(
-                      "h-[58.5px] flex-1 rounded-[4px] border border-black/20 bg-white",
-                      "px-[12px] py-[16px]",
+                      "h-[58.5px] flex-1 rounded-sm border border-black/20 bg-white",
+                      "px-3 py-4",
                       "focus-within:border-foreground",
                     )}
                     gap={8}
@@ -247,7 +247,7 @@ export function PhoneVerificationModal({
                     )}
                   </HStack>
                   <Button
-                    className="h-[58.5px] shrink-0 rounded-[4px] py-[16px] font-semibold"
+                    className="h-[58.5px] shrink-0 rounded-sm py-4 font-semibold"
                     disabled={isVerifyDisabled}
                     onClick={() => onVerifyCode(phone, code)}
                     type="button"

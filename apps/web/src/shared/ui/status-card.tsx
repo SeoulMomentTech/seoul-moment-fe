@@ -47,7 +47,7 @@ export function StatusCard({
   return (
     <section
       className={cn(
-        "mx-auto w-full max-w-[480px] overflow-hidden rounded-[8px] border border-black/10 bg-white",
+        "max-w-120 mx-auto w-full overflow-hidden rounded-lg border border-black/10 bg-white",
         className,
       )}
     >
@@ -93,7 +93,7 @@ export function StatusCard({
         <div
           className={cn(
             "flex gap-2 border-t border-black/5 px-8 py-4 max-sm:px-5",
-            "[&>*]:h-12 [&>*]:flex-1 [&>*]:rounded-[4px]",
+            "*:h-12 *:flex-1 *:rounded-sm",
           )}
         >
           {actions}
@@ -122,7 +122,7 @@ export interface StatusInfoRow {
 /** 라벨·값 정보 박스(결제 일시·수단·금액, 가상계좌 등) */
 export function StatusInfo({ rows }: { rows: ReadonlyArray<StatusInfoRow> }) {
   return (
-    <dl className="text-body-4 grid rounded-[8px] bg-black/[0.03] px-4 py-3">
+    <dl className="text-body-4 bg-black/3 grid rounded-lg px-4 py-3">
       {rows.map((row) => (
         <div
           className={cn(
@@ -144,7 +144,7 @@ export function StatusInfo({ rows }: { rows: ReadonlyArray<StatusInfoRow> }) {
 type NoticeTone = "neutral" | "warn" | "danger";
 
 const NOTICE_TONE: Record<NoticeTone, string> = {
-  neutral: "bg-black/[0.03] text-black/70",
+  neutral: "bg-black/3 text-black/70",
   warn: "bg-brand/10 text-[#b5541a]",
   danger: "bg-danger/10 text-black/80",
 };
@@ -162,7 +162,7 @@ export function StatusNotice({
       // 글자 크기는 cn 밖에 둔다 — tailwind-merge 기본 설정이 text-body-* 를 글자 색으로 보고
       // 톤의 text-* 색과 겹친다며 지운다
       className={`text-body-4 ${cn(
-        "rounded-[8px] px-4 py-3 text-left leading-relaxed",
+        "rounded-lg px-4 py-3 text-left leading-relaxed",
         NOTICE_TONE[tone],
       )}`}
       data-tone={tone}

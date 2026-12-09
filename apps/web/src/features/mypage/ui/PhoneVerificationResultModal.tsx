@@ -45,7 +45,7 @@ export function PhoneVerificationResultModal(
         aria-describedby={undefined}
         className={cn(
           "gap-0 border-0 bg-white p-0 shadow-[0px_2px_10px_rgba(0,0,0,0.04)]",
-          "sm:w-[320px] sm:max-w-[320px] sm:rounded-[8px]",
+          "sm:w-[320px] sm:max-w-[320px] sm:rounded-lg",
           "max-sm:left-0 max-sm:top-0 max-sm:h-screen max-sm:w-screen",
           "max-sm:max-w-full max-sm:translate-x-0 max-sm:translate-y-0",
           "max-sm:rounded-none",
@@ -63,15 +63,15 @@ export function PhoneVerificationResultModal(
         </DialogTitle>
 
         <div className="flex h-full w-full flex-col">
-          <header className="relative h-14 w-full border-b border-black/10 px-[20px] sm:hidden">
+          <header className="relative h-14 w-full border-b border-black/10 px-5 sm:hidden">
             <DialogClose
               aria-label={t("back")}
-              className="absolute left-[20px] top-1/2 -translate-y-1/2 cursor-pointer outline-none"
+              className="absolute left-5 top-1/2 -translate-y-1/2 cursor-pointer outline-none"
             >
               <ChevronLeftIcon size={24} />
             </DialogClose>
             <div className="flex h-full w-full items-center">
-              <p className="text-body-2 text-foreground pl-[28px] font-semibold leading-none">
+              <p className="text-body-2 text-foreground pl-7 font-semibold leading-none">
                 {t("phone_verification")}
               </p>
             </div>
@@ -80,17 +80,17 @@ export function PhoneVerificationResultModal(
           <div
             className={cn(
               "flex w-full flex-col items-center",
-              "sm:gap-[32px]",
+              "sm:gap-8",
               isSuccess
-                ? "sm:px-[24px] sm:pb-[24px] sm:pt-[32px]"
-                : "sm:px-[32px] sm:pb-[24px] sm:pt-[40px]",
-              "max-sm:flex-1 max-sm:gap-[80px] max-sm:px-[20px] max-sm:pt-[120px]",
+                ? "sm:px-6 sm:pb-6 sm:pt-8"
+                : "sm:px-8 sm:pb-6 sm:pt-10",
+              "max-sm:pt-30 max-sm:flex-1 max-sm:gap-20 max-sm:px-5",
             )}
           >
-            <div className="flex w-full flex-col items-center gap-[24px]">
+            <div className="flex w-full flex-col items-center gap-6">
               <div
                 className={cn(
-                  "flex size-[40px] items-center justify-center rounded-full",
+                  "flex size-10 items-center justify-center rounded-full",
                   isSuccess ? "bg-black/10" : "bg-danger/10",
                 )}
               >
@@ -112,7 +112,7 @@ export function PhoneVerificationResultModal(
                   {t("verify_completed")}
                 </p>
               ) : (
-                <p className="text-body-2 text-foreground w-full whitespace-pre-line text-center leading-[1.5]">
+                <p className="text-body-2 text-foreground w-full whitespace-pre-line text-center leading-normal">
                   {`${t("verify_failed")}\n${t("please_try_again")}`}
                 </p>
               )}
@@ -120,7 +120,7 @@ export function PhoneVerificationResultModal(
 
             {isSuccess ? (
               <Button
-                className="w-full rounded-[4px] py-[16px] font-semibold"
+                className="w-full rounded-sm py-4 font-semibold"
                 onClick={props.onContinue}
                 type="button"
               >
@@ -130,7 +130,7 @@ export function PhoneVerificationResultModal(
             ) : (
               <HStack align="center" className="w-full" gap={8}>
                 <Button
-                  className="flex-1 rounded-[4px] py-[16px] font-semibold"
+                  className="flex-1 rounded-sm py-4 font-semibold"
                   onClick={props.onCancel}
                   type="button"
                   variant="outline"
@@ -138,7 +138,7 @@ export function PhoneVerificationResultModal(
                   {t("cancel")}
                 </Button>
                 <Button
-                  className="flex-1 rounded-[4px] py-[16px] font-semibold"
+                  className="flex-1 rounded-sm py-4 font-semibold"
                   onClick={props.onRetry}
                   type="button"
                 >

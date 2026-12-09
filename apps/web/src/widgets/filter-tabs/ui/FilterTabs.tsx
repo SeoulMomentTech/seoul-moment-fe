@@ -15,7 +15,7 @@ export default function FilterTabs({
 }: FilterTabsProps) {
   const id = useId();
   return (
-    <div className="flex gap-[12px]">
+    <div className="flex gap-3">
       {options.map((option) => (
         <Chip
           active={option === value}

@@ -99,7 +99,7 @@ export function NewsCategoryFormModal({
           <div className="space-y-2">
             <Label htmlFor="newsCategoryNameKo">카테고리 이름(한국어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="newsCategoryNameKo"
               placeholder="예: 브랜드 뉴스"
               {...register("ko", { required: true })}
@@ -114,7 +114,7 @@ export function NewsCategoryFormModal({
           <div className="space-y-2">
             <Label htmlFor="newsCategoryNameEn">카테고리 이름(영어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="newsCategoryNameEn"
               placeholder="예: Brand News"
               {...register("en", { required: true })}
@@ -127,7 +127,7 @@ export function NewsCategoryFormModal({
           <div className="space-y-2">
             <Label htmlFor="newsCategoryNameZh">카테고리 이름(중국어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="newsCategoryNameZh"
               placeholder="예: 品牌新聞"
               {...register("zh", { required: true })}

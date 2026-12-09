@@ -99,7 +99,7 @@ export function OrderPaymentSection({
               />
               <span
                 className={cn(
-                  "text-body-5 rounded-[2px] px-1.5 py-1 font-semibold",
+                  "text-body-5 rounded-xs px-1.5 py-1 font-semibold",
                   option.markClassName,
                 )}
               >

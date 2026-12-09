@@ -23,7 +23,7 @@ export default function LineQR() {
           />
         </figure>
       </DialogTrigger>
-      <DialogContent className="max-w-[90vw] border-none bg-transparent p-0 shadow-none sm:max-w-[500px]">
+      <DialogContent className="sm:max-w-125 max-w-[90vw] border-none bg-transparent p-0 shadow-none">
         <DialogTitle className="sr-only">Line QR Code Enlarged</DialogTitle>
         <Flex
           align="center"

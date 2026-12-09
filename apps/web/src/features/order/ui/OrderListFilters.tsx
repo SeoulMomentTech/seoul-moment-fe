@@ -36,7 +36,7 @@ export function OrderListFilters({
     <div className="flex flex-wrap items-end justify-between gap-3 border-b border-black/10">
       <div
         aria-label={t("order_history")}
-        className="flex gap-5 sm:gap-[30px]"
+        className="sm:gap-7.5 flex gap-5"
         role="tablist"
       >
         {ORDER_LIST_FILTERS.map((filter) => (

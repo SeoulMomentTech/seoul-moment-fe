@@ -2,8 +2,6 @@ import { useEffect, type ChangeEvent, type FormEvent } from "react";
 
 import { useNavigate } from "react-router";
 
-
-
 import { PATH } from "@shared/constants/route";
 import type { CreateAdminProductItemRequest } from "@shared/services/products";
 import { stripImageDomain, uploadImageFile } from "@shared/utils/image";
@@ -219,11 +217,11 @@ export default function ProductAddForm() {
         />
 
         <div className="flex justify-end gap-3">
-          <Button className="w-[140px]" disabled={isPending} type="submit">
+          <Button className="w-35" disabled={isPending} type="submit">
             {isPending ? "저장 중..." : "저장"}
           </Button>
           <Button
-            className="w-[140px]"
+            className="w-35"
             disabled={isPending}
             onClick={() => navigate(PATH.PRODUCTS)}
             type="button"

@@ -12,7 +12,7 @@ export default function RefreshFilter({ onReset }: RefreshFilterProps) {
   const t = useTranslations();
   return (
     <Button
-      className="flex h-full items-center gap-[4px] p-0 hover:bg-transparent"
+      className="flex h-full items-center gap-1 p-0 hover:bg-transparent"
       onClick={onReset}
       size="sm"
       variant="ghost"

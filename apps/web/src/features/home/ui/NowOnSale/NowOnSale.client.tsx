@@ -25,11 +25,11 @@ export function NowOnSale({ promise }: NowOnSaleProps) {
 
   return (
     <SectionWithLabel
-      className={cn("w-7xl pt-[100px]", "max-sm:w-full max-sm:pt-[90px]")}
+      className={cn("w-7xl pt-25", "max-sm:pt-22.5 max-sm:w-full")}
       label={
         <div
           className={cn(
-            "mb-[30px] flex w-full items-end justify-between",
+            "mb-7.5 flex w-full items-end justify-between",
             "max-sm:mb-5 max-sm:px-5",
           )}
         >
@@ -55,7 +55,7 @@ export function NowOnSaleContents({ data }: NowOnSaleContentsProps) {
   if (isEmpty) {
     return (
       <Empty
-        className="h-[360px] w-full max-sm:h-60"
+        className="h-90 w-full max-sm:h-60"
         description={t("no_product_found")}
         icon={
           <PackageSearchIcon
@@ -72,13 +72,13 @@ export function NowOnSaleContents({ data }: NowOnSaleContentsProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-[60px]",
+        "gap-15 flex flex-col items-center",
         "max-sm:gap-10 max-sm:px-5",
       )}
     >
       <div
         className={cn(
-          "grid w-full grid-cols-6 gap-x-[22px] gap-y-10",
+          "gap-x-5.5 grid w-full grid-cols-6 gap-y-10",
           "max-sm:scrollbar-hide max-sm:grid-cols-2 max-sm:gap-5 max-sm:overflow-x-auto",
         )}
       >
@@ -91,7 +91,7 @@ export function NowOnSaleContents({ data }: NowOnSaleContentsProps) {
             <ProductCard
               data={product}
               hideExtraInfo
-              imageClassName="w-full h-[195px] max-sm:w-full max-sm:h-[150px]"
+              imageClassName="w-full h-48.75 max-sm:w-full max-sm:h-37.5"
             />
           </Link>
         ))}
@@ -99,7 +99,7 @@ export function NowOnSaleContents({ data }: NowOnSaleContentsProps) {
       <Link className="max-sm:w-full" href="/product">
         <Button
           className={cn(
-            "text-body-2 h-12 w-[116px] border-black/20 font-semibold",
+            "text-body-2 w-29 h-12 border-black/20 font-semibold",
             "max-sm:w-full",
           )}
           variant="outline"

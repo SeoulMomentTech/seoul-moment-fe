@@ -37,8 +37,8 @@ export function BrandOnlineEvent({
         <VStack
           align="center"
           className={cn(
-            "min-w-7xl mx-auto w-full pb-[50px] pt-[140px]",
-            "max-sm:min-w-full max-sm:pb-5 max-sm:pt-[50px]",
+            "min-w-7xl pb-12.5 pt-35 mx-auto w-full",
+            "max-sm:pt-12.5 max-sm:min-w-full max-sm:pb-5",
           )}
           gap={40}
         >

@@ -13,7 +13,7 @@ import { Button, Skeleton } from "@seoul-moment/ui";
 import { OrderListCard } from "./OrderListCard";
 
 /** 빈 상태·오류 영역 높이. 목록이 비어도 화면이 휑하지 않게 세로로 넉넉히 잡는다 */
-const EMPTY_CLASS = "py-[120px] max-sm:py-[80px]";
+const EMPTY_CLASS = "py-30 max-sm:py-20";
 
 const SKELETON_KEYS = ["order-1", "order-2", "order-3"];
 

@@ -45,7 +45,7 @@ export function MemberDetailRow({
   return (
     <div className="grid grid-cols-[92px_1fr] gap-3 px-5 py-2.5">
       <dt className="text-sm text-gray-500">{label}</dt>
-      <dd className={cn("break-words text-sm text-gray-900", className)}>
+      <dd className={cn("wrap-break-word text-sm text-gray-900", className)}>
         {children ?? <span className="text-gray-500">{EMPTY_VALUE}</span>}
       </dd>
     </div>

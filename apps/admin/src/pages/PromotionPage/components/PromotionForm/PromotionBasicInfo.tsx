@@ -4,9 +4,11 @@ import { Input, Label } from "@seoul-moment/ui";
 
 import type { PromotionFormValues } from "./usePromotionForm";
 
-
 export function PromotionBasicInfo() {
-  const { register, formState: { errors } } = useFormContext<PromotionFormValues>();
+  const {
+    register,
+    formState: { errors },
+  } = useFormContext<PromotionFormValues>();
 
   return (
     <div className="rounded-lg border border-gray-200 bg-white shadow-sm">
@@ -19,7 +21,7 @@ export function PromotionBasicInfo() {
             <Label>
               활성 상태 <span className="text-red-500">*</span>
             </Label>
-            <div className="flex h-[36px] items-center space-x-2">
+            <div className="flex h-9 items-center space-x-2">
               <input
                 className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                 id="isActive"

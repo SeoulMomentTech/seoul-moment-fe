@@ -27,16 +27,16 @@ export default function ShareModal({ open, onOpenChange }: ShareModalProps) {
   return (
     <Dialog onOpenChange={onOpenChange} open={isOpen}>
       <DialogTitle />
-      <DialogContent className="h-[308px] w-[325px] px-[40px] pb-[40px] pt-[32px]">
-        <div className="flex flex-col gap-[32px]">
+      <DialogContent className="h-77 w-81.25 px-10 pb-10 pt-8">
+        <div className="flex flex-col gap-8">
           <h2 className="text-title-4 text-center">{t("share")}</h2>
-          <div className="flex gap-x-[16px] gap-y-[24px]">
+          <div className="flex gap-x-4 gap-y-6">
             <button
-              className="flex cursor-pointer flex-col gap-[8px]"
+              className="flex cursor-pointer flex-col gap-2"
               onClick={handleCopyLink}
               type="button"
             >
-              <div className="flex h-[56px] w-[56px] items-center justify-center rounded-full border border-black/10">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-black/10">
                 <LinkIcon height={24} width={24} />
               </div>
               <span>{t("copy_link")}</span>

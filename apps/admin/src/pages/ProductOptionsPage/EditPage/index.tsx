@@ -222,7 +222,7 @@ function ProductOptionContents({ optionId }: ProductOptionContentsProps) {
                   옵션 이름({LANGUAGE_OPTIONS[index].label}) *
                 </Label>
                 <Input
-                  className="h-[40px] rounded-md bg-white"
+                  className="h-10 rounded-md bg-white"
                   disabled={isFormDisabled}
                   id={`optionName-${text.languageId}`}
                   name={`text.${index}.name`}
@@ -256,7 +256,7 @@ function ProductOptionContents({ optionId }: ProductOptionContentsProps) {
               취소
             </Button>
             <Button
-              className="w-[96px]"
+              className="w-24"
               disabled={isFormDisabled || !values.type}
               onClick={() => formik.handleSubmit()}
               type="button"

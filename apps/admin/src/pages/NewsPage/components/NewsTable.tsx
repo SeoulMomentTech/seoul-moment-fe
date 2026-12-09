@@ -79,7 +79,7 @@ export function NewsTable({
                   </p>
                 </TableCell>
                 <TableCell className="text-sm text-gray-600">
-                  <p className="max-w-[420px] truncate">
+                  <p className="max-w-105 truncate">
                     {koreanText?.content ?? "-"}
                   </p>
                 </TableCell>

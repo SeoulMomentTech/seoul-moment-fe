@@ -92,7 +92,7 @@ export function BrandPromotionForm({
 
   return (
     <div className="p-8 pt-24">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="max-w-300 mx-auto">
         <Button
           className="-ml-2 mb-4 gap-2 px-2"
           onClick={() => navigate(PATH.BRAND_PROMOTION)}
@@ -113,7 +113,7 @@ export function BrandPromotionForm({
 
             return (
               <button
-                className={`rounded-[12px] px-3 py-[10px] text-sm font-medium transition ${isActive ? "bg-white text-black shadow-sm" : "text-black/80"}`}
+                className={`rounded-xl px-3 py-2.5 text-sm font-medium transition ${isActive ? "bg-white text-black shadow-sm" : "text-black/80"}`}
                 key={tab.id}
                 onClick={() => form.setActiveTab(tab.id)}
                 type="button"
@@ -124,7 +124,7 @@ export function BrandPromotionForm({
           })}
         </div>
 
-        <div className="rounded-[16px] border border-black/10 bg-white px-5 py-5">
+        <div className="rounded-2xl border border-black/10 bg-white px-5 py-5">
           <BrandPromotionFormContent
             brandOptions={brandOptions}
             form={form}
@@ -136,7 +136,7 @@ export function BrandPromotionForm({
 
         <div className="mt-9 flex justify-end gap-2">
           <Button
-            className="h-[36px] rounded-[8px] px-4 text-sm"
+            className="h-9 rounded-lg px-4 text-sm"
             onClick={() => navigate(PATH.BRAND_PROMOTION)}
             size="sm"
             type="button"
@@ -145,7 +145,7 @@ export function BrandPromotionForm({
             취소
           </Button>
           <Button
-            className="h-[36px] rounded-[8px] px-4 text-sm"
+            className="h-9 rounded-lg px-4 text-sm"
             disabled={!onSubmit}
             isLoading={isLoading}
             onClick={handleSubmit}

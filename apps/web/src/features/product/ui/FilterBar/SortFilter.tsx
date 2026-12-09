@@ -33,7 +33,7 @@ export function SortFilter() {
       <DropdownMenuTrigger asChild>
         <Button
           className={cn(
-            "flex h-full gap-[4px] p-0 hover:bg-transparent",
+            "flex h-full gap-1 p-0 hover:bg-transparent",
             "max-sm:text-body-3",
           )}
           size="sm"
@@ -52,7 +52,7 @@ export function SortFilter() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        className="focus:ring-transparent! text-body-3 min-w-[66px] bg-white max-md:min-w-[120px]"
+        className="focus:ring-transparent! text-body-3 min-w-16.5 max-md:min-w-30 bg-white"
         side="bottom"
       >
         <DropdownMenuGroup>
@@ -69,14 +69,11 @@ export function SortFilter() {
 
 export function SortFilterSkeleton() {
   return (
-    <div className="flex items-center gap-[6px]">
+    <div className="flex items-center gap-1.5">
       <Skeleton
-        className={cn(
-          "h-[32px] w-[110px] rounded-[6px]",
-          "max-sm:h-[30px] max-sm:w-[88px]",
-        )}
+        className={cn("w-27.5 h-8 rounded-md", "max-sm:h-7.5 max-sm:w-22")}
       />
-      <Skeleton className="h-[16px] w-[16px] rounded-full" />
+      <Skeleton className="h-4 w-4 rounded-full" />
     </div>
   );
 }

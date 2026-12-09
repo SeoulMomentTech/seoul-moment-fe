@@ -133,7 +133,7 @@ export function MemberSummaryStrip({
         <div className="col-span-3 border-t border-gray-200 px-4 py-4 lg:col-span-1 lg:border-t-0 lg:px-6">
           <p className="text-xs text-gray-500">가입 경로</p>
 
-          <div className="mt-2 flex h-2 max-w-[360px] overflow-hidden rounded-full bg-gray-100">
+          <div className="max-w-90 mt-2 flex h-2 overflow-hidden rounded-full bg-gray-100">
             {providerTotal > 0 &&
               MEMBER_PROVIDERS.map((provider) => (
                 <div
@@ -146,7 +146,7 @@ export function MemberSummaryStrip({
               ))}
           </div>
 
-          <ul className="mt-2.5 flex max-w-[360px] flex-wrap gap-x-4 gap-y-1">
+          <ul className="max-w-90 mt-2.5 flex flex-wrap gap-x-4 gap-y-1">
             {MEMBER_PROVIDERS.map((provider) => {
               const count = summary.byProvider[provider];
               const share =

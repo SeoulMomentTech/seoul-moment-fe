@@ -19,8 +19,7 @@ interface InterestBrandTabProps {
   className?: string;
 }
 
-const GRID_CLASS =
-  "grid grid-cols-2 gap-[17px] max-sm:grid-cols-1 max-sm:gap-0";
+const GRID_CLASS = "grid grid-cols-2 gap-4.25 max-sm:grid-cols-1 max-sm:gap-0";
 
 export function InterestBrandTab({ className }: InterestBrandTabProps) {
   const t = useTranslations();
@@ -47,7 +46,7 @@ export function InterestBrandTab({ className }: InterestBrandTabProps) {
       <div className={cn(GRID_CLASS, className)}>
         {Array.from({ length: 2 }).map((_, i) => (
           <Skeleton
-            className="h-[300px] max-sm:h-[260px] max-sm:rounded-none"
+            className="h-75 max-sm:h-65 max-sm:rounded-none"
             key={`mypage-like-brand-skel-${i + 1}`}
           />
         ))}
@@ -58,7 +57,7 @@ export function InterestBrandTab({ className }: InterestBrandTabProps) {
   if (brands.length === 0) {
     return (
       <Empty
-        className="py-[60px]"
+        className="py-15"
         description={t("no_favorite_brands")}
         icon={<HeartIcon className="size-10 text-black/20" />}
       />
@@ -66,7 +65,7 @@ export function InterestBrandTab({ className }: InterestBrandTabProps) {
   }
 
   return (
-    <div className={cn("flex flex-col gap-[17px]", className)}>
+    <div className={cn("gap-4.25 flex flex-col", className)}>
       <div className={GRID_CLASS}>
         {brands.map((brand) => (
           <InterestBrandCard data={brand} key={brand.brandId} />
@@ -81,7 +80,7 @@ export function InterestBrandTab({ className }: InterestBrandTabProps) {
         <div className={GRID_CLASS}>
           {Array.from({ length: 2 }).map((_, i) => (
             <Skeleton
-              className="h-[300px] max-sm:h-[260px] max-sm:rounded-none"
+              className="h-75 max-sm:h-65 max-sm:rounded-none"
               key={`mypage-like-brand-more-skel-${i + 1}`}
             />
           ))}

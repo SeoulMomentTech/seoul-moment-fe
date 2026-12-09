@@ -58,7 +58,7 @@ export default function ProductBanner() {
           <SwiperSlide key={item.banner}>
             <figure
               className={cn(
-                "h-[480px] overflow-hidden bg-slate-300 max-sm:h-60 max-sm:rounded-sm",
+                "h-120 overflow-hidden bg-slate-300 max-sm:h-60 max-sm:rounded-sm",
                 item.url && "cursor-pointer",
               )}
               onClick={() => handleClick(item.url)}

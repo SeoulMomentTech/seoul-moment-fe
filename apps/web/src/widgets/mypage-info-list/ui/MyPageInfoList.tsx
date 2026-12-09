@@ -45,7 +45,7 @@ function InfoGroup({
         {items.map((item) => (
           <li key={item.labelKey}>
             <Link
-              className="text-body-3 flex items-center justify-between border-b border-black/10 py-[16px] text-black/80 transition-colors last:border-b-0 hover:text-black"
+              className="text-body-3 flex items-center justify-between border-b border-black/10 py-4 text-black/80 transition-colors last:border-b-0 hover:text-black"
               href={item.href}
             >
               <span>{t(item.labelKey)}</span>
@@ -62,7 +62,7 @@ export default function MyPageInfoList({ className }: MyPageInfoListProps) {
   const t = useTranslations();
 
   return (
-    <div className={cn("flex flex-col gap-[30px]", className)}>
+    <div className={cn("gap-7.5 flex flex-col", className)}>
       <InfoGroup items={SHOPPING_ITEMS} title={t("shopping_info")} />
       <InfoGroup items={ITEMS} title={t("my_profile")} />
     </div>

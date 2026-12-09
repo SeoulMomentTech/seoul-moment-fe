@@ -23,8 +23,8 @@ export default function PromotionDetailLoading() {
       {/* MainBanner */}
       <section
         className={cn(
-          "min-w-7xl h-[556px] pt-14",
-          "max-sm:h-[656px] max-sm:min-w-full",
+          "min-w-7xl h-139 pt-14",
+          "max-sm:h-164 max-sm:min-w-full",
         )}
       >
         <Skeleton className="h-full w-full" />
@@ -34,7 +34,7 @@ export default function PromotionDetailLoading() {
       <nav className="border-b border-black/10 bg-white">
         <div
           className={cn(
-            "w-7xl mx-auto flex justify-center gap-[50px]",
+            "w-7xl gap-12.5 mx-auto flex justify-center",
             "scrollbar-hide max-sm:w-full max-sm:justify-start max-sm:gap-5 max-sm:overflow-x-auto max-sm:px-5",
           )}
         >
@@ -43,9 +43,9 @@ export default function PromotionDetailLoading() {
               className="flex shrink-0 flex-col items-center gap-4 border-b-2 border-transparent py-5"
               key={`brand-tab-${idx + 1}`}
             >
-              <Skeleton className="size-[50px] rounded-full max-sm:size-10" />
+              <Skeleton className="size-12.5 rounded-full max-sm:size-10" />
               {/* text-body-3 + leading-none */}
-              <Skeleton className="h-[14px] w-[60px]" />
+              <Skeleton className="w-15 h-3.5" />
             </div>
           ))}
         </div>
@@ -53,11 +53,11 @@ export default function PromotionDetailLoading() {
 
       {/* BrandIntroduction */}
       <section className={cn("w-7xl mx-auto bg-white py-10", "max-sm:w-full")}>
-        <div className="mx-auto max-w-[846px] px-4 max-sm:px-5">
-          <div className="flex flex-col items-center gap-[30px]">
+        <div className="max-w-211.5 mx-auto px-4 max-sm:px-5">
+          <div className="gap-7.5 flex flex-col items-center">
             {/* 좋아요 / 공유 (모바일은 좌측에 브랜드명) */}
             <div className="flex w-full items-center justify-end max-sm:justify-between">
-              <Skeleton className="hidden h-[18px] w-[90px] max-sm:block" />
+              <Skeleton className="h-4.5 w-22.5 hidden max-sm:block" />
               <div className="flex items-center gap-2.5">
                 <Skeleton className="size-6" />
                 <Skeleton className="size-6" />
@@ -66,24 +66,24 @@ export default function PromotionDetailLoading() {
 
             {/* 브랜드명 + 로고 */}
             <div className="flex flex-col items-center gap-4">
-              <Skeleton className="h-[21px] w-[100px] max-sm:hidden" />
-              <Skeleton className="h-20 w-[153px]" />
+              <Skeleton className="h-5.25 w-25 max-sm:hidden" />
+              <Skeleton className="w-38.25 h-20" />
             </div>
 
             {/* 소개 + 안내 문구 */}
             <div className="flex w-full flex-col items-center gap-5">
               <div className="flex w-full flex-col items-center gap-1">
-                <Skeleton className="h-[21px] w-full" />
-                <Skeleton className="h-[21px] w-full" />
-                <Skeleton className="h-[21px] w-[70%]" />
+                <Skeleton className="h-5.25 w-full" />
+                <Skeleton className="h-5.25 w-full" />
+                <Skeleton className="h-5.25 w-[70%]" />
               </div>
-              <Skeleton className="h-[18px] w-full" />
+              <Skeleton className="h-4.5 w-full" />
             </div>
 
             {/* 브랜드 / 쇼핑 버튼 */}
             <div className="flex gap-2.5 max-sm:w-full">
-              <Skeleton className="h-12 w-[124px] rounded-sm max-sm:h-[38px] max-sm:w-[155px] max-sm:flex-1" />
-              <Skeleton className="h-12 w-[124px] rounded-sm max-sm:h-[38px] max-sm:w-[155px] max-sm:flex-1" />
+              <Skeleton className="w-31 max-sm:h-9.5 max-sm:w-38.75 h-12 rounded-sm max-sm:flex-1" />
+              <Skeleton className="w-31 max-sm:h-9.5 max-sm:w-38.75 h-12 rounded-sm max-sm:flex-1" />
             </div>
           </div>
         </div>
@@ -92,19 +92,19 @@ export default function PromotionDetailLoading() {
       {/* BrandLookbook - 섹션 타입은 응답에 따라 달라지므로 단일/2단 조합으로 대표한다 */}
       <section
         className={cn(
-          "min-w-7xl mx-auto overflow-hidden bg-neutral-50 py-[100px]",
-          "max-sm:min-w-auto max-sm:py-[60px]",
+          "min-w-7xl py-25 mx-auto overflow-hidden bg-neutral-50",
+          "max-sm:min-w-auto max-sm:py-15",
         )}
       >
-        <div className="flex flex-col items-center gap-[100px] max-sm:gap-[60px]">
+        <div className="gap-25 max-sm:gap-15 flex flex-col items-center">
           {/* TYPE_1 */}
-          <Skeleton className="h-[944px] w-[630px] max-sm:h-[540px] max-sm:w-full" />
+          <Skeleton className="h-236 w-157.5 max-sm:h-135 max-sm:w-full" />
           {/* TYPE_2 */}
-          <div className="max-w-[1064px] px-4 max-sm:w-full max-sm:px-0">
-            <div className="flex items-center gap-[30px] max-sm:gap-0">
+          <div className="max-w-266 px-4 max-sm:w-full max-sm:px-0">
+            <div className="gap-7.5 flex items-center max-sm:gap-0">
               {Array.from({ length: 2 }).map((_, idx) => (
                 <Skeleton
-                  className="h-[644px] w-[517px] flex-1 max-sm:h-[218px]"
+                  className="h-161 w-129.25 max-sm:h-54.5 flex-1"
                   key={`lookbook-pair-${idx + 1}`}
                 />
               ))}
@@ -114,11 +114,11 @@ export default function PromotionDetailLoading() {
       </section>
 
       {/* BrandSpecialEvent */}
-      <section className="w-full border-b border-black/10 bg-white py-[100px] max-sm:py-[60px]">
+      <section className="py-25 max-sm:py-15 w-full border-b border-black/10 bg-white">
         <div className="max-sm:min-w-auto min-w-7xl mx-auto max-w-[1920px] px-4 max-sm:px-5">
-          <div className="flex flex-col items-center gap-[50px]">
+          <div className="gap-12.5 flex flex-col items-center">
             {/* text-title-2 / max-sm:text-title-3 */}
-            <Skeleton className="h-12 w-[220px] max-sm:h-9 max-sm:w-[180px]" />
+            <Skeleton className="w-55 max-sm:w-45 h-12 max-sm:h-9" />
             <div
               className={cn(
                 "grid w-full max-w-7xl grid-cols-4 gap-x-5 gap-y-10",
@@ -138,21 +138,21 @@ export default function PromotionDetailLoading() {
       {/* BrandOfflinePopup */}
       <section
         className={cn(
-          "min-w-7xl w-full border-b border-black/10 bg-white py-[100px]",
-          "max-sm:min-w-auto max-sm:py-[60px]",
+          "min-w-7xl py-25 w-full border-b border-black/10 bg-white",
+          "max-sm:min-w-auto max-sm:py-15",
         )}
       >
         <div className="mx-auto max-w-7xl px-4 max-sm:px-0">
-          <div className="flex flex-col items-center gap-[60px] max-sm:gap-[30px]">
+          <div className="gap-15 max-sm:gap-7.5 flex flex-col items-center">
             {/* text-title-2 / max-sm:text-title-4 */}
-            <Skeleton className="h-12 w-[260px] max-sm:h-[30px] max-sm:w-[200px]" />
+            <Skeleton className="w-65 max-sm:h-7.5 max-sm:w-50 h-12" />
 
             {/* 날짜 탭 */}
             <div className="scrollbar-hide w-full max-sm:overflow-x-auto max-sm:px-5">
               <div className="flex justify-center gap-2.5 max-sm:w-max">
                 {Array.from({ length: 3 }).map((_, idx) => (
                   <Skeleton
-                    className="h-10 w-[90px] shrink-0 rounded-full"
+                    className="w-22.5 h-10 shrink-0 rounded-full"
                     key={`popup-tab-${idx + 1}`}
                   />
                 ))}
@@ -160,23 +160,23 @@ export default function PromotionDetailLoading() {
             </div>
 
             {/* 슬라이더 + 정보 */}
-            <div className="flex w-full flex-row gap-10 max-sm:flex-col max-sm:gap-[30px]">
-              <Skeleton className="h-[400px] w-[630px] shrink-0 max-sm:h-[230px] max-sm:w-full" />
+            <div className="max-sm:gap-7.5 flex w-full flex-row gap-10 max-sm:flex-col">
+              <Skeleton className="h-100 w-157.5 max-sm:h-57.5 shrink-0 max-sm:w-full" />
               <div className="flex flex-1 flex-col justify-center gap-10 max-sm:gap-5 max-sm:px-5">
                 {/* text-title-3 / max-sm:text-body-1 */}
-                <Skeleton className="h-9 w-[240px] max-sm:h-[27px]" />
-                <div className="flex w-full flex-col gap-[30px] max-sm:gap-2">
+                <Skeleton className="max-sm:h-6.75 h-9 w-60" />
+                <div className="gap-7.5 flex w-full flex-col max-sm:gap-2">
                   {["location", "date", "time", "address"].map((row) => (
                     <div className="flex w-full gap-4" key={`popup-row-${row}`}>
-                      <Skeleton className="h-[21px] w-[60px] shrink-0" />
-                      <Skeleton className="h-[21px] w-[180px]" />
+                      <Skeleton className="h-5.25 w-15 shrink-0" />
+                      <Skeleton className="h-5.25 w-45" />
                     </div>
                   ))}
                   <div className="flex w-full flex-col gap-4">
-                    <Skeleton className="h-[21px] w-[80px]" />
+                    <Skeleton className="h-5.25 w-20" />
                     <div className="flex w-full flex-col gap-1">
-                      <Skeleton className="h-[21px] w-full" />
-                      <Skeleton className="h-[21px] w-[85%]" />
+                      <Skeleton className="h-5.25 w-full" />
+                      <Skeleton className="h-5.25 w-[85%]" />
                     </div>
                   </div>
                 </div>
@@ -184,7 +184,7 @@ export default function PromotionDetailLoading() {
             </div>
 
             {/* 지도 */}
-            <Skeleton className="h-[300px] w-full max-sm:h-[130px]" />
+            <Skeleton className="h-75 max-sm:h-32.5 w-full" />
           </div>
         </div>
       </section>
@@ -194,11 +194,11 @@ export default function PromotionDetailLoading() {
         {/* 쿠폰 이벤트 */}
         <div
           className={cn(
-            "min-w-7xl mx-auto flex w-full flex-col items-center gap-10 pb-[50px] pt-[140px]",
-            "max-sm:min-w-full max-sm:pb-5 max-sm:pt-[50px]",
+            "min-w-7xl pb-12.5 pt-35 mx-auto flex w-full flex-col items-center gap-10",
+            "max-sm:pt-12.5 max-sm:min-w-full max-sm:pb-5",
           )}
         >
-          <Skeleton className="h-12 w-[300px] max-sm:h-[30px] max-sm:w-[220px]" />
+          <Skeleton className="w-75 max-sm:h-7.5 max-sm:w-55 h-12" />
           <div className="scrollbar-hide w-full overflow-x-auto max-sm:px-5">
             <div className="mx-auto flex w-fit justify-center gap-2.5 max-sm:w-max">
               {Array.from({ length: 2 }).map((_, idx) => (
@@ -213,15 +213,15 @@ export default function PromotionDetailLoading() {
           className={cn(
             "w-full bg-neutral-50 py-10",
             "max-lg:w-7xl",
-            "max-sm:w-full max-sm:px-5 max-sm:py-[30px]",
+            "max-sm:py-7.5 max-sm:w-full max-sm:px-5",
           )}
         >
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-5">
-            <Skeleton className="h-[21px] w-[120px]" />
+            <Skeleton className="h-5.25 w-30" />
             <div className="flex flex-col gap-3 pl-2">
               {Array.from({ length: 3 }).map((_, idx) => (
                 <Skeleton
-                  className="h-[21px] w-full last:w-[60%]"
+                  className="h-5.25 w-full last:w-[60%]"
                   key={`notice-${idx + 1}`}
                 />
               ))}
@@ -230,11 +230,11 @@ export default function PromotionDetailLoading() {
         </div>
 
         {/* 브랜드 링크 (실제로는 브랜드 컬러 배경) */}
-        <div className="flex w-full flex-col items-center gap-[50px] bg-neutral-100 py-[74px] max-sm:px-5 max-sm:py-20">
-          <Skeleton className="h-[100px] w-[413px] max-sm:h-[68px] max-sm:w-[288px]" />
-          <div className="flex w-full max-w-[413px] justify-center gap-2.5 max-sm:max-w-full">
-            <Skeleton className="h-[52px] w-[124px] rounded-sm max-sm:w-[155px]" />
-            <Skeleton className="h-[52px] w-[124px] rounded-sm max-sm:w-[155px]" />
+        <div className="gap-12.5 py-18.5 flex w-full flex-col items-center bg-neutral-100 max-sm:px-5 max-sm:py-20">
+          <Skeleton className="h-25 w-103.25 max-sm:h-17 max-sm:w-[288px]" />
+          <div className="max-w-103.25 flex w-full justify-center gap-2.5 max-sm:max-w-full">
+            <Skeleton className="h-13 w-31 max-sm:w-38.75 rounded-sm" />
+            <Skeleton className="h-13 w-31 max-sm:w-38.75 rounded-sm" />
           </div>
         </div>
       </section>
@@ -245,21 +245,21 @@ export default function PromotionDetailLoading() {
 function SpecialProductCardSkeleton() {
   return (
     <div className="flex w-full flex-col items-center gap-4">
-      <Skeleton className="aspect-305/407 w-[305px] max-sm:w-full" />
+      <Skeleton className="aspect-305/407 w-76.25 max-sm:w-full" />
       <div className="flex w-full flex-col gap-4">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2.5">
             {/* brandName: text-body-5 */}
-            <Skeleton className="h-[18px] w-[80px]" />
+            <Skeleton className="h-4.5 w-20" />
             {/* productName: text-body-3 + leading-tight */}
-            <Skeleton className="h-[18px] w-[180px] max-sm:w-full" />
+            <Skeleton className="h-4.5 w-45 max-sm:w-full" />
           </div>
           {/* price: text-body-2 / max-sm:text-body-3 */}
-          <Skeleton className="h-6 w-[100px] max-sm:h-[21px]" />
+          <Skeleton className="w-25 max-sm:h-5.25 h-6" />
         </div>
         <div className="flex gap-2.5">
-          <Skeleton className="h-[19px] w-[44px]" />
-          <Skeleton className="h-[19px] w-[64px]" />
+          <Skeleton className="h-4.75 w-11" />
+          <Skeleton className="h-4.75 w-16" />
         </div>
       </div>
     </div>
@@ -270,19 +270,19 @@ function EventCardSkeleton() {
   return (
     <div
       className={cn(
-        "flex h-[586px] w-[620px] shrink-0 flex-col items-center gap-[30px]",
-        "border border-solid border-black/10 bg-white px-4 py-[30px]",
+        "h-146.5 w-155 gap-7.5 flex shrink-0 flex-col items-center",
+        "py-7.5 border border-solid border-black/10 bg-white px-4",
         "max-sm:h-auto max-sm:w-[320px]",
       )}
     >
       <div className="flex w-full justify-center border-b border-solid border-black/10 pb-5">
         {/* text-body-1 + leading-none */}
-        <Skeleton className="h-[18px] w-[200px]" />
+        <Skeleton className="h-4.5 w-50" />
       </div>
-      <div className="flex w-full flex-col items-center gap-[30px]">
+      <div className="gap-7.5 flex w-full flex-col items-center">
         {/* text-body-3 + leading-none */}
-        <Skeleton className="h-[14px] w-[260px] max-sm:w-full" />
-        <Skeleton className="h-[386px] w-full border border-solid border-black/10 max-sm:h-[200px]" />
+        <Skeleton className="w-65 h-3.5 max-sm:w-full" />
+        <Skeleton className="h-96.5 max-sm:h-50 w-full border border-solid border-black/10" />
       </div>
     </div>
   );

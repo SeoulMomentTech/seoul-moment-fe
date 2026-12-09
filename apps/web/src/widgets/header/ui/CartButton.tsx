@@ -51,7 +51,7 @@ export function CartButton({ iconSize = 22, className }: CartButtonProps) {
       {showBadge && (
         <span
           className={cn(
-            "bg-brand absolute -right-1.5 -top-1 flex h-[17px] min-w-[17px] items-center justify-center",
+            "bg-brand h-4.25 min-w-4.25 absolute -right-1.5 -top-1 flex items-center justify-center",
             "rounded-full px-1 text-[10.5px] font-semibold tabular-nums leading-none text-white",
           )}
         >

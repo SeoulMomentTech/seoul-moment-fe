@@ -30,11 +30,11 @@ export default async function News() {
 function NewsSkeleton() {
   return (
     <SectionWithLabel
-      className={cn("w-7xl pt-[100px]", "max-sm:w-full max-sm:pt-[50px]")}
+      className={cn("w-7xl pt-25", "max-sm:pt-12.5 max-sm:w-full")}
       label={
         <div
           className={cn(
-            "mb-[30px] flex w-full items-end justify-between",
+            "mb-7.5 flex w-full items-end justify-between",
             "max-sm:mb-5 max-sm:px-5",
           )}
         >
@@ -52,56 +52,54 @@ function NewsSkeleton() {
       >
         <div
           className={cn(
-            "relative h-[596px] w-[460px]",
-            "max-sm:h-[457px] max-sm:w-full",
+            "h-149 w-115 relative",
+            "max-sm:h-114.25 max-sm:w-full",
           )}
         >
           <Skeleton className="h-full w-full" />
-          <div className="absolute bottom-0 left-0 right-0 px-[30px] pb-[50px]">
+          <div className="px-7.5 pb-12.5 absolute bottom-0 left-0 right-0">
             <div className="flex flex-col gap-4">
-              <Skeleton
-                className={cn("h-6 w-[260px]", "max-sm:h-5 max-sm:w-[220px]")}
-              />
+              <Skeleton className={cn("w-65 h-6", "max-sm:w-55 max-sm:h-5")} />
               <Skeleton
                 className={cn("h-4 w-[320px]", "max-sm:h-3.5 max-sm:w-60")}
               />
-              <Skeleton className={cn("h-4 w-[280px]", "max-sm:hidden")} />
+              <Skeleton className={cn("w-70 h-4", "max-sm:hidden")} />
             </div>
             <div className="mt-5 flex gap-3">
-              <Skeleton className="h-3.5 w-[140px]" />
+              <Skeleton className="w-35 h-3.5" />
             </div>
           </div>
         </div>
         <div className="flex justify-start max-sm:justify-end">
           <div
             className={cn(
-              "flex h-[596px] w-[370px] flex-col gap-5",
-              "max-sm:flex max-sm:h-[435px] max-sm:w-[264px] max-sm:justify-end max-sm:px-5",
+              "h-149 w-92.5 flex flex-col gap-5",
+              "max-sm:h-108.75 max-sm:w-66 max-sm:flex max-sm:justify-end max-sm:px-5",
             )}
           >
-            <Skeleton className={cn("h-[498px] w-full", "max-sm:h-[342px]")} />
+            <Skeleton className={cn("h-124.5 w-full", "max-sm:h-85.5")} />
             <div className="flex flex-col gap-3">
-              <Skeleton className="h-5 w-[220px] max-sm:w-[200px]" />
-              <Skeleton className="h-4 w-[280px] max-sm:w-[220px]" />
-              <Skeleton className="h-4 w-[200px] max-sm:w-[180px]" />
+              <Skeleton className="w-55 max-sm:w-50 h-5" />
+              <Skeleton className="w-70 max-sm:w-55 h-4" />
+              <Skeleton className="w-50 max-sm:w-45 h-4" />
             </div>
-            <Skeleton className="h-3.5 w-[120px]" />
+            <Skeleton className="w-30 h-3.5" />
           </div>
         </div>
         <div>
           <div
             className={cn(
-              "flex h-[596px] w-[370px] flex-col gap-5",
-              "max-sm:flex max-sm:h-[435px] max-sm:w-[264px] max-sm:justify-end max-sm:px-5",
+              "h-149 w-92.5 flex flex-col gap-5",
+              "max-sm:h-108.75 max-sm:w-66 max-sm:flex max-sm:justify-end max-sm:px-5",
             )}
           >
-            <Skeleton className={cn("h-[498px] w-full", "max-sm:h-[342px]")} />
+            <Skeleton className={cn("h-124.5 w-full", "max-sm:h-85.5")} />
             <div className="flex flex-col gap-3">
-              <Skeleton className="h-5 w-[220px] max-sm:w-[200px]" />
-              <Skeleton className="h-4 w-[280px] max-sm:w-[220px]" />
-              <Skeleton className="h-4 w-[200px] max-sm:w-[180px]" />
+              <Skeleton className="w-55 max-sm:w-50 h-5" />
+              <Skeleton className="w-70 max-sm:w-55 h-4" />
+              <Skeleton className="w-50 max-sm:w-45 h-4" />
             </div>
-            <Skeleton className="h-3.5 w-[120px]" />
+            <Skeleton className="w-30 h-3.5" />
           </div>
         </div>
       </div>

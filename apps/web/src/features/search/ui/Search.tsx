@@ -41,7 +41,7 @@ function Search({ children, disableKeyPressOpen }: SearchProps) {
     <Sheet onOpenChange={(open) => setIsOpen(open)} open={isOpen}>
       <SheetTrigger asChild>{children}</SheetTrigger>
       <SheetContent
-        className="h-[472px] w-full gap-0 bg-white"
+        className="h-118 w-full gap-0 bg-white"
         hideClose
         side="top"
       >

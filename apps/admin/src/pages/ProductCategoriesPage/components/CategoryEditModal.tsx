@@ -79,7 +79,7 @@ export function CategoryEditModal({
           <div className="space-y-2">
             <Label htmlFor="editCategoryNameKo">카테고리 이름(한국어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="editCategoryNameKo"
               placeholder="예: 전자기기"
               {...register("ko", { required: true })}
@@ -94,7 +94,7 @@ export function CategoryEditModal({
           <div className="space-y-2">
             <Label htmlFor="editCategoryNameEn">카테고리 이름(영어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="editCategoryNameEn"
               placeholder="예: Electronics"
               {...register("en", { required: true })}
@@ -107,7 +107,7 @@ export function CategoryEditModal({
           <div className="space-y-2">
             <Label htmlFor="editCategoryNameZh">카테고리 이름(중국어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="editCategoryNameZh"
               placeholder="예: 电子产品"
               {...register("zh", { required: true })}

@@ -34,7 +34,7 @@ export const ProductCategorySelector = ({
         <SelectTrigger className={error ? "border-red-500" : ""}>
           <SelectValue placeholder="상품 카테고리 선택" />
         </SelectTrigger>
-        <SelectContent className="max-h-[300px] bg-white">
+        <SelectContent className="max-h-75 bg-white">
           {productCategories?.map((cat) => (
             <SelectItem key={cat.id} value={cat.id.toString()}>
               {cat.nameDto.find((n) => n.languageCode === "ko")?.name ||

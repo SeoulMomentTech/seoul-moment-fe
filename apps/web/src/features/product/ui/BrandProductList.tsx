@@ -19,14 +19,10 @@ export default function BrandProductList({ data }: BrandProductListProps) {
   const isEmpty = !data || data.length === 0;
 
   return (
-    <div
-      className={cn(
-        "pb-[76px] pt-[50px] max-sm:px-[20px] max-sm:pb-[40px] max-sm:pt-[40px]",
-      )}
-    >
+    <div className={cn("pb-19 pt-12.5 max-sm:px-5 max-sm:pb-10 max-sm:pt-10")}>
       <h3
         className={cn(
-          "text-title-3 mb-[30px] font-semibold",
+          "text-title-3 mb-7.5 font-semibold",
           "max-sm:text-body-1",
         )}
       >
@@ -34,7 +30,7 @@ export default function BrandProductList({ data }: BrandProductListProps) {
       </h3>
       {isEmpty ? (
         <Empty
-          className="py-[40px]"
+          className="py-10"
           description={t("no_product_found")}
           icon={
             <PackageOpen className="text-black/20" height={24} width={24} />
@@ -43,20 +39,20 @@ export default function BrandProductList({ data }: BrandProductListProps) {
       ) : (
         <div
           className={cn(
-            "flex w-full gap-[30px]",
-            "max-sm:gap-[16px] max-sm:overflow-auto",
+            "gap-7.5 flex w-full",
+            "max-sm:gap-4 max-sm:overflow-auto",
           )}
         >
           {data.map((product) => (
             <Link
-              className="max-w-[216px] flex-1 max-sm:max-w-[150px]"
+              className="max-w-54 max-sm:max-w-37.5 flex-1"
               href={`/product/${product.id}`}
               key={`related-product-${product.id}`}
             >
               <ProductCard
                 data={product}
                 hideExtraInfo
-                imageClassName="w-full h-[216px] max-sm:w-[150px] max-sm:h-[150px]"
+                imageClassName="w-full h-54 max-sm:w-37.5 max-sm:h-37.5"
               />
             </Link>
           ))}

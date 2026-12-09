@@ -109,7 +109,7 @@ export function MemberFilters({
           ))}
         </div>
 
-        <div className="relative min-w-[220px] flex-1">
+        <div className="min-w-55 relative flex-1">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
           <Input
             aria-label="회원 검색"

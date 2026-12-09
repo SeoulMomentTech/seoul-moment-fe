@@ -27,16 +27,13 @@ interface SectionListSectionProps {
   sections: SectionFormValue[];
 }
 
-
-
-
 const maxImages = {
   TYPE_1: 1,
   TYPE_2: 2,
   TYPE_3: 4,
   TYPE_4: 1,
   TYPE_5: 1,
-}
+};
 
 export function SectionListSection({
   errors,
@@ -83,7 +80,7 @@ export function SectionListSection({
                 }
                 value={section.type}
               >
-                <SelectTrigger className="h-[48px] rounded-[10px] border-black/15 bg-white text-left">
+                <SelectTrigger className="h-12 rounded-[10px] border-black/15 bg-white text-left">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-white">
@@ -102,7 +99,9 @@ export function SectionListSection({
               onChange={(urls) =>
                 onChange(index, { ...section, imagePathList: urls })
               }
-              value={section.imagePathList.slice(0, maxImages[section.type]).filter(Boolean)}
+              value={section.imagePathList
+                .slice(0, maxImages[section.type])
+                .filter(Boolean)}
             />
             <FieldError message={errors?.[index]?.imagePathList} />
           </Card>

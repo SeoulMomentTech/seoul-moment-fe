@@ -21,13 +21,13 @@ interface InterestCategoryChipsProps {
 const SCROLL_AMOUNT = 200;
 
 const CONTAINER_CLASS =
-  "scrollbar-hide flex items-center gap-[10px] overflow-x-auto";
+  "scrollbar-hide flex items-center gap-2.5 overflow-x-auto";
 const CHIP_BUTTON_CLASS =
-  "flex shrink-0 cursor-pointer flex-col items-center gap-[8px] px-[8px] text-body-4 font-normal sm:text-body-3";
+  "flex shrink-0 cursor-pointer flex-col items-center gap-2 px-2 text-body-4 font-normal sm:text-body-3";
 const CHIP_CIRCLE_CLASS =
-  "flex h-[50px] w-[50px] items-center justify-center overflow-hidden rounded-full border border-transparent bg-black/5";
+  "flex h-12.5 w-12.5 items-center justify-center overflow-hidden rounded-full border border-transparent bg-black/5";
 const SCROLL_BUTTON_CLASS = cn(
-  "absolute top-[25px] z-10 hidden -translate-y-1/2",
+  "absolute top-6.25 z-10 hidden -translate-y-1/2",
   "h-8 w-8 items-center justify-center rounded-full border border-black/20 bg-white sm:flex",
   "shadow-[0_0_4px_rgba(0,0,0,0.16)] transition-opacity hover:bg-gray-50",
   "disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white",
@@ -77,7 +77,7 @@ export function InterestCategoryChips({
     <div className={cn("relative", className)}>
       <button
         aria-label="Previous categories"
-        className={cn(SCROLL_BUTTON_CLASS, "left-[-18px]")}
+        className={cn(SCROLL_BUTTON_CLASS, "-left-4.5")}
         disabled={!canScrollLeft}
         onClick={() => handleScroll("left")}
         type="button"
@@ -126,7 +126,7 @@ export function InterestCategoryChips({
 
       <button
         aria-label="Next categories"
-        className={cn(SCROLL_BUTTON_CLASS, "right-[-18px]")}
+        className={cn(SCROLL_BUTTON_CLASS, "-right-4.5")}
         disabled={!canScrollRight}
         onClick={() => handleScroll("right")}
         type="button"
@@ -146,10 +146,10 @@ export function InterestCategoryChipsSkeleton({
     <div aria-busy="true" className={cn(CONTAINER_CLASS, className)}>
       {Array.from({ length: 8 }).map((_, i) => (
         <div
-          className="flex shrink-0 flex-col items-center gap-[8px] px-[8px]"
+          className="flex shrink-0 flex-col items-center gap-2 px-2"
           key={`mypage-cat-skel-${i + 1}`}
         >
-          <Skeleton className="h-[50px] w-[50px] rounded-full" />
+          <Skeleton className="h-12.5 w-12.5 rounded-full" />
           <Skeleton className="h-4 w-12" />
         </div>
       ))}

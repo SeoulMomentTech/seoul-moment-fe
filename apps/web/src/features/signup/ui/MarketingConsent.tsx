@@ -33,13 +33,13 @@ export function MarketingConsent({ values, onChange }: MarketingConsentProps) {
   };
 
   return (
-    <VStack className="w-full pt-[20px]" gap={8}>
+    <VStack className="w-full pt-5" gap={8}>
       <p className="text-body-3 w-full leading-none text-black/60">
         {t("marketing_opts")}
       </p>
 
       <VStack className="w-full" gap={0}>
-        <HStack className="w-full border-b border-black/5 pb-[16px] pt-[10px]">
+        <HStack className="w-full border-b border-black/5 pb-4 pt-2.5">
           <CheckboxButton
             active={isAllAgreed}
             label={t("agree_all")}
@@ -47,7 +47,7 @@ export function MarketingConsent({ values, onChange }: MarketingConsentProps) {
           />
         </HStack>
 
-        <VStack className="w-full pt-[16px]" gap={20}>
+        <VStack className="w-full pt-4" gap={20}>
           {CONSENT_ITEMS.map(({ key, labelKey }) => (
             <HStack align="between" className="w-full" key={key}>
               <CheckboxButton
@@ -80,7 +80,7 @@ function CheckboxButton({ active, label, onToggle }: CheckboxButtonProps) {
       <span
         aria-hidden
         className={cn(
-          "flex size-[14px] shrink-0 items-center justify-center rounded-full",
+          "flex size-3.5 shrink-0 items-center justify-center rounded-full",
           active ? "bg-foreground" : "border border-black/20 bg-white",
         )}
       >

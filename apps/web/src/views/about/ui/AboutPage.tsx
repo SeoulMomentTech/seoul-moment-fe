@@ -30,8 +30,8 @@ export function AboutPage() {
           fallback={
             <Skeleton
               className={cn(
-                "min-w-7xl mx-auto h-[754px] max-w-7xl",
-                "max-sm:h-[600px] max-sm:min-w-full",
+                "min-w-7xl h-188.5 mx-auto max-w-7xl",
+                "max-sm:h-150 max-sm:min-w-full",
               )}
             />
           }

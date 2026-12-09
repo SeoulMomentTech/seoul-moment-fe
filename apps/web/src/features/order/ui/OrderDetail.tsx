@@ -148,7 +148,7 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
             </StatusNotice>
           </div>
           <Button
-            className="h-11 rounded-[4px] px-6"
+            className="h-11 rounded-sm px-6"
             disabled={isRepaying}
             onClick={() => void repay()}
             type="button"

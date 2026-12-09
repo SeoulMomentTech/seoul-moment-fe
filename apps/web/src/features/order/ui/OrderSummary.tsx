@@ -36,7 +36,7 @@ export function OrderSummary({
       <OrderAmountRows {...amounts} />
 
       <Button
-        className="mt-5 h-12 w-full rounded-[4px]"
+        className="mt-5 h-12 w-full rounded-sm"
         disabled={!canSubmit || isSubmitting}
         onClick={onSubmit}
         type="button"

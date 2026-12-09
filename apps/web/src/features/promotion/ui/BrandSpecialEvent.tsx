@@ -33,7 +33,7 @@ export function BrandSpecialEvent({
   if (!productList.length) return null;
 
   return (
-    <section className="w-full border-b border-black/10 bg-white py-[100px] max-sm:py-[60px]">
+    <section className="py-25 max-sm:py-15 w-full border-b border-black/10 bg-white">
       <div className="max-sm:min-w-auto min-w-7xl mx-auto max-w-[1920px] px-4 max-sm:px-5">
         <VStack align="center" className="w-full" gap={50}>
           <h2 className="text-title-2 max-sm:text-title-3 text-center font-bold text-black">
@@ -81,7 +81,7 @@ function SpecialProductCard(
     <VStack className="w-full" gap={16}>
       <div
         className={cn(
-          "aspect-305/407 relative w-[305px] overflow-hidden",
+          "aspect-305/407 w-76.25 relative overflow-hidden",
           "max-sm:w-full",
         )}
       >

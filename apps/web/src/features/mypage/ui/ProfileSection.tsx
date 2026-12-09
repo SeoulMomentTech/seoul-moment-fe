@@ -97,10 +97,10 @@ function FieldSelect({
 }) {
   return (
     <Select disabled={disabled} onValueChange={onValueChange} value={value}>
-      <SelectTrigger className={cn("h-[48px] flex-1", className)}>
+      <SelectTrigger className={cn("h-12 flex-1", className)}>
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent className="h-[250px]">
+      <SelectContent className="h-62.5">
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value}>
             {option.label}
@@ -174,7 +174,7 @@ function EditableTextField({
         {editing ? (
           <>
             <Button
-              className="h-[48px] shrink-0 px-[16px]"
+              className="h-12 shrink-0 px-4"
               disabled={confirmDisabled || pending}
               onClick={handleConfirm}
               size="sm"
@@ -183,7 +183,7 @@ function EditableTextField({
               {t("confirm")}
             </Button>
             <Button
-              className="h-[48px] shrink-0 px-[16px]"
+              className="h-12 shrink-0 px-4"
               disabled={pending}
               onClick={() => {
                 onChange(backup);
@@ -198,7 +198,7 @@ function EditableTextField({
           </>
         ) : (
           <Button
-            className="h-[48px] shrink-0 px-[16px]"
+            className="h-12 shrink-0 px-4"
             onClick={() => {
               setBackup(value);
               setEditing(true);
@@ -294,7 +294,7 @@ function ProfileForm({
     <>
       <div className="flex flex-col gap-5">
         <h3 className={SECTION_TITLE_CLASS}>{t("personal_info")}</h3>
-        <div className="flex flex-col gap-6 pt-[12px]">
+        <div className="flex flex-col gap-6 pt-3">
           <EditableTextField
             confirmDisabled={!isNicknameValid || nicknameStatus === "checking"}
             helperText={nicknameMessage}
@@ -323,7 +323,7 @@ function ProfileForm({
           <div className="flex flex-col gap-2">
             <Label className={FIELD_LABEL_CLASS}>{t("gender")}</Label>
             <RadioGroup
-              className="flex gap-5 py-[10px] max-sm:flex-col max-sm:gap-3"
+              className="flex gap-5 py-2.5 max-sm:flex-col max-sm:gap-3"
               onValueChange={(value) => setGender(value as Gender)}
               value={gender}
             >
@@ -419,7 +419,7 @@ function ProfileForm({
       </div>
 
       <Button
-        className="h-[56px] w-full"
+        className="h-14 w-full"
         disabled={submitting}
         onClick={() =>
           onSubmit({
@@ -490,7 +490,7 @@ export function ProfileSection({ className }: ProfileSectionProps) {
   return (
     <section
       className={cn(
-        "flex w-[598px] flex-col gap-10 max-sm:w-full max-sm:gap-8",
+        "w-149.5 flex flex-col gap-10 max-sm:w-full max-sm:gap-8",
         className,
       )}
     >
@@ -499,7 +499,7 @@ export function ProfileSection({ className }: ProfileSectionProps) {
       </h2>
 
       <div className="flex items-center justify-between border-b border-black/10 py-5 max-sm:flex-col max-sm:items-stretch max-sm:gap-4">
-        <div className="flex items-center gap-[10px]">
+        <div className="flex items-center gap-2.5">
           <Avatar className="size-14">
             <AvatarImage
               alt={profile?.nickname ?? ""}
@@ -507,7 +507,7 @@ export function ProfileSection({ className }: ProfileSectionProps) {
             />
             <AvatarFallback>
               <CircleUserRound
-                className="size-[60px] text-black/30"
+                className="size-15 text-black/30"
                 strokeWidth={0.75}
               />
             </AvatarFallback>
@@ -516,7 +516,7 @@ export function ProfileSection({ className }: ProfileSectionProps) {
             {profile?.nickname ?? "nickname"}
           </span>
         </div>
-        <div className="flex items-center gap-[10px] max-sm:grid max-sm:grid-cols-2">
+        <div className="flex items-center gap-2.5 max-sm:grid max-sm:grid-cols-2">
           <input
             accept="image/*"
             className="hidden"
@@ -525,7 +525,7 @@ export function ProfileSection({ className }: ProfileSectionProps) {
             type="file"
           />
           <Button
-            className="h-[44px] px-[16px]"
+            className="h-11 px-4"
             disabled={isImageUpdating}
             onClick={openFilePicker}
             type="button"
@@ -534,7 +534,7 @@ export function ProfileSection({ className }: ProfileSectionProps) {
             {isImageUpdating ? t("uploading") : t("change_image")}
           </Button>
           <Button
-            className="h-[44px] px-[16px]"
+            className="h-11 px-4"
             disabled={!hasProfileImage || isImageUpdating}
             onClick={() => setIsDeleteDialogOpen(true)}
             type="button"

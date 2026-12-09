@@ -9,45 +9,45 @@ export function InquiryPage() {
   const t = useTranslations();
 
   return (
-    <div className="flex gap-[205px] pb-[100px] max-sm:pb-[50px]">
+    <div className="gap-51.25 pb-25 max-sm:pb-12.5 flex">
       <div
         className={cn(
-          "flex w-[630px] flex-col gap-[40px]",
-          "max-sm:w-full max-sm:gap-[36px] max-sm:pt-[20px]",
+          "w-157.5 flex flex-col gap-10",
+          "max-sm:w-full max-sm:gap-9 max-sm:pt-5",
         )}
       >
         <div>
-          <h2 className="text-title-2 mb-[16px] font-bold max-sm:text-[28px]">
+          <h2 className="text-title-2 mb-4 font-bold max-sm:text-[28px]">
             We’re Waiting for
             <br />
             Our Moment
           </h2>
-          <p className="text-body-3 mb-[30px] text-black/40 max-sm:mb-[20px]">
+          <p className="text-body-3 mb-7.5 text-black/40 max-sm:mb-5">
             {t("contact_us_subtitle")}
           </p>
           <div
             className={cn(
               "text-body-3 flex items-center",
-              "max-sm:text-body-4 max-sm:flex-col max-sm:gap-[16px] max-sm:text-black/60",
+              "max-sm:text-body-4 max-sm:flex-col max-sm:gap-4 max-sm:text-black/60",
               "max-sm:items-start",
             )}
           >
-            <p className="flex items-center gap-[8px]">
+            <p className="flex items-center gap-2">
               <span>✉</span> {t("customer_support_feedback")}
             </p>
             <Divider className="block bg-black/40 max-sm:hidden" />
-            <p className="flex items-center gap-[8px]">
+            <p className="flex items-center gap-2">
               <span>🤝</span> {t("partnerships_collaboration")}
             </p>
             <Divider className="block bg-black/40 max-sm:hidden" />
-            <p className="flex items-center gap-[8px]">
+            <p className="flex items-center gap-2">
               <span>🎥</span> {t("partnerships_proposal")}
             </p>
           </div>
         </div>
         <InquiryForm />
       </div>
-      <div className="flex w-[120px] flex-col gap-[16px] max-sm:hidden">
+      <div className="w-30 flex flex-col gap-4 max-sm:hidden">
         <LineQR />
         <KakaoQR />
       </div>

@@ -28,18 +28,18 @@ export default function StyleCard({
   return (
     <Card
       className={cn(
-        "h-[365px] flex-1 justify-between gap-5",
-        "max-sm:h-[390px] max-sm:w-full",
+        "h-91.25 flex-1 justify-between gap-5",
+        "max-sm:h-97.5 max-sm:w-full",
         className,
       )}
-      contentWrapperClassName="gap-[20px]"
+      contentWrapperClassName="gap-5"
       extraInfo={
         <AuthorWithDate author={author} date={date} textColor={textColor} />
       }
       image={
         <div
           className={cn(
-            "h-[200px] w-full bg-slate-300 max-sm:h-[221px]",
+            "h-50 max-sm:h-55.25 w-full bg-slate-300",
             imageClassName,
           )}
           style={{
@@ -62,7 +62,7 @@ export default function StyleCard({
       title={
         <div
           className={cn(
-            "line-clamp-2 flex min-h-[54px] flex-col gap-2.5",
+            "min-h-13.5 line-clamp-2 flex flex-col gap-2.5",
             textColor === "white" && "text-white",
           )}
         >
@@ -71,8 +71,8 @@ export default function StyleCard({
           </span>
           <h4
             className={cn(
-              "text-body-1 line-clamp-2 h-[54px] font-semibold",
-              "max-sm:text-body-2 max-sm:h-[42px]",
+              "text-body-1 h-13.5 line-clamp-2 font-semibold",
+              "max-sm:text-body-2 max-sm:h-10.5",
             )}
           >
             {title}

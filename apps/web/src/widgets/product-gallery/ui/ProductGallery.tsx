@@ -35,15 +35,10 @@ export default function ProductGallery({
   };
 
   return (
-    <div
-      className={cn(
-        "w-[560px] gap-[17px] px-[20px]",
-        "max-sm:w-full max-sm:px-0",
-      )}
-    >
+    <div className={cn("w-140 gap-4.25 px-5", "max-sm:w-full max-sm:px-0")}>
       <Swiper
         className={cn(
-          "mb-[17px] h-[560px] w-[560px]",
+          "mb-4.25 h-140 w-140",
           "max-sm:aspect-square max-sm:h-auto max-sm:w-full",
         )}
         modules={[FreeMode, Navigation, Thumbs]}
@@ -80,7 +75,7 @@ export default function ProductGallery({
           </SwiperSlide>
         ))}
       </Swiper>
-      <div className="px-[20px]">
+      <div className="px-5">
         <Swiper
           className="mySwiper"
           freeMode={true}

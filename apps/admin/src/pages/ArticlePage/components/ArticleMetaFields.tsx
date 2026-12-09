@@ -61,7 +61,7 @@ export function ArticleMetaFields({
                 }
               />
             </SelectTrigger>
-            <SelectContent className="**:cursor-pointer max-h-[320px] bg-white">
+            <SelectContent className="**:cursor-pointer max-h-80 bg-white">
               {categoryOptions.map((option) => (
                 <SelectItem key={option.value} value={option.value.toString()}>
                   {option.label}
@@ -90,7 +90,7 @@ export function ArticleMetaFields({
                 }
               />
             </SelectTrigger>
-            <SelectContent className="**:cursor-pointer max-h-[320px] bg-white">
+            <SelectContent className="**:cursor-pointer max-h-80 bg-white">
               <SelectItem value="none">선택 안함</SelectItem>
               {brandOptions.map((option) => (
                 <SelectItem key={option.value} value={option.value.toString()}>
@@ -106,10 +106,7 @@ export function ArticleMetaFields({
             작성자 <span className="text-red-500">*</span>
           </Label>
           <Input
-            className={cn(
-              "h-[36px] py-2",
-              errors.writer ? "border-red-500" : "",
-            )}
+            className={cn("h-9 py-2", errors.writer ? "border-red-500" : "")}
             id="writer"
             onChange={(e) => onChange("writer", e.target.value)}
             placeholder="작성자 이름"

@@ -28,14 +28,14 @@ export function Company() {
     <section className="min-w-7xl relative px-5 max-sm:min-w-full max-sm:px-0">
       <div
         className={cn(
-          "mx-auto max-w-7xl py-[140px]",
-          "max-sm:w-full max-sm:px-5 max-sm:pb-[72px] max-sm:pt-[50px]",
+          "py-35 mx-auto max-w-7xl",
+          "max-sm:pb-18 max-sm:pt-12.5 max-sm:w-full max-sm:px-5",
         )}
       >
         <h2
           className={cn(
             "text-title-2 mb-20 font-bold",
-            "max-sm:text-title-3 max-sm:mb-[60px]",
+            "max-sm:text-title-3 max-sm:mb-15",
           )}
         >
           SeoulMoment Company.
@@ -72,7 +72,7 @@ export function Company() {
               </div>
               <p
                 className={cn(
-                  "text-title-4 w-[790px] font-medium",
+                  "text-title-4 w-197.5 font-medium",
                   "max-sm:text-body-3 max-sm:w-auto",
                 )}
               >

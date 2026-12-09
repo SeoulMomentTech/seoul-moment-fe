@@ -96,7 +96,7 @@ export function VariantSection({
                   SKU <span className="text-red-500">*</span>
                 </Label>
                 <Input
-                  className="h-[40px] bg-gray-50"
+                  className="h-10 bg-gray-50"
                   disabled={isPending}
                   id={`variant-sku-${index}`}
                   onChange={(event) =>
@@ -111,7 +111,7 @@ export function VariantSection({
                   재고 수량 <span className="text-red-500">*</span>
                 </Label>
                 <Input
-                  className="h-[40px] bg-gray-50"
+                  className="h-10 bg-gray-50"
                   disabled={isPending}
                   id={`variant-stock-${index}`}
                   onChange={(event) =>
@@ -130,7 +130,7 @@ export function VariantSection({
               <div className="relative">
                 <Plus className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-500" />
                 <button
-                  className="h-[40px] w-full cursor-pointer rounded-md bg-gray-50 px-10 text-left text-sm text-gray-700"
+                  className="h-10 w-full cursor-pointer rounded-md bg-gray-50 px-10 text-left text-sm text-gray-700"
                   disabled={isPending}
                   id={`variant-options-${index}`}
                   onClick={() => onOpenOptionModal(index)}
@@ -160,7 +160,6 @@ export function VariantSection({
                               .join(", "),
                           });
                         }}
-
                       />
                     ))}
                   </div>

@@ -27,7 +27,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`border-black/12 rounded-[12px] border bg-white p-4 ${className}`}
+      className={`border-black/12 rounded-xl border bg-white p-4 ${className}`}
     >
       {children}
     </div>

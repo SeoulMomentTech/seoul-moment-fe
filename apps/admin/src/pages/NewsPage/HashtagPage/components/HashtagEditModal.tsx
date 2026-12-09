@@ -79,7 +79,7 @@ export function HashtagEditModal({
           <div className="space-y-2">
             <Label htmlFor="editHashtagNameKo">해시태그 이름(한국어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="editHashtagNameKo"
               placeholder="예: 서울"
               {...register("ko", { required: true })}
@@ -94,7 +94,7 @@ export function HashtagEditModal({
           <div className="space-y-2">
             <Label htmlFor="editHashtagNameEn">해시태그 이름(영어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="editHashtagNameEn"
               placeholder="예: Seoul"
               {...register("en", { required: true })}
@@ -107,7 +107,7 @@ export function HashtagEditModal({
           <div className="space-y-2">
             <Label htmlFor="editHashtagNameZh">해시태그 이름(중국어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="editHashtagNameZh"
               placeholder="예: 首爾"
               {...register("zh", { required: true })}

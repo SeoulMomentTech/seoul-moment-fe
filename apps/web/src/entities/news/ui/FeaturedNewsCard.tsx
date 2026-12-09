@@ -25,8 +25,8 @@ export function FeaturedMainNewsCard({
   return (
     <div
       className={cn(
-        "flex h-[596px] w-[460px] flex-col justify-end bg-cover bg-center",
-        "max-sm:h-[457px] max-sm:w-full",
+        "h-149 w-115 flex flex-col justify-end bg-cover bg-center",
+        "max-sm:h-114.25 max-sm:w-full",
         "bg-black/50",
         className,
       )}
@@ -36,7 +36,7 @@ export function FeaturedMainNewsCard({
       }}
     >
       <Card
-        className="px-[30px] pb-[50px] text-white"
+        className="px-7.5 pb-12.5 text-white"
         extraInfo={
           <AuthorWithDate author={author} date={date} textColor="white" />
         }
@@ -79,15 +79,15 @@ export function FeaturedSubNewsCard({
   return (
     <div
       className={cn(
-        "flex h-[596px] w-[370px] flex-col gap-5",
-        "max-sm:flex max-sm:h-[435px] max-sm:w-[264px] max-sm:justify-end max-sm:px-5",
+        "h-149 w-92.5 flex flex-col gap-5",
+        "max-sm:h-108.75 max-sm:w-66 max-sm:flex max-sm:justify-end max-sm:px-5",
         className,
       )}
     >
       <figure
         className={cn(
-          "relative flex h-[498px] flex-col bg-black bg-contain bg-center bg-no-repeat",
-          "max-sm:h-[342px]",
+          "h-124.5 relative flex flex-col bg-black bg-contain bg-center bg-no-repeat",
+          "max-sm:h-85.5",
         )}
       >
         <BaseImage
@@ -98,7 +98,7 @@ export function FeaturedSubNewsCard({
         />
       </figure>
       <Card
-        contentWrapperClassName="gap-[20px]"
+        contentWrapperClassName="gap-5"
         extraInfo={<AuthorWithDate author={author} date={date} />}
         subTitle={<p className="max-sm:text-body-3 line-clamp-3">{subTitle}</p>}
         title={

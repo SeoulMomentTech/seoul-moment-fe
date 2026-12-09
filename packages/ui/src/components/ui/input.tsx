@@ -4,7 +4,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
   return (
     <input
       className={cn(
-        "w-full rounded-[4px] border border-black/20 px-[12px] py-[16px]",
+        "w-full rounded-sm border border-black/20 px-3 py-4",
         "disabled:cursor-not-allowed disabled:bg-black/5",
         "placeholder:text-black/40",
         className,

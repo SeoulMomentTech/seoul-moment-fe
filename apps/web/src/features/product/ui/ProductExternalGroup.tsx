@@ -34,7 +34,7 @@ export default function ProductExternalGroup({
   return (
     <div
       className={cn(
-        "flex gap-[8px]",
+        "flex gap-2",
         items.length > 1 && "grid grid-cols-2",
         className,
       )}
@@ -42,7 +42,7 @@ export default function ProductExternalGroup({
     >
       {items.map((item) => (
         <Button
-          className="h-[46px] w-full"
+          className="h-11.5 w-full"
           key={item.id}
           onClick={() => handleOpenExternalUrl(item.url)}
           role="link"

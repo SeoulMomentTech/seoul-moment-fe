@@ -58,7 +58,7 @@ const ProductCategory = ({
 
   return (
     <Accordion collapsible type="single">
-      <AccordionItem className="pl-[14px]" hideBorder value={category.name}>
+      <AccordionItem className="pl-3.5" hideBorder value={category.name}>
         <AccordionTrigger
           className="font-semibold"
           onClick={() => setIsOpen(!isOpen)}
@@ -91,11 +91,11 @@ const ProductSubCategory = ({
   const { data: categories } = useProductCategory(categoryId);
 
   return (
-    <AccordionContent className="flex flex-col pb-0 pl-[12px]">
+    <AccordionContent className="flex flex-col pb-0 pl-3">
       {categories.map((category) => (
         <Button
           className={cn(
-            "justify-start px-0 py-[10px] text-start text-black/40",
+            "justify-start px-0 py-2.5 text-start text-black/40",
             "hover:bg-transparent hover:text-black",
             filter.productCategoryId === category.id && "text-black",
           )}

@@ -51,7 +51,7 @@ export function LikeCount({
         aria-label={active ? t("unlike") : t("like")}
         aria-pressed={active}
         className={cn(
-          "flex cursor-pointer items-center gap-[4px] disabled:opacity-50",
+          "flex cursor-pointer items-center gap-1 disabled:opacity-50",
           colorClass,
           className,
         )}
@@ -65,7 +65,7 @@ export function LikeCount({
   }
 
   return (
-    <div className={cn("flex items-center gap-[4px]", colorClass, className)}>
+    <div className={cn("flex items-center gap-1", colorClass, className)}>
       {content}
     </div>
   );

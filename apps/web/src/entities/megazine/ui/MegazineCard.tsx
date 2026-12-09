@@ -13,13 +13,13 @@ interface MegazineCardProps {
 export function MegazineCard({ title, imageUrl }: MegazineCardProps) {
   return (
     <Card
-      className={cn("w-[400px] gap-[20px]", "max-sm:w-auto")}
+      className={cn("w-100 gap-5", "max-sm:w-auto")}
       image={
         <BaseImage
           alt=""
           className={cn(
-            "h-[260px] bg-slate-300 object-cover",
-            "max-sm:h-[210px] max-sm:w-full",
+            "h-65 bg-slate-300 object-cover",
+            "max-sm:h-52.5 max-sm:w-full",
           )}
           height={260}
           src={imageUrl}

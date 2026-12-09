@@ -13,7 +13,7 @@ const FIELD_BASE_CLASS = cn(
   "rounded-md border-gray-300 bg-white px-3 text-sm text-gray-900",
   "placeholder:text-gray-400",
   "transition-[border-color,box-shadow] focus-visible:border-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900/10",
-  "aria-[invalid=true]:border-red-500 aria-[invalid=true]:ring-red-500/10",
+  "aria-invalid:border-red-500 aria-invalid:ring-red-500/10",
 );
 
 /** CompactInput 과 높이·테두리를 맞춘 SelectTrigger */

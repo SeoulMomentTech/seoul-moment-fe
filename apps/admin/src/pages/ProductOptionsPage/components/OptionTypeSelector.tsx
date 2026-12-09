@@ -21,7 +21,7 @@ export function OptionTypeSelector() {
         <SelectTrigger className="bg-white">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent className="max-h-[300px] bg-white">
+        <SelectContent className="max-h-75 bg-white">
           <SelectItem disabled value="none">
             옵션 분류 리스트
           </SelectItem>

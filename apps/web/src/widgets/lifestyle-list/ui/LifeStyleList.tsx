@@ -38,8 +38,8 @@ export default function LifeStyleList({ className }: LifeStyleListProps) {
     <>
       <div
         className={cn(
-          "grid gap-x-[40px] gap-y-[50px]",
-          "max-sm:flex max-sm:flex-col max-sm:gap-[30px]",
+          "gap-y-12.5 grid gap-x-10",
+          "max-sm:gap-7.5 max-sm:flex max-sm:flex-col",
           className,
         )}
         style={{

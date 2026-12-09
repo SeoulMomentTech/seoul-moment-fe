@@ -194,7 +194,7 @@ export function SnsSignupForm() {
   return (
     <>
       <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
-        <VStack className="w-full pt-[64px]" gap={16}>
+        <VStack className="w-full pt-16" gap={16}>
           {isReady ? (
             // LINE 은 이메일을 주지 않을 수 있다. 없으면 계정 필드를 노출하지 않는다.
             context.email && (
@@ -255,11 +255,11 @@ export function SnsSignupForm() {
           values={consents}
         />
 
-        <div className="w-full pt-[30px]">
+        <div className="pt-7.5 w-full">
           <button
             className={cn(
-              "flex w-full cursor-pointer items-center justify-center rounded-[4px]",
-              "bg-black px-[20px] py-[16px] font-semibold text-white",
+              "flex w-full cursor-pointer items-center justify-center rounded-sm",
+              "bg-black px-5 py-4 font-semibold text-white",
               "disabled:cursor-not-allowed disabled:bg-black/10 disabled:text-black/40",
               "max-md:h-12",
             )}

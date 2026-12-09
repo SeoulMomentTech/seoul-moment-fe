@@ -46,7 +46,7 @@ export function OrderBar({
         </span>
       </div>
       <Button
-        className="h-12 w-full rounded-[4px]"
+        className="h-12 w-full rounded-sm"
         disabled={!canSubmit || isSubmitting}
         onClick={onSubmit}
         type="button"

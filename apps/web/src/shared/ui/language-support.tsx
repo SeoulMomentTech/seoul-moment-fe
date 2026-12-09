@@ -25,9 +25,9 @@ export function LanguageSupport() {
       <DropdownMenuTrigger asChild>
         <button
           className={cn(
-            "flex min-w-[66px] items-center justify-between px-[10px] text-start",
-            "text-body-3 rounded-[8px]",
-            "cursor-pointer max-md:min-w-[120px]",
+            "min-w-16.5 flex items-center justify-between px-2.5 text-start",
+            "text-body-3 rounded-lg",
+            "max-md:min-w-30 cursor-pointer",
           )}
           type="button"
         >
@@ -36,7 +36,7 @@ export function LanguageSupport() {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        className="focus:ring-transparent! text-body-3 min-w-[66px] bg-white max-md:min-w-[120px]"
+        className="focus:ring-transparent! text-body-3 min-w-16.5 max-md:min-w-30 bg-white"
         side="top"
       >
         <DropdownMenuGroup>

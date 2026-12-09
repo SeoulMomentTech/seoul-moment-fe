@@ -85,8 +85,8 @@ export default function ProductImageZoomModal({
         <DrawerContent
           className={cn(
             "bg-black",
-            "data-[vaul-drawer-direction=bottom]:h-[100dvh]",
-            "data-[vaul-drawer-direction=bottom]:max-h-[100dvh]",
+            "data-[vaul-drawer-direction=bottom]:h-dvh",
+            "data-[vaul-drawer-direction=bottom]:max-h-dvh",
             "data-[vaul-drawer-direction=bottom]:rounded-none",
           )}
         >
@@ -109,7 +109,7 @@ export default function ProductImageZoomModal({
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent
-        className="h-[90vh] max-h-[900px] w-[900px] max-w-[90vw] overflow-hidden border-none bg-black p-0 sm:max-w-[900px]"
+        className="max-h-225 w-225 sm:max-w-225 h-[90vh] max-w-[90vw] overflow-hidden border-none bg-black p-0"
         showCloseButton={false}
       >
         <DialogTitle className="sr-only">{productName}</DialogTitle>

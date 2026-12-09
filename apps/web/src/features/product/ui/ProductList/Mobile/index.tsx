@@ -31,12 +31,12 @@ export default function Mobile({ filter }: MobileProps) {
 
   return (
     <div>
-      <div className={cn("flex flex-col gap-[12px]")}>
-        <section className="flex flex-col gap-[20px] pb-[50px]">
-          <div className="flex h-[56px] items-center justify-between py-[20px]">
+      <div className={cn("flex flex-col gap-3")}>
+        <section className="pb-12.5 flex flex-col gap-5">
+          <div className="flex h-14 items-center justify-between py-5">
             <ProductFilterSheet handleIsOpen={update} isOpen={isOpen}>
               <Button
-                className="flex h-full gap-[4px] p-0"
+                className="flex h-full gap-1 p-0"
                 size="sm"
                 variant="ghost"
               >

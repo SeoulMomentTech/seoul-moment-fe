@@ -17,16 +17,10 @@ export function AlertModal({
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogTitle />
-      <DialogContent
-        className="w-[300px] px-[32px] pb-[32px] pt-[40px]"
-        showCloseButton={false}
-      >
-        <div className="flex flex-col gap-[32px]">
+      <DialogContent className="w-75 px-8 pb-8 pt-10" showCloseButton={false}>
+        <div className="flex flex-col gap-8">
           {children}
-          <Button
-            className="px-[20px] py-[16px] font-semibold"
-            onClick={onClickOK}
-          >
+          <Button className="px-5 py-4 font-semibold" onClick={onClickOK}>
             OK
           </Button>
         </div>

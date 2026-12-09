@@ -38,8 +38,8 @@ export function BrandOfflinePopup({ popupList }: BrandOnlineEventProps) {
   return (
     <section
       className={cn(
-        "min-w-7xl w-full border-b border-black/10 bg-white py-[100px]",
-        "max-sm:min-w-auto max-sm:py-[60px]",
+        "min-w-7xl py-25 w-full border-b border-black/10 bg-white",
+        "max-sm:min-w-auto max-sm:py-15",
       )}
     >
       <div className="mx-auto max-w-7xl px-4 max-sm:px-0">
@@ -55,7 +55,7 @@ export function BrandOfflinePopup({ popupList }: BrandOnlineEventProps) {
           />
 
           <div className="w-full max-sm:px-0">
-            <div className="flex w-full flex-row gap-10 max-sm:flex-col max-sm:gap-[30px]">
+            <div className="max-sm:gap-7.5 flex w-full flex-row gap-10 max-sm:flex-col">
               <BrandOfflinePopupSlider
                 imageUrlList={activeEvent.imageUrlList}
                 title={activeEvent.title}

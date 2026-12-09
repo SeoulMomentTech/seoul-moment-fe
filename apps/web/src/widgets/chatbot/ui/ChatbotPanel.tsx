@@ -128,7 +128,7 @@ export default function ChatbotPanel({ triggerRef }: ChatbotPanelProps) {
           "animate-in fade-in-0 duration-slow",
           isMobile
             ? "slide-in-from-bottom-2 inset-0"
-            : "zoom-in-95 bottom-24 right-6 h-[min(560px,calc(100vh-140px))] w-[380px] rounded-2xl shadow-2xl",
+            : "zoom-in-95 w-95 bottom-24 right-6 h-[min(560px,calc(100vh-140px))] rounded-2xl shadow-2xl",
         )}
         ref={panelRef}
         role="dialog"

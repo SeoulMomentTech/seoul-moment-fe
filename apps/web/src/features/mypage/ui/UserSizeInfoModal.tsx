@@ -62,7 +62,7 @@ export function UserSizeInfoModal({
     return (
       <Drawer onOpenChange={onOpenChange} open={open}>
         <DrawerContent className="border-none data-[vaul-drawer-direction=bottom]:mt-0 data-[vaul-drawer-direction=bottom]:h-screen data-[vaul-drawer-direction=bottom]:max-h-screen data-[vaul-drawer-direction=bottom]:rounded-none">
-          <div className="flex h-full flex-col gap-[28px] overflow-y-auto px-[20px] pb-[24px] pt-[12px]">
+          <div className="flex h-full flex-col gap-7 overflow-y-auto px-5 pb-6 pt-3">
             <div className="flex items-center">
               <button
                 aria-label={t("back")}
@@ -97,7 +97,7 @@ export function UserSizeInfoModal({
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent
-        className="flex max-h-[90vh] flex-col gap-[28px] overflow-y-auto border-none px-[24px] pb-[24px] pt-[32px] sm:max-w-[460px]"
+        className="sm:max-w-115 flex max-h-[90vh] flex-col gap-7 overflow-y-auto border-none px-6 pb-6 pt-8"
         showCloseButton={false}
       >
         <div className="flex flex-col gap-2 text-center">

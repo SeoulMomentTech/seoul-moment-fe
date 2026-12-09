@@ -61,7 +61,7 @@ export function BrandIntroduction({
         "max-sm:w-full max-sm:py-10",
       )}
     >
-      <div className="mx-auto max-w-[846px] px-4 max-sm:px-5">
+      <div className="max-w-211.5 mx-auto px-4 max-sm:px-5">
         <VStack align="center" className="max-sm:items-start" gap={30}>
           {/* Header row for mobile / Top right for desktop */}
           <div className="flex w-full justify-end max-sm:items-center max-sm:justify-between">
@@ -94,7 +94,7 @@ export function BrandIntroduction({
             <span className="text-body-3 font-semibold text-neutral-800 max-sm:hidden">
               {brand.name}
             </span>
-            <div className="relative h-20 w-[153px]">
+            <div className="w-38.25 relative h-20">
               <Image
                 alt={brand.name}
                 className="object-contain"
@@ -111,7 +111,7 @@ export function BrandIntroduction({
             className="text-center max-sm:items-start max-sm:text-left"
             gap={20}
           >
-            <p className="text-body-3 max-w-[846px] whitespace-pre-wrap leading-normal text-neutral-800">
+            <p className="text-body-3 max-w-211.5 whitespace-pre-wrap leading-normal text-neutral-800">
               {brand.description}
             </p>
             <p className="text-body-5 w-full leading-normal text-neutral-400">
@@ -124,8 +124,8 @@ export function BrandIntroduction({
             <Link
               className={cn(
                 "flex items-center justify-center rounded-sm border",
-                "text-body-2 h-12 w-[124px] border-neutral-200 font-semibold max-sm:flex-1",
-                "max-sm:text-body-3 max-sm:h-[38px] max-sm:w-[155px]",
+                "text-body-2 w-31 h-12 border-neutral-200 font-semibold max-sm:flex-1",
+                "max-sm:text-body-3 max-sm:h-9.5 max-sm:w-38.75",
               )}
               href={`/brand/${brand.id}`}
             >
@@ -134,8 +134,8 @@ export function BrandIntroduction({
             <Link
               className={cn(
                 "flex items-center justify-center rounded-sm border",
-                "text-body-2 h-12 w-[124px] border-neutral-200 font-semibold max-sm:flex-1",
-                "max-sm:text-body-3 max-sm:h-[38px] max-sm:w-[155px]",
+                "text-body-2 w-31 h-12 border-neutral-200 font-semibold max-sm:flex-1",
+                "max-sm:text-body-3 max-sm:h-9.5 max-sm:w-38.75",
               )}
               href={`/product?brandId=${brand.id}`}
             >

@@ -116,7 +116,7 @@ export function SubCategoryEditModal({
               서브 카테고리 이름(한국어) *
             </Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               disabled={isSubmitting}
               id="editSubcategoryNameKo"
               placeholder="예: 남성의류"
@@ -133,7 +133,7 @@ export function SubCategoryEditModal({
               서브 카테고리 이름(영어)
             </Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               disabled={isSubmitting}
               id="editSubcategoryNameEn"
               placeholder="예: Men's Clothing"
@@ -145,7 +145,7 @@ export function SubCategoryEditModal({
               서브 카테고리 이름(중국어)
             </Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               disabled={isSubmitting}
               id="editSubcategoryNameZh"
               placeholder="예: 男装"
@@ -155,7 +155,7 @@ export function SubCategoryEditModal({
           <div className="space-y-2">
             <Label htmlFor="editParentCategoryId">상위 카테고리 ID *</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               disabled={isSubmitting}
               id="editParentCategoryId"
               inputMode="numeric"
@@ -219,7 +219,11 @@ export function SubCategoryEditModal({
           <Button onClick={handleClose} type="button" variant="outline">
             취소
           </Button>
-          <Button aria-label="수정제출" disabled={isSubmitting || !isValid} type="submit">
+          <Button
+            aria-label="수정제출"
+            disabled={isSubmitting || !isValid}
+            type="submit"
+          >
             {isSubmitting ? "수정 중..." : "수정"}
           </Button>
         </div>
