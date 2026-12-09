@@ -73,6 +73,7 @@
     "@vitejs/plugin-react": "catalog:stable",
     "dotenv": "^16.6.1",
     "eslint": "catalog:stable",
+    "eslint-plugin-better-tailwindcss": "catalog:stable",
     "google-auth-library": "^10.1.0",
     "googleapis": "^150.0.1",
     "jsdom": "26.0.0",

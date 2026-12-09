@@ -45,6 +45,7 @@
     "@typescript/native": "catalog:stable",
     "@vitejs/plugin-react": "catalog:stable",
     "eslint": "catalog:stable",
+    "eslint-plugin-better-tailwindcss": "catalog:stable",
     "eslint-plugin-react-hooks": "catalog:stable",
     "eslint-plugin-react-refresh": "catalog:stable",
     "globals": "catalog:stable",
