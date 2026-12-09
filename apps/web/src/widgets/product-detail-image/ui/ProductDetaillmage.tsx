@@ -15,11 +15,11 @@ export default function ProductDetaillmage({
   children,
 }: ProductDetailImageProps) {
   return (
-    <div className="relative px-[20px] max-sm:px-0">
+    <div className="relative px-5 max-sm:px-0">
       <div
         className={cn(
-          "h-[800px] bg-gray-300",
-          "max-sm:h-[500px]",
+          "h-200 bg-gray-300",
+          "max-sm:h-125",
           showMore && "h-full max-sm:h-full",
         )}
       >

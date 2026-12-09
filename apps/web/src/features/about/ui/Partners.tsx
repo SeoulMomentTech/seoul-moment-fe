@@ -41,13 +41,13 @@ export function Partners() {
   return (
     <section
       className={cn(
-        "min-w-7xl relative h-[754px] px-5",
+        "min-w-7xl h-188.5 relative px-5",
         "max-sm:h-auto max-sm:min-w-full",
       )}
     >
       <div
         className={cn(
-          "z-1 relative mx-auto max-w-7xl pb-[100px] pt-[140px] max-sm:py-[50px]",
+          "z-1 pb-25 pt-35 max-sm:py-12.5 relative mx-auto max-w-7xl",
         )}
       >
         <h2
@@ -59,14 +59,14 @@ export function Partners() {
           {t("partners")}
         </h2>
 
-        <div className="flex flex-col gap-10 max-sm:gap-[30px]">
+        <div className="max-sm:gap-7.5 flex flex-col gap-10">
           {activeId && (
             <Tabs
               className="border-b border-b-black/10 max-sm:pl-5"
               onValueChange={(value) => setSelectedId(Number(value))}
               value={activeId.toString()}
             >
-              <TabsList className="flex h-[50px] items-center gap-[30px]">
+              <TabsList className="h-12.5 gap-7.5 flex items-center">
                 {categories.map((category) => (
                   <TabsTrigger
                     className="text-body-1"
@@ -82,7 +82,7 @@ export function Partners() {
 
           {shouldShowEmpty ? (
             <Empty
-              className="h-[360px] w-full max-sm:px-5"
+              className="h-90 w-full max-sm:px-5"
               description={t("no_partners_found")}
               icon={
                 <UsersIcon className="text-black/30" height={24} width={24} />
@@ -98,7 +98,7 @@ export function Partners() {
               animate={{ opacity: 1, y: 0 }}
               className={cn(
                 "inline-flex gap-10 max-sm:px-5",
-                "max-sm:flex-col max-sm:items-center max-sm:gap-[30px]",
+                "max-sm:gap-7.5 max-sm:flex-col max-sm:items-center",
               )}
               initial={{ opacity: 0, y: 8 }}
               key={`partners-${activeId}`}
@@ -106,7 +106,7 @@ export function Partners() {
             >
               {partnerList.slice(0, 3).map((item) => (
                 <PartnerCard
-                  className="h-[360px] w-full max-w-[400px] gap-[30px]"
+                  className="h-90 max-w-100 gap-7.5 w-full"
                   imageUrl={item.image}
                   key={item.id}
                   link={item.link}

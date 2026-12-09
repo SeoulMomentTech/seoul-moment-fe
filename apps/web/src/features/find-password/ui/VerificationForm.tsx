@@ -177,7 +177,7 @@ export function VerificationForm({
         </VStack>
 
         <Button
-          className="text-body-2 h-auto w-full rounded-[4px] px-[20px] py-[16px] font-semibold text-white"
+          className="text-body-2 h-auto w-full rounded-sm px-5 py-4 font-semibold text-white"
           disabled={!isVerified}
           onClick={handleProceed}
           type="button"

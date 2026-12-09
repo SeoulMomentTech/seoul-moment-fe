@@ -6,64 +6,61 @@ export default function ProductDetailLoading() {
   return (
     <div
       className={cn(
-        "px-[20px] pb-[100px] pt-[106px]",
-        "max-sm:px-0 max-sm:pb-0 max-sm:pt-[56px]",
+        "pb-25 pt-26.5 px-5",
+        "max-sm:px-0 max-sm:pb-0 max-sm:pt-14",
       )}
     >
-      <section className={cn("mx-auto w-[1200px]", "max-sm:w-full")}>
+      <section className={cn("w-300 mx-auto", "max-sm:w-full")}>
         <div
           className={cn(
-            "flex gap-[80px] border-b border-b-black/10 pb-[50px]",
-            "max-sm:flex-col max-sm:gap-[30px] max-sm:border-b-transparent max-sm:pb-0",
+            "pb-12.5 flex gap-20 border-b border-b-black/10",
+            "max-sm:gap-7.5 max-sm:flex-col max-sm:border-b-transparent max-sm:pb-0",
           )}
         >
           {/* 갤러리 */}
           <Skeleton
             className={cn(
-              "h-[560px] w-[560px] shrink-0",
-              "max-sm:h-[375px] max-sm:w-full",
+              "h-140 w-140 shrink-0",
+              "max-sm:h-93.75 max-sm:w-full",
             )}
           />
           {/* 상품 정보 */}
-          <div className="flex w-full flex-col max-sm:px-[20px]">
-            <Skeleton className="mb-[20px] h-[36px] w-[70%] max-sm:h-[24px]" />
-            <div className="flex items-center justify-between py-[10px]">
-              <div className="flex items-center gap-[10px]">
-                <Skeleton className="h-[40px] w-[40px] rounded-full" />
-                <Skeleton className="h-[20px] w-[120px]" />
+          <div className="flex w-full flex-col max-sm:px-5">
+            <Skeleton className="mb-5 h-9 w-[70%] max-sm:h-6" />
+            <div className="flex items-center justify-between py-2.5">
+              <div className="flex items-center gap-2.5">
+                <Skeleton className="h-10 w-10 rounded-full" />
+                <Skeleton className="w-30 h-5" />
               </div>
-              <Skeleton className="h-[20px] w-[50px]" />
+              <Skeleton className="w-12.5 h-5" />
             </div>
             <div
               className={cn(
-                "flex flex-col gap-[30px] border-b border-b-black/10 pb-[20px] pt-[10px]",
-                "max-sm:gap-[20px]",
+                "gap-7.5 flex flex-col border-b border-b-black/10 pb-5 pt-2.5",
+                "max-sm:gap-5",
               )}
             >
-              <Skeleton className="h-[20px] w-[160px]" />
-              <div className="flex flex-col gap-[20px]">
-                <Skeleton className="h-[20px] w-[200px]" />
-                <Skeleton className="h-[28px] w-[180px]" />
+              <Skeleton className="h-5 w-40" />
+              <div className="flex flex-col gap-5">
+                <Skeleton className="w-50 h-5" />
+                <Skeleton className="w-45 h-7" />
               </div>
             </div>
             <div
               className={cn(
-                "flex flex-col gap-[20px] pb-[50px] pt-[20px]",
-                "max-sm:gap-[16px] max-sm:pb-[16px]",
+                "pb-12.5 flex flex-col gap-5 pt-5",
+                "max-sm:gap-4 max-sm:pb-4",
               )}
             >
-              <Skeleton className="h-[20px] w-[240px]" />
-              <Skeleton className="h-[20px] w-[220px]" />
-              <Skeleton className="h-[20px] w-[200px]" />
+              <Skeleton className="h-5 w-60" />
+              <Skeleton className="w-55 h-5" />
+              <Skeleton className="w-50 h-5" />
             </div>
           </div>
         </div>
         {/* 상세 이미지 */}
         <Skeleton
-          className={cn(
-            "mt-[50px] h-[800px] w-full",
-            "max-sm:mt-[30px] max-sm:h-[400px]",
-          )}
+          className={cn("mt-12.5 h-200 w-full", "max-sm:mt-7.5 max-sm:h-100")}
         />
       </section>
     </div>

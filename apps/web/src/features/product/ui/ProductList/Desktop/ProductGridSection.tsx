@@ -21,9 +21,9 @@ export default function ProductGridSection({
   filter,
 }: ProductGridSectionProps) {
   return (
-    <section className="flex min-w-0 flex-1 flex-col gap-[20px]">
+    <section className="flex min-w-0 flex-1 flex-col gap-5">
       <div>
-        <div className="mb-[20px] flex items-center justify-between">
+        <div className="mb-5 flex items-center justify-between">
           <div />
           <FilterBar>
             <Suspense fallback={<FilterBar.SortSkeleton />}>

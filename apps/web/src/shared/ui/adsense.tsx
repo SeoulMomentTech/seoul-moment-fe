@@ -139,7 +139,7 @@ export function AdSense({
     return (
       <div
         className={cn(
-          "flex min-h-[90px] items-center justify-center border border-dashed border-gray-300 text-xs text-gray-400",
+          "min-h-22.5 flex items-center justify-center border border-dashed border-gray-300 text-xs text-gray-400",
           className,
         )}
         style={style}

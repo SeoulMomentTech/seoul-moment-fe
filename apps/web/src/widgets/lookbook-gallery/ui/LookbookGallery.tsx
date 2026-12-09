@@ -13,8 +13,8 @@ export function LookbookGallery({ className }: LookbookGalleryProps) {
   return (
     <div
       className={cn(
-        "grid grid-cols-3 gap-[20px] [grid-auto-rows:412px]",
-        "max-sm:gap-0 max-sm:[grid-auto-rows:120px]",
+        "auto-rows-103 grid grid-cols-3 gap-5",
+        "max-sm:auto-rows-30 max-sm:gap-0",
         className,
       )}
     >

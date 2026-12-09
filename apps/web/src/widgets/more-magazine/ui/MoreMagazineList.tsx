@@ -17,7 +17,7 @@ interface MoreMagazineListProps {
 
 export function MoreMagazineList({ magazines, type }: MoreMagazineListProps) {
   return (
-    <div className="flex gap-[40px] max-sm:hidden">
+    <div className="flex gap-10 max-sm:hidden">
       {magazines.map((magazine) => (
         <Link href={`/${type}/${magazine.id}`} key={magazine.id}>
           <MegazineCard imageUrl={magazine.banner} title={magazine.title} />

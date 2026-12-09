@@ -65,7 +65,7 @@ export function CartBar({
         )}
       </p>
       {orderHref ? (
-        <Button asChild className="h-12 w-full rounded-[4px]">
+        <Button asChild className="h-12 w-full rounded-sm">
           <Link
             className="flex w-full items-center justify-center"
             href={orderHref}
@@ -77,7 +77,7 @@ export function CartBar({
         <>
           <Button
             aria-describedby="cart-bar-hint"
-            className="h-12 w-full rounded-[4px]"
+            className="h-12 w-full rounded-sm"
             disabled
             type="button"
           >

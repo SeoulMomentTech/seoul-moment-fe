@@ -27,9 +27,9 @@ export function NewsPageContent({ promise }: NewsPageContentProps) {
     <section>
       <section
         className={cn(
-          "mx-auto mb-[100px] mt-[106px] flex h-[480px] w-[1280px] gap-[40px]",
-          "max-sm:h-auto max-sm:w-full max-sm:flex-col max-sm:gap-[50px]",
-          "max-sm:mt-[56px]",
+          "mb-25 mt-26.5 h-120 w-7xl mx-auto flex gap-10",
+          "max-sm:gap-12.5 max-sm:h-auto max-sm:w-full max-sm:flex-col",
+          "max-sm:mt-14",
         )}
       >
         {featured && (
@@ -37,10 +37,7 @@ export function NewsPageContent({ promise }: NewsPageContentProps) {
             <FeaturedMainNewsCard
               author={featured.writer}
               category={featured.newsCategoryName}
-              className={cn(
-                "h-[480px] w-[738px]",
-                "max-sm:h-[600px] max-sm:w-full",
-              )}
+              className={cn("h-120 w-184.5", "max-sm:h-150 max-sm:w-full")}
               date={featured.createDate}
               imageUrl={featured.homeImage}
               subTitle={featured.content}
@@ -53,11 +50,11 @@ export function NewsPageContent({ promise }: NewsPageContentProps) {
       {editorPickList.length > 0 && (
         <SectionWithLabel
           className={cn(
-            "mx-auto mb-[103px] w-[1280px]",
-            "max-sm:mb-[90px] max-sm:w-full",
+            "mb-25.75 w-7xl mx-auto",
+            "max-sm:mb-22.5 max-sm:w-full",
           )}
           label={
-            <h2 className="text-title-2 max-sm:text-title-4 mb-[30px] font-bold max-sm:mb-[20px] max-sm:px-[20px]">
+            <h2 className="text-title-2 max-sm:text-title-4 mb-7.5 font-bold max-sm:mb-5 max-sm:px-5">
               Editor’s Pick
             </h2>
           }
@@ -68,21 +65,21 @@ export function NewsPageContent({ promise }: NewsPageContentProps) {
       {hashtag.list.length > 0 && (
         <section
           className={cn(
-            "mx-auto mb-[100px] h-[618px] w-full min-w-[1280px] bg-black py-[100px]",
-            "max-sm:mb-[50px] max-sm:h-[511px] max-sm:min-w-full max-sm:max-w-none max-sm:flex-col",
-            "max-sm:py-[50px]",
+            "mb-25 h-154.5 min-w-7xl py-25 mx-auto w-full bg-black",
+            "max-sm:mb-12.5 max-sm:h-127.75 max-sm:min-w-full max-sm:max-w-none max-sm:flex-col",
+            "max-sm:py-12.5",
           )}
         >
           <div
             className={cn(
-              "mx-auto flex w-[1280px] gap-[130px]",
-              "max-sm:w-full max-sm:flex-col max-sm:gap-[40px]",
+              "w-7xl gap-32.5 mx-auto flex",
+              "max-sm:w-full max-sm:flex-col max-sm:gap-10",
             )}
           >
             <div
               className={cn(
-                "flex flex-col gap-[30px] text-white",
-                "max-sm:gap-[10px] max-sm:px-[20px]",
+                "gap-7.5 flex flex-col text-white",
+                "max-sm:gap-2.5 max-sm:px-5",
               )}
             >
               <span className="max-sm:text-body-3">Hot Keyword</span>
@@ -91,10 +88,7 @@ export function NewsPageContent({ promise }: NewsPageContentProps) {
               </h3>
             </div>
             <div
-              className={cn(
-                "h-[418px] w-[951px]",
-                "max-sm:h-auto max-sm:w-full",
-              )}
+              className={cn("h-104.5 w-237.75", "max-sm:h-auto max-sm:w-full")}
             >
               <HotKeywordList items={hashtag.list} />
             </div>
@@ -102,12 +96,9 @@ export function NewsPageContent({ promise }: NewsPageContentProps) {
         </section>
       )}
       <SectionWithLabel
-        className={cn(
-          "mx-auto mb-[100px] w-[1280px]",
-          "max-sm:w-full max-sm:px-[20px]",
-        )}
+        className={cn("mb-25 w-7xl mx-auto", "max-sm:w-full max-sm:px-5")}
         label={
-          <h2 className="text-title-2 max-sm:text-title-4 mb-[30px] font-bold max-sm:mb-[20px]">
+          <h2 className="text-title-2 max-sm:text-title-4 mb-7.5 font-bold max-sm:mb-5">
             Lifestyle
           </h2>
         }

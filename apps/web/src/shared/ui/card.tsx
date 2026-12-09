@@ -20,12 +20,12 @@ export function Card({
   contentWrapperClassName,
 }: CardProps) {
   return (
-    <div className={cn("flex flex-col gap-[30px]", className)}>
+    <div className={cn("gap-7.5 flex flex-col", className)}>
       {image}
-      <div className={cn("flex flex-col gap-[30px]", contentWrapperClassName)}>
+      <div className={cn("gap-7.5 flex flex-col", contentWrapperClassName)}>
         <div
           className={cn(
-            "flex flex-col gap-[10px]",
+            "flex flex-col gap-2.5",
             "max-sm:h-full max-sm:justify-between",
           )}
         >

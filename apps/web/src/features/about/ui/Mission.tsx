@@ -28,7 +28,7 @@ export function Mission() {
   return (
     <section
       className={cn(
-        "min-w-7xl relative min-h-[814px] overflow-clip text-white",
+        "min-w-7xl min-h-203.5 relative overflow-clip text-white",
         "max-sm:h-auto max-sm:min-w-full",
       )}
     >
@@ -44,7 +44,7 @@ export function Mission() {
       </ParallaxLayer>
       <div
         className={cn(
-          "z-1 relative mx-auto max-w-7xl px-5 py-[140px] max-sm:py-[50px]",
+          "z-1 py-35 max-sm:py-12.5 relative mx-auto max-w-7xl px-5",
         )}
       >
         <h2
@@ -58,12 +58,12 @@ export function Mission() {
         <div
           className={cn(
             "flex justify-between",
-            "max-sm:flex-col max-sm:gap-[60px]",
+            "max-sm:gap-15 max-sm:flex-col",
           )}
         >
           <h3
             className={cn(
-              "text-title-3 w-[522px] font-bold",
+              "text-title-3 w-130.5 font-bold",
               "max-sm:text-body-3 max-sm:w-auto",
             )}
           >
@@ -73,7 +73,7 @@ export function Mission() {
             {data.map((item, index) => (
               <Reveal
                 className={cn(
-                  "flex w-[570px] flex-col gap-[30px] border-b border-b-white/20 pb-10",
+                  "w-142.5 gap-7.5 flex flex-col border-b border-b-white/20 pb-10",
                   "max-sm:w-auto",
                 )}
                 index={index}

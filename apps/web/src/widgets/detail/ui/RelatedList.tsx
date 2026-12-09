@@ -21,16 +21,14 @@ export function RelatedList({ lastNews, type }: RelatedListProps) {
   const isEmpty = lastNews.length === 0;
 
   return (
-    <div
-      className={cn("mx-auto min-w-[1280px] bg-black/5", "max-sm:min-w-auto")}
-    >
+    <div className={cn("min-w-7xl mx-auto bg-black/5", "max-sm:min-w-auto")}>
       <SectionWithLabel
         className={cn(
-          "mx-auto w-[1280px] py-[100px]",
-          "max-sm:w-full max-sm:px-[20px] max-sm:py-[50px]",
+          "w-7xl py-25 mx-auto",
+          "max-sm:py-12.5 max-sm:w-full max-sm:px-5",
         )}
         label={
-          <div className="mb-[30px] flex w-full items-end justify-between max-sm:mb-[20px]">
+          <div className="mb-7.5 flex w-full items-end justify-between max-sm:mb-5">
             <h3 className="text-title-2 max-sm:text-title-4">
               <b>{t("explore_more_content")}</b>
             </h3>

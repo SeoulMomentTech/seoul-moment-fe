@@ -31,7 +31,7 @@ export default function ProductCard({
     <Card
       className={cn("gap-2.5", className)}
       contentWrapperClassName={cn(
-        "gap-[16px] max-sm:gap-[20px]",
+        "gap-4 max-sm:gap-5",
         contentWrapperClassName,
       )}
       extraInfo={
@@ -54,11 +54,7 @@ export default function ProductCard({
       }
       image={
         <figure
-          className={cn(
-            "h-[305px] w-[305px]",
-            "max-sm:size-52",
-            imageClassName,
-          )}
+          className={cn("h-76.25 w-76.25", "max-sm:size-52", imageClassName)}
         >
           <Image
             alt=""
@@ -78,7 +74,7 @@ export default function ProductCard({
           </span>
           <div
             className={cn(
-              "flex min-h-[21px] items-center gap-1",
+              "min-h-5.25 flex items-center gap-1",
               !data.colorCode && "hidden",
             )}
           >
@@ -97,7 +93,7 @@ export default function ProductCard({
           <span className="text-body-5 font-semibold">
             {data?.brandName ?? ""}
           </span>
-          <p className="text-body-3 min-h-[42px]">{data?.productName ?? ""}</p>
+          <p className="text-body-3 min-h-10.5">{data?.productName ?? ""}</p>
         </div>
       }
     />

@@ -12,18 +12,18 @@ interface MagazineCardInfoProps {
 
 const styleMap = {
   large: {
-    title: "text-[32px] max-sm:text-[24px]",
-    category: "text-[14px] max-sm:text-[12px]",
-    content: "text-[16px] max-sm:text-[14px]",
-    author: "text-[14px] max-sm:text-[13px]",
-    date: "text-[14px] max-sm:text-[13px]",
+    title: "text-title-2 max-sm:text-title-3",
+    category: "text-body-3 max-sm:text-body-5",
+    content: "text-body-2 max-sm:text-body-3",
+    author: "text-body-3 max-sm:text-body-4",
+    date: "text-body-3 max-sm:text-body-4",
   },
   normal: {
-    title: "text-[16px] max-sm:text-[18px] ",
-    category: "text-[13px] max-sm:text-[12px]",
-    content: "text-[14px] max-sm:text-[14px]",
-    author: "text-[14px] max-sm:text-[14px]",
-    date: "text-[14px] max-sm:text-[14px]",
+    title: "text-body-2 max-sm:text-body-1 ",
+    category: "text-body-4 max-sm:text-body-5",
+    content: "text-body-3 max-sm:text-body-3",
+    author: "text-body-3 max-sm:text-body-3",
+    date: "text-body-3 max-sm:text-body-3",
   },
 };
 
@@ -35,7 +35,7 @@ export function MagazineCardInfo({
   return (
     <div
       className={cn(
-        "flex w-[275px] flex-col justify-center gap-[20px]",
+        "w-68.75 flex flex-col justify-center gap-5",
         textColor === "white" ? "text-white" : "text-black",
         className,
       )}
@@ -43,17 +43,17 @@ export function MagazineCardInfo({
       <div className="flex items-center justify-between">
         <span className={styleMap[size].category}>SNEAKERS</span>
         <div className="flex items-center">
-          <div className="flex items-center gap-[4px]">
+          <div className="flex items-center gap-1">
             <HeartIcon height={14} width={14} />
             <span>100</span>
           </div>
           <Divider
             className={cn(
-              "mx-[8px] block",
+              "mx-2 block",
               textColor === "white" ? "bg-white/40" : "bg-black/40",
             )}
           />
-          <div className="flex gap-[4px]">
+          <div className="flex gap-1">
             <EyeIcon height={14} width={14} />
             <span>100</span>
           </div>
@@ -63,7 +63,7 @@ export function MagazineCardInfo({
         <b>사계절 신어도 좋은 여름 신발 추천, 베드락 샌들의 마운틴 글루</b>
       </h3>
       <p className={styleMap[size].content}>요약 내용입니다.</p>
-      <div className={cn("flex flex-col gap-[40px]", "max-sm:gap-[30px]")}>
+      <div className={cn("flex flex-col gap-10", "max-sm:gap-7.5")}>
         <span
           className={cn(
             "max-sm:hidden",
@@ -74,8 +74,8 @@ export function MagazineCardInfo({
           2025.05.26
         </span>
         <div className="flex items-center">
-          <div className="flex items-center gap-[4px]">
-            <div className="h-[24px] w-[24px] rounded-full bg-slate-300" />
+          <div className="flex items-center gap-1">
+            <div className="h-6 w-6 rounded-full bg-slate-300" />
             <span className={styleMap[size].author}>작가명</span>
           </div>
           <Divider

@@ -93,7 +93,7 @@ export function OptionValueAddModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="fixed inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative z-10 w-[440px] max-w-[90vw] rounded-xl bg-white p-6 shadow-2xl">
+      <div className="w-110 relative z-10 max-w-[90vw] rounded-xl bg-white p-6 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-semibold text-gray-900">옵션 값 추가</h3>
           <button

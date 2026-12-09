@@ -28,7 +28,7 @@ export function PasswordChecklist({ value }: Props) {
   const status = usePasswordRules(value);
 
   return (
-    <VStack className="w-full pb-[8px]" gap={10}>
+    <VStack className="w-full pb-2" gap={10}>
       {RULE_ORDER.map(({ key, labelKey }) => {
         const passed = status[key];
         return (

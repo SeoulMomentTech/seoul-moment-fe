@@ -30,13 +30,13 @@ export function RadioOption({
         return (
           <label
             className={cn(
-              "flex w-[48%] items-center justify-between px-[14px] py-[16px]",
+              "flex w-[48%] items-center justify-between px-3.5 py-4",
               "max-sm:w-full",
             )}
             htmlFor={`${option.optionId}`}
             key={option.optionId}
           >
-            <div className="flex items-center gap-[4px]">
+            <div className="flex items-center gap-1">
               <RadioGroupItem
                 id={`${option.optionId}`}
                 value={option.optionId.toString()}
@@ -45,7 +45,7 @@ export function RadioOption({
             </div>
             {option.colorCode && (
               <div
-                className="h-[16px] w-[32px] border border-black/40"
+                className="h-4 w-8 border border-black/40"
                 style={{
                   backgroundColor: option.colorCode,
                 }}

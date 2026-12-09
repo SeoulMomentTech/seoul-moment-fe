@@ -13,10 +13,10 @@ export function ContactUS() {
   return (
     <section
       className={cn(
-        "w-7xl flex h-[600px] pb-[92px] pt-[108px]",
+        "w-7xl h-150 pb-23 pt-27 flex",
         "items-center justify-between",
-        "max-sm:h-[537px] max-sm:w-auto max-sm:bg-black max-sm:px-5 max-sm:text-white",
-        "max-sm:flex-col-reverse max-sm:gap-10 max-sm:px-5 max-sm:py-[50px]",
+        "max-sm:h-134.25 max-sm:w-auto max-sm:bg-black max-sm:px-5 max-sm:text-white",
+        "max-sm:py-12.5 max-sm:flex-col-reverse max-sm:gap-10 max-sm:px-5",
       )}
     >
       <div className={cn("flex flex-col gap-10", "max-sm:w-full")}>
@@ -39,8 +39,8 @@ export function ContactUS() {
       </div>
       <div
         className={cn(
-          "h-[400px] w-[627px] bg-slate-300",
-          "max-sm:h-[220px] max-sm:w-full",
+          "h-100 w-156.75 bg-slate-300",
+          "max-sm:h-55 max-sm:w-full",
         )}
       >
         <Image

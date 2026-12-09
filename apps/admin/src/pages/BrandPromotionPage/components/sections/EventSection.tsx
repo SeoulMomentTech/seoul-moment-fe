@@ -66,7 +66,10 @@ function CouponLanguageTabs({
 
         return (
           <button
-            className={cn("rounded-[12px] px-3 py-[8px] text-sm font-medium transition", isActive ? "bg-white text-black shadow-sm" : "text-black/80")}
+            className={cn(
+              "rounded-xl px-3 py-2 text-sm font-medium transition",
+              isActive ? "bg-white text-black shadow-sm" : "text-black/80",
+            )}
             key={language.id}
             onClick={() => onLanguageChange(code)}
             type="button"
@@ -137,15 +140,15 @@ function CouponCard({
                 coupons: event.coupons.map((couponItem, itemCouponIndex) =>
                   itemCouponIndex === couponIndex
                     ? {
-                      ...couponItem,
-                      content: {
-                        ...couponItem.content,
-                        [activeLanguage]: {
-                          ...couponItem.content[activeLanguage],
-                          title: eventInput.target.value,
+                        ...couponItem,
+                        content: {
+                          ...couponItem.content,
+                          [activeLanguage]: {
+                            ...couponItem.content[activeLanguage],
+                            title: eventInput.target.value,
+                          },
                         },
-                      },
-                    }
+                      }
                     : couponItem,
                 ),
               })
@@ -165,15 +168,15 @@ function CouponCard({
                 coupons: event.coupons.map((couponItem, itemCouponIndex) =>
                   itemCouponIndex === couponIndex
                     ? {
-                      ...couponItem,
-                      content: {
-                        ...couponItem.content,
-                        [activeLanguage]: {
-                          ...couponItem.content[activeLanguage],
-                          description: eventInput.target.value,
+                        ...couponItem,
+                        content: {
+                          ...couponItem.content,
+                          [activeLanguage]: {
+                            ...couponItem.content[activeLanguage],
+                            description: eventInput.target.value,
+                          },
                         },
-                      },
-                    }
+                      }
                     : couponItem,
                 ),
               })
@@ -242,7 +245,7 @@ export function EventSection({
                   }
                   value={event.status}
                 >
-                  <SelectTrigger className="h-[48px] rounded-[10px] border-black/15 bg-white text-left">
+                  <SelectTrigger className="h-12 rounded-[10px] border-black/15 bg-white text-left">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-white">

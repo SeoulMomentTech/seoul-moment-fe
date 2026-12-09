@@ -11,7 +11,7 @@ export default function BrandProductCard(props: ProductItem) {
   return (
     <Card
       className="gap-2.5"
-      contentWrapperClassName="max-sm:gap-[20px]"
+      contentWrapperClassName="max-sm:gap-5"
       extraInfo={
         <div className="text-body-4 flex gap-2.5 text-black/40">
           <div className="flex items-center gap-1">
@@ -28,7 +28,7 @@ export default function BrandProductCard(props: ProductItem) {
       }
       image={
         <figure
-          className={cn("h-[305px] w-[305px] bg-slate-300", "max-sm:size-52")}
+          className={cn("h-76.25 w-76.25 bg-slate-300", "max-sm:size-52")}
         >
           <Image
             alt=""

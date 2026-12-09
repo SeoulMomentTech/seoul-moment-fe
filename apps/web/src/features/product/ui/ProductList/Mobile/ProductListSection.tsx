@@ -29,10 +29,8 @@ export default function ProductListSection({
     <div
       aria-busy={isLoading}
       className={cn(
-        "min-h-[400px] w-full",
-        !isEmpty || isLoading
-          ? "grid grid-cols-2 gap-x-[20px] gap-y-[30px]"
-          : "block",
+        "min-h-100 w-full",
+        !isEmpty || isLoading ? "gap-y-7.5 grid grid-cols-2 gap-x-5" : "block",
       )}
       role="status"
     >
@@ -40,13 +38,13 @@ export default function ProductListSection({
         Array.from({ length: MOBILE_PAGE_SIZE }).map((_, i) => (
           <ProductCardSkeleton
             className="flex-1"
-            imageClassName="h-[150px]"
+            imageClassName="h-37.5"
             key={`mobile-product-skeleton-${i + 1}`}
           />
         ))
       ) : isEmpty ? (
         <Empty
-          className="h-[400px] w-full"
+          className="h-100 w-full"
           description={t("no_search_result")}
           icon={<SearchIcon className="text-black/30" height={24} width={24} />}
         />
@@ -63,7 +61,7 @@ export default function ProductListSection({
                 contentClassName="h-full justify-between"
                 contentWrapperClassName="h-full justify-between"
                 data={product}
-                imageClassName="max-sm:w-full max-sm:max-h-[150px] max-sm:min-h-[150px]"
+                imageClassName="max-sm:w-full max-sm:max-h-37.5 max-sm:min-h-37.5"
                 preload={index < 2}
               />
             </Link>
@@ -72,7 +70,7 @@ export default function ProductListSection({
             Array.from({ length: 4 }).map((_, i) => (
               <ProductCardSkeleton
                 className="flex-1"
-                imageClassName="h-[150px]"
+                imageClassName="h-37.5"
                 key={`mobile-fetching-next-${i + 1}`}
               />
             ))}

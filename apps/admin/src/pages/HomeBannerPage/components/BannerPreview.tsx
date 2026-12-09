@@ -49,7 +49,7 @@ export function BannerPreview({
             <h3 className="mb-3">PC 배너</h3>
             <ImageWithFallback
               alt="홈 배너 PC"
-              className="h-[600px] w-full max-w-[1920px] rounded-lg border border-gray-200 object-cover"
+              className="h-150 w-full max-w-[1920px] rounded-lg border border-gray-200 object-cover"
               height={600}
               src={banner.imageUrl}
               width={1920}
@@ -59,7 +59,7 @@ export function BannerPreview({
             <h3 className="mb-3">모바일 배너</h3>
             <ImageWithFallback
               alt="홈 배너 모바일"
-              className="h-[400px] w-full max-w-[700px] rounded-lg border border-gray-200 object-cover"
+              className="h-100 max-w-175 w-full rounded-lg border border-gray-200 object-cover"
               height={400}
               src={banner.mobileImageUrl}
               width={700}

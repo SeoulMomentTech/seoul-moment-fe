@@ -94,7 +94,7 @@ export function SubCategoryCreateModal({
               서브 카테고리 이름(한국어) *
             </Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="subcategoryNameKo"
               placeholder="예: 남성의류"
               {...register("ko", { required: true })}
@@ -108,7 +108,7 @@ export function SubCategoryCreateModal({
           <div className="space-y-2">
             <Label htmlFor="subcategoryNameEn">서브 카테고리 이름(영어)</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="subcategoryNameEn"
               placeholder="예: Men's Clothing"
               {...register("en", { required: true })}
@@ -119,7 +119,7 @@ export function SubCategoryCreateModal({
               서브 카테고리 이름(중국어)
             </Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="subcategoryNameZh"
               placeholder="예: 男装"
               {...register("zh", { required: true })}
@@ -128,7 +128,7 @@ export function SubCategoryCreateModal({
           <div className="space-y-2">
             <Label htmlFor="parentCategoryId">상위 카테고리 ID *</Label>
             <Input
-              className="h-[40px] rounded-md bg-white"
+              className="h-10 rounded-md bg-white"
               id="parentCategoryId"
               inputMode="numeric"
               placeholder="예: 1"

@@ -21,7 +21,7 @@ import {
 } from "../model/snsEmailSchema";
 
 const ACTION_BUTTON_CLASS = cn(
-  "text-body-3 h-[58.5px] shrink-0 rounded-[4px] py-[16px] font-semibold text-white",
+  "text-body-3 h-[58.5px] shrink-0 rounded-sm py-4 font-semibold text-white",
   "max-sm:h-12 max-sm:py-0",
 );
 

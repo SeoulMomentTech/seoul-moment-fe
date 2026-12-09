@@ -59,10 +59,10 @@ export default function GlobalError({ error }: GlobalErrorProps) {
   }, [error]);
 
   return (
-    <div className="flex flex-col items-center gap-[60px] pt-[156px] max-sm:px-[20px] max-sm:pt-[136px]">
-      <div className="flex flex-col items-center gap-[30px] text-center">
-        <div className="flex flex-col items-center gap-[12px]">
-          <figure className="h-[60px] w-[60px] max-sm:h-[50px] max-sm:w-[50px]">
+    <div className="gap-15 pt-39 max-sm:pt-34 flex flex-col items-center max-sm:px-5">
+      <div className="gap-7.5 flex flex-col items-center text-center">
+        <div className="flex flex-col items-center gap-3">
+          <figure className="h-15 w-15 max-sm:h-12.5 max-sm:w-12.5">
             <Image alt="" height={60} src="/404.png" width={60} />
           </figure>
           <h1 className="text-title-2 max-sm:text-title-3 font-extrabold">
@@ -78,7 +78,7 @@ export default function GlobalError({ error }: GlobalErrorProps) {
 
       <Button
         asChild
-        className="h-[48px] w-[186px] whitespace-pre font-semibold max-sm:w-full"
+        className="w-46.5 h-12 whitespace-pre font-semibold max-sm:w-full"
       >
         <Link href="/" replace>
           Back to Home

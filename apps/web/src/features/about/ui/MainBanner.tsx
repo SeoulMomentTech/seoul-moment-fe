@@ -11,7 +11,7 @@ export function MainBanner() {
      */
     <section
       className={cn(
-        "min-w-7xl relative h-[600px] overflow-clip pt-14",
+        "min-w-7xl h-150 relative overflow-clip pt-14",
         "max-sm:min-w-full",
       )}
     >

@@ -73,8 +73,8 @@ function AccountValueField({
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-[10px]">
-        <div className="flex h-[48px] flex-1 items-center justify-between rounded-[4px] border border-black/20 px-[12px]">
+      <div className="flex items-center gap-2.5">
+        <div className="flex h-12 flex-1 items-center justify-between rounded-sm border border-black/20 px-3">
           <span
             className={cn(
               "text-body-2",
@@ -84,13 +84,13 @@ function AccountValueField({
             {hasValue ? value : (placeholder ?? "")}
           </span>
           {verified ? (
-            <CheckCircle2 className="text-info size-[18px] shrink-0" />
+            <CheckCircle2 className="text-info size-4.5 shrink-0" />
           ) : (
-            <CircleAlert className="text-error size-[18px] shrink-0" />
+            <CircleAlert className="text-error size-4.5 shrink-0" />
           )}
         </div>
         <Button
-          className="h-[48px] shrink-0 px-[16px]"
+          className="h-12 shrink-0 px-4"
           onClick={onClick}
           type="button"
           variant={verified ? "outline" : "default"}
@@ -132,9 +132,9 @@ function NotificationForm({
         <h3 className={SECTION_TITLE_CLASS}>{t("promotion_benefits")}</h3>
         <div className="flex flex-col gap-2">
           <Label className={FIELD_LABEL_CLASS}>{t("email_address")}</Label>
-          <div className="flex h-[48px] items-center justify-between rounded-[4px] border border-black/20 px-[12px]">
+          <div className="flex h-12 items-center justify-between rounded-sm border border-black/20 px-3">
             <span className="text-body-2 text-black">{email}</span>
-            <CheckCircle2 className="text-info size-[18px] shrink-0" />
+            <CheckCircle2 className="text-info size-4.5 shrink-0" />
           </div>
         </div>
 
@@ -146,7 +146,7 @@ function NotificationForm({
 
               return (
                 <button
-                  className="flex items-start gap-[10px] text-left"
+                  className="flex items-start gap-2.5 text-left"
                   key={option.key}
                   onClick={() =>
                     setAgreements((prev) => ({
@@ -158,13 +158,13 @@ function NotificationForm({
                 >
                   <span
                     className={cn(
-                      "mt-px flex size-[16px] shrink-0 items-center justify-center rounded-full border transition-colors",
+                      "mt-px flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors",
                       active
                         ? "border-black bg-black text-white"
                         : "border-black/30 bg-white",
                     )}
                   >
-                    {active ? <Check className="size-[12px]" /> : null}
+                    {active ? <Check className="size-3" /> : null}
                   </span>
                   <span className="flex flex-col gap-1">
                     <span className="text-body-3 text-black">
@@ -182,7 +182,7 @@ function NotificationForm({
       </div>
 
       <Button
-        className="h-[56px] w-full"
+        className="h-14 w-full"
         disabled={!isDirty || submitting}
         onClick={() => onSubmit(agreements)}
         size="lg"
@@ -216,7 +216,7 @@ export function LoginInfoSection({ className }: LoginInfoSectionProps) {
   return (
     <section
       className={cn(
-        "flex w-[598px] flex-col gap-10 max-sm:w-full max-sm:gap-8",
+        "w-149.5 flex flex-col gap-10 max-sm:w-full max-sm:gap-8",
         className,
       )}
     >

@@ -160,7 +160,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
   return (
     <SelectPrimitive.Item
       className={cn(
-        "focus:bg-accent focus:text-accent-foreground focus:ring-transparent! data-disabled:pointer-events-none data-disabled:opacity-50 relative flex w-full cursor-default select-none items-center rounded-sm px-[12px] py-[10px] text-sm outline-none",
+        "focus:bg-accent focus:text-accent-foreground focus:ring-transparent! data-disabled:pointer-events-none data-disabled:opacity-50 relative flex w-full cursor-default select-none items-center rounded-sm px-3 py-2.5 text-sm outline-none",
         "cursor-pointer hover:bg-black/10",
         className,
       )}

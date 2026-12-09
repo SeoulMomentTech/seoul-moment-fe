@@ -25,7 +25,7 @@ export function RelatedEmpty({ type }: RelatedEmptyProps) {
 
   return (
     <Empty
-      className="h-[360px] w-full max-sm:h-[240px]"
+      className="h-90 w-full max-sm:h-60"
       description={t(isNews ? "no_news_found" : "no_article_found")}
       icon={icon}
     />

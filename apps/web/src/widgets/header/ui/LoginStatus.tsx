@@ -8,7 +8,7 @@ import { useUserAuthStore } from "@/shared/lib/hooks/useUserAuthStore";
 
 import { cn } from "@seoul-moment/ui";
 
-const style = "text-body-3 pt-[20px] pb-[20px]";
+const style = "text-body-3 pt-5 pb-5";
 
 function LoginStatus() {
   const pathname = usePathname();

@@ -38,7 +38,7 @@ export function OrderCvsStoreCard({
   const t = useTranslations();
 
   if (isLoading) {
-    return <Skeleton className="h-24 w-full rounded-[4px]" />;
+    return <Skeleton className="h-24 w-full rounded-sm" />;
   }
 
   if (isError) {
@@ -81,7 +81,7 @@ export function OrderCvsStoreCard({
   }
 
   return (
-    <div className="text-body-3 grid gap-1 rounded-[4px] border border-black/10 p-4">
+    <div className="text-body-3 grid gap-1 rounded-sm border border-black/10 p-4">
       <p className="font-semibold">
         {`${getCvsChainLabel(store.chain)} ${store.storeName} · ${store.storeId}`}
       </p>
@@ -110,7 +110,7 @@ interface EmptyCardProps {
  */
 function EmptyCard({ title, hint, action, tone = "neutral" }: EmptyCardProps) {
   return (
-    <div className="grid min-h-24 place-items-center rounded-[4px] border border-dashed border-black/20 px-4 py-5 text-center">
+    <div className="grid min-h-24 place-items-center rounded-sm border border-dashed border-black/20 px-4 py-5 text-center">
       <div className="grid justify-items-center gap-1">
         <StoreIcon
           aria-hidden

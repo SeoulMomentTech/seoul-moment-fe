@@ -13,9 +13,9 @@ interface MyPageOrderDetailProps {
 export function MyPageOrderDetail({ orderId }: MyPageOrderDetailProps) {
   return (
     <AuthOnly>
-      <div className="mx-auto mt-[50px] flex w-full max-w-7xl gap-5 pb-[100px] pt-[60px] max-sm:mt-[50px] max-sm:flex-col max-sm:gap-[30px] max-sm:pb-[40px] max-sm:pt-[20px]">
-        <MyPageSidebar className="w-[305px] shrink-0 max-sm:hidden" />
-        <div className="min-w-0 flex-1 max-sm:px-[20px]">
+      <div className="mt-12.5 pb-25 pt-15 max-sm:mt-12.5 max-sm:gap-7.5 mx-auto flex w-full max-w-7xl gap-5 max-sm:flex-col max-sm:pb-10 max-sm:pt-5">
+        <MyPageSidebar className="w-76.25 shrink-0 max-sm:hidden" />
+        <div className="min-w-0 flex-1 max-sm:px-5">
           <MyPageBackLink className="mb-4" href="/mypage/order" />
           <OrderDetail orderId={orderId} />
         </div>

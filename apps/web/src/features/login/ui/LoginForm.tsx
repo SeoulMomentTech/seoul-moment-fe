@@ -35,7 +35,7 @@ export function LoginForm() {
 
   return (
     <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
-      <VStack className="w-full pt-[34px]" gap={14}>
+      <VStack className="pt-8.5 w-full" gap={14}>
         <Input
           className="max-sm:h-12"
           placeholder={t("enter_email")}
@@ -58,11 +58,11 @@ export function LoginForm() {
         </HStack>
       </VStack>
 
-      <div className="w-full pt-[30px]">
+      <div className="pt-7.5 w-full">
         <button
           className={cn(
-            "flex w-full cursor-pointer items-center justify-center rounded-[4px]",
-            "bg-black px-[20px] py-[16px] font-semibold text-white",
+            "flex w-full cursor-pointer items-center justify-center rounded-sm",
+            "bg-black px-5 py-4 font-semibold text-white",
             "disabled:cursor-not-allowed disabled:bg-black/10 disabled:text-black/40",
             "max-md:h-12",
           )}

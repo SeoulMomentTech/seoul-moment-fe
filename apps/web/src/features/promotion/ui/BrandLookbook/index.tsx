@@ -18,8 +18,8 @@ export function BrandLookbook({ sectionList }: BrandLookbookProps) {
   return (
     <section
       className={cn(
-        "min-w-7xl mx-auto overflow-hidden bg-neutral-50 py-[100px]",
-        "max-sm:min-w-auto max-sm:py-[60px]",
+        "min-w-7xl py-25 mx-auto overflow-hidden bg-neutral-50",
+        "max-sm:min-w-auto max-sm:py-15",
       )}
     >
       <VStack align="center" className="w-full" gap={isMobile ? 60 : 100}>

@@ -18,13 +18,13 @@ interface ProductCategoryFilterProps {
 const SCROLL_AMOUNT = 200;
 
 const CONTAINER_CLASS =
-  "scrollbar-hide flex items-center gap-[10px] overflow-x-auto";
+  "scrollbar-hide flex items-center gap-2.5 overflow-x-auto";
 const CHIP_BUTTON_CLASS = cn(
-  "flex shrink-0 flex-col items-center gap-[8px]",
-  "cursor-pointer rounded-full px-[8px] py-2 text-sm font-medium",
+  "flex shrink-0 flex-col items-center gap-2",
+  "cursor-pointer rounded-full px-2 py-2 text-sm font-medium",
 );
 const SCROLL_BUTTON_CLASS = cn(
-  "absolute top-[33px] z-10 hidden -translate-y-1/2",
+  "absolute top-8.25 z-10 hidden -translate-y-1/2",
   "h-8 w-8 items-center justify-center rounded-full border border-black/20 bg-white sm:flex",
   "shadow-[0_0_4px_rgba(0,0,0,0.16)] transition-opacity hover:bg-gray-50",
   "disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white",
@@ -91,7 +91,7 @@ export function ProductCategoryFilter({
     <div className={cn("relative", className)}>
       <button
         aria-label="Previous categories"
-        className={cn(SCROLL_BUTTON_CLASS, "left-[-18px]")}
+        className={cn(SCROLL_BUTTON_CLASS, "-left-4.5")}
         disabled={!canScrollLeft}
         onClick={() => handleScroll("left")}
         type="button"
@@ -110,7 +110,7 @@ export function ProductCategoryFilter({
         >
           <div
             className={cn(
-              "flex h-[50px] w-[50px] items-center justify-center overflow-hidden rounded-full border border-black/5",
+              "h-12.5 w-12.5 flex items-center justify-center overflow-hidden rounded-full border border-black/5",
               productCategoryId == null && "border-black",
             )}
           >
@@ -130,7 +130,7 @@ export function ProductCategoryFilter({
           >
             <div
               className={cn(
-                "h-[50px] w-[50px] overflow-hidden rounded-full border border-black/5",
+                "h-12.5 w-12.5 overflow-hidden rounded-full border border-black/5",
                 category.id === productCategoryId && "border-black",
               )}
             >
@@ -149,7 +149,7 @@ export function ProductCategoryFilter({
 
       <button
         aria-label="Next categories"
-        className={cn(SCROLL_BUTTON_CLASS, "right-[-18px]")}
+        className={cn(SCROLL_BUTTON_CLASS, "-right-4.5")}
         disabled={!canScrollRight}
         onClick={() => handleScroll("right")}
         type="button"

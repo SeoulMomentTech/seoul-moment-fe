@@ -6,7 +6,6 @@ import { PageSizeSelect } from "@/shared/components/page-size-select";
 
 import { Button, HStack, Input } from "@seoul-moment/ui";
 
-
 interface BrandPromotionFiltersProps {
   searchInput: string;
   pageSize: number;
@@ -30,7 +29,7 @@ export function BrandPromotionFilters({
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
           <Input
-            className="h-[40px] rounded-md bg-white pl-10"
+            className="h-10 rounded-md bg-white pl-10"
             onChange={(e) => onSearchChange(e.target.value)}
             onKeyDown={onSearchKeyPress}
             placeholder="이벤트명 검색"

@@ -44,12 +44,12 @@ function SizeRowButton({
 
   return (
     <button
-      className="hover:bg-black/2 flex items-center justify-between border-b border-black/10 py-[16px] text-left transition-colors"
+      className="hover:bg-black/2 flex items-center justify-between border-b border-black/10 py-4 text-left transition-colors"
       onClick={onClick}
       type="button"
     >
       <span className="text-body-2 text-black">{label}</span>
-      <span className="flex items-center gap-[8px]">
+      <span className="flex items-center gap-2">
         <span
           className={cn(
             "text-body-2",
@@ -58,7 +58,7 @@ function SizeRowButton({
         >
           {hasValue ? value : t("select_2")}
         </span>
-        <ChevronRight className="size-[14px] text-black/40" />
+        <ChevronRight className="size-3.5 text-black/40" />
       </span>
     </button>
   );
@@ -169,7 +169,7 @@ export function CustomInfoForm({
 
       <div className="flex flex-col gap-4">
         <Button
-          className="max-sm:text-body-2 h-[56px] w-full max-sm:h-[48px]"
+          className="max-sm:text-body-2 h-14 w-full max-sm:h-12"
           disabled={!canSubmit || submitting}
           onClick={() => onSubmit?.({ height, weight, sizeValues })}
           size="lg"

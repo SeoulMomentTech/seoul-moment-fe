@@ -33,9 +33,9 @@ export default function BrandProducts({ id }: BrandProductsProps) {
 
   return (
     <SectionWithLabel
-      className="mx-auto w-[1280px] py-[100px] max-sm:w-full max-sm:px-[20px] max-sm:py-[50px]"
+      className="w-7xl py-25 max-sm:py-12.5 mx-auto max-sm:w-full max-sm:px-5"
       label={
-        <div className="mb-[30px] flex w-full items-end justify-between max-sm:mb-[20px]">
+        <div className="mb-7.5 flex w-full items-end justify-between max-sm:mb-5">
           <h3 className="text-title-2 max-sm:text-title-4">
             <b>Brand Products</b>
           </h3>
@@ -44,7 +44,7 @@ export default function BrandProducts({ id }: BrandProductsProps) {
     >
       {shouldShowEmpty ? (
         <Empty
-          className="h-[360px] w-full max-sm:h-[240px]"
+          className="h-90 w-full max-sm:h-60"
           description={t("no_product_found")}
           icon={
             <PackageSearchIcon
@@ -55,7 +55,7 @@ export default function BrandProducts({ id }: BrandProductsProps) {
           }
         />
       ) : (
-        <div className="max-sm:scrollbar-hide flex gap-[20px] max-sm:gap-[16px] max-sm:overflow-x-auto max-sm:overflow-y-hidden">
+        <div className="max-sm:scrollbar-hide flex gap-5 max-sm:gap-4 max-sm:overflow-x-auto max-sm:overflow-y-hidden">
           {products.map((product) => (
             <Link href={`/product/${product.id}`} key={product.id}>
               <BrandProductCard {...product} />

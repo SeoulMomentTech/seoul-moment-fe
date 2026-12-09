@@ -43,13 +43,13 @@ export function TermsConsent({
 
   return (
     <>
-      <VStack className="w-full pt-[20px]" gap={8}>
+      <VStack className="w-full pt-5" gap={8}>
         <p className="text-body-3 w-full leading-none text-black/60">
           {t("tos_policies")}
         </p>
 
         <VStack className="w-full" gap={0}>
-          <HStack className="w-full border-b border-black/5 pb-[16px] pt-[10px]">
+          <HStack className="w-full border-b border-black/5 pb-4 pt-2.5">
             <CheckboxButton
               active={isAllAgreed}
               label={t("agree_all")}
@@ -57,7 +57,7 @@ export function TermsConsent({
             />
           </HStack>
 
-          <VStack className="w-full pt-[16px]" gap={20}>
+          <VStack className="w-full pt-4" gap={20}>
             {TERM_ITEMS.map(({ key, label }) => (
               <HStack align="between" className="w-full" key={key}>
                 <CheckboxButton
@@ -73,7 +73,7 @@ export function TermsConsent({
                   <span className="text-body-3 leading-none">
                     {t("details")}
                   </span>
-                  <ChevronRight className="size-[14px]" />
+                  <ChevronRight className="size-3.5" />
                 </button>
               </HStack>
             ))}
@@ -118,7 +118,7 @@ function CheckboxButton({ active, label, onToggle }: CheckboxButtonProps) {
       <span
         aria-hidden
         className={cn(
-          "flex size-[14px] shrink-0 items-center justify-center rounded-full",
+          "flex size-3.5 shrink-0 items-center justify-center rounded-full",
           active ? "bg-foreground" : "border border-black/20 bg-white",
         )}
       >

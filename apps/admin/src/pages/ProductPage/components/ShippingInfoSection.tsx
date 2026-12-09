@@ -24,7 +24,7 @@ export function ShippingInfoSection({
         <div className="space-y-2">
           <Label htmlFor="shippingCost">배송비 *</Label>
           <Input
-            className="h-[40px] bg-white"
+            className="h-10 bg-white"
             disabled={isPending}
             id="shippingCost"
             name="shippingCost"
@@ -40,7 +40,7 @@ export function ShippingInfoSection({
         <div className="space-y-2">
           <Label htmlFor="shippingInfo">배송 소요 예상일 *</Label>
           <Input
-            className="h-[40px] bg-white"
+            className="h-10 bg-white"
             disabled={isPending}
             id="shippingInfo"
             name="shippingInfo"

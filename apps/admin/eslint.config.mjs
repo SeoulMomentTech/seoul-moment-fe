@@ -5,6 +5,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 import reactJsConfig from "@seoul-moment/eslint-config/react-internal";
+import betterTailwindcss from "eslint-plugin-better-tailwindcss";
 
 export default defineConfig([
   {
@@ -66,6 +67,20 @@ export default defineConfig([
           ],
         },
       ],
+    },
+  },
+  {
+    // Shorter class with identical CSS wins (px-[20px] -> px-5). Same rule as apps/web.
+    files: ["src/**/*.{ts,tsx}"],
+    plugins: { "better-tailwindcss": betterTailwindcss },
+    settings: {
+      "better-tailwindcss": {
+        entryPoint: "src/index.css",
+        rootFontSize: 16,
+      },
+    },
+    rules: {
+      "better-tailwindcss/enforce-canonical-classes": ["error", { collapse: false }],
     },
   },
 ]);

@@ -241,7 +241,7 @@ export function OrderShippingSection({
                 <SelectTrigger className="h-12">
                   <SelectValue placeholder={t("city")} />
                 </SelectTrigger>
-                <SelectContent className="h-[250px]">
+                <SelectContent className="h-62.5">
                   {cityOptions.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
                       {option.label}
@@ -259,7 +259,7 @@ export function OrderShippingSection({
                 <SelectTrigger className="h-12">
                   <SelectValue placeholder={t("district")} />
                 </SelectTrigger>
-                <SelectContent className="h-[250px]">
+                <SelectContent className="h-62.5">
                   {districtOptions.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
                       {option.label}

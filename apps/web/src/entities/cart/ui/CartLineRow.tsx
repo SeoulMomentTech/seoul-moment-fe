@@ -52,7 +52,7 @@ export function CartLineRow({
   return (
     <div
       className={cn(
-        "grid grid-cols-[20px_120px_minmax(0,1fr)_32px] items-start gap-4 border-b border-black/[0.06] py-5",
+        "border-black/6 grid grid-cols-[20px_120px_minmax(0,1fr)_32px] items-start gap-4 border-b py-5",
         "max-sm:py-4.5 max-sm:grid-cols-[20px_100px_minmax(0,1fr)_28px] max-sm:gap-3",
         (!selected || unavailable) && "opacity-50",
         className,

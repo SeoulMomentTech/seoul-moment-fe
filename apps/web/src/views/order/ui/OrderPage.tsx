@@ -68,7 +68,7 @@ function OrderEmpty({ description }: { description: string }) {
           />
         }
       />
-      <Button asChild className="h-11 rounded-[4px] px-6" variant="outline">
+      <Button asChild className="h-11 rounded-sm px-6" variant="outline">
         <Link href="/cart">{t("go_to_cart")}</Link>
       </Button>
     </div>

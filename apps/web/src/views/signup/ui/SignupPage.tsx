@@ -8,8 +8,8 @@ import { VStack } from "@seoul-moment/ui";
 export function SignupPage() {
   return (
     <GuestOnly>
-      <VStack className="w-full px-4 pb-[122px] pt-[136px] max-md:pb-[50px] max-md:pt-[106px]">
-        <VStack className="w-full max-w-[414px]">
+      <VStack className="pb-30.5 pt-34 max-md:pb-12.5 max-md:pt-26.5 w-full px-4">
+        <VStack className="max-w-103.5 w-full">
           <SignupHeader />
           <SignupForm />
           <LoginPrompt />

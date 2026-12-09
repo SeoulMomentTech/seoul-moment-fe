@@ -14,15 +14,15 @@ export interface DetailMainProps {
 
 const styleMap = {
   desktop: {
-    section: "mx-auto flex h-[600px] max-w-[1280px] min-w-[1280px] pt-[56px]",
+    section: "mx-auto flex h-150 max-w-7xl min-w-7xl pt-14",
     image: "h-full w-[50%] object-cover",
-    titleBox: "w-[50%] bg-surface-soft pt-[60px] px-[40px]",
+    titleBox: "w-[50%] bg-surface-soft pt-15 px-10",
   },
   mobile: {
     section:
-      "max-sm:flex max-sm:flex-col max-sm:min-w-auto max-sm:w-full max-sm:min-h-[686px] max-sm:h-auto",
-    image: "max-sm:w-full max-sm:h-[400px]",
-    titleBox: "max-sm:w-full max-sm:py-[40px] max-sm:px-[20px]",
+      "max-sm:flex max-sm:flex-col max-sm:min-w-auto max-sm:w-full max-sm:min-h-171.5 max-sm:h-auto",
+    image: "max-sm:w-full max-sm:h-100",
+    titleBox: "max-sm:w-full max-sm:py-10 max-sm:px-5",
     category: "",
   },
 };
@@ -49,11 +49,11 @@ export function DetailMain({
       <div className={cn(styleMap.desktop.titleBox, styleMap.mobile.titleBox)}>
         <div
           className={cn(
-            "mb-[40px] flex flex-col gap-[30px]",
-            "max-sm:mb-[30px] max-sm:gap-[20px]",
+            "gap-7.5 mb-10 flex flex-col",
+            "max-sm:mb-7.5 max-sm:gap-5",
           )}
         >
-          <div className="flex flex-col gap-[10px]">
+          <div className="flex flex-col gap-2.5">
             <span className="max-sm:text-body-5 font-semibold">{category}</span>
             <h1 className="max-sm:text-title-3 text-title-1 font-semibold">
               {title}
@@ -63,14 +63,14 @@ export function DetailMain({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-[10px] font-semibold",
+            "flex flex-col gap-2.5 font-semibold",
             "max-sm:text-body-3 max-sm:flex-row-reverse max-sm:items-center max-sm:justify-end max-sm:gap-0",
           )}
         >
           <span>{formatDateTime(date, "yyyy.MM.dd (EEE)")}</span>
-          <span className="mx-[10px] hidden h-[8px] w-px max-sm:block max-sm:bg-black/40" />
-          <div className="flex items-center gap-[10px] max-sm:gap-[4px]">
-            <figure className="h-[40px] w-[40px] overflow-hidden rounded-full bg-slate-300 max-sm:h-[24px] max-sm:w-[24px]">
+          <span className="mx-2.5 hidden h-2 w-px max-sm:block max-sm:bg-black/40" />
+          <div className="flex items-center gap-2.5 max-sm:gap-1">
+            <figure className="h-10 w-10 overflow-hidden rounded-full bg-slate-300 max-sm:h-6 max-sm:w-6">
               <BaseImage
                 alt={author}
                 className="h-full w-full"

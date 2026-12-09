@@ -24,7 +24,7 @@ export default function KakaoQR() {
         </figure>
       </DialogTrigger>
       <DialogContent
-        className="max-w-[90vw] border-none bg-transparent p-0 shadow-none sm:max-w-[500px]"
+        className="sm:max-w-125 max-w-[90vw] border-none bg-transparent p-0 shadow-none"
         showCloseButton={false}
       >
         <DialogTitle className="sr-only">Kakao QR Code Enlarged</DialogTitle>

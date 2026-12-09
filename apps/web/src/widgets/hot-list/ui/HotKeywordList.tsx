@@ -35,9 +35,9 @@ export default function HotKeywordList({
           <StyleCard
             author={item.writer}
             category={item.newsCategoryName}
-            className="h-[418px] max-sm:h-[323px]"
+            className="h-104.5 max-sm:h-80.75"
             date={item.createDate}
-            imageClassName="h-[297px] max-sm:h-[208px]"
+            imageClassName="h-74.25 max-sm:h-52"
             imageUrl={item.homeImage}
             subTitle={item.content}
             textColor="white"
@@ -45,7 +45,7 @@ export default function HotKeywordList({
           />
         </Link>
       )}
-      slideClassName="max-sm:first:pl-[20px]"
+      slideClassName="max-sm:first:pl-5"
       swiperClassName="hot-keyword-swiper"
     />
   );

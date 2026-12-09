@@ -10,11 +10,11 @@ interface AvatarBadgeProps {
 
 export function AvatarBadge({ className, name, avatarUrl }: AvatarBadgeProps) {
   return (
-    <div className={cn("flex items-center gap-[4px]", className)}>
+    <div className={cn("flex items-center gap-1", className)}>
       <div
         className={cn(
-          "h-[32px] w-[32px] overflow-hidden rounded-full border border-black/10",
-          "max-sm:h-[24px] max-sm:w-[24px]",
+          "h-8 w-8 overflow-hidden rounded-full border border-black/10",
+          "max-sm:h-6 max-sm:w-6",
         )}
       >
         <Image

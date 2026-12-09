@@ -84,8 +84,8 @@ export function ProfileImageCropDialog({
       <DialogContent
         className={cn(
           "gap-0 border-0 bg-white",
-          "max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[8px] p-[20px]",
-          "sm:w-[400px] sm:max-w-[400px] sm:p-[24px]",
+          "max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-lg p-5",
+          "sm:w-100 sm:max-w-100 sm:p-6",
         )}
         showCloseButton={false}
       >
@@ -94,7 +94,7 @@ export function ProfileImageCropDialog({
             {t("crop_profile_image")}
           </DialogTitle>
 
-          <div className="relative mx-auto aspect-square max-h-[55dvh] w-full max-w-[calc(55dvh)] overflow-hidden rounded-[8px] bg-black/80 sm:max-h-none sm:max-w-none">
+          <div className="relative mx-auto aspect-square max-h-[55dvh] w-full max-w-[calc(55dvh)] overflow-hidden rounded-lg bg-black/80 sm:max-h-none sm:max-w-none">
             {imageSrc ? (
               <Cropper
                 aspect={1}
@@ -126,9 +126,9 @@ export function ProfileImageCropDialog({
           </VStack>
         </VStack>
 
-        <DialogFooter className="mt-[20px] flex-row gap-[8px] sm:mt-[24px]">
+        <DialogFooter className="mt-5 flex-row gap-2 sm:mt-6">
           <Button
-            className="flex-1 rounded-[4px] border-black/20 py-[12px] font-semibold text-black"
+            className="flex-1 rounded-sm border-black/20 py-3 font-semibold text-black"
             disabled={isProcessing}
             onClick={handleCancel}
             type="button"
@@ -137,7 +137,7 @@ export function ProfileImageCropDialog({
             {t("cancel")}
           </Button>
           <Button
-            className="flex-1 rounded-[4px] bg-black py-[12px] font-semibold text-white"
+            className="flex-1 rounded-sm bg-black py-3 font-semibold text-white"
             disabled={isProcessing || !croppedAreaPixels}
             onClick={handleConfirm}
             type="button"

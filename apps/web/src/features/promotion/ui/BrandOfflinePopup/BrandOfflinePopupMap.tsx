@@ -11,7 +11,7 @@ export function BrandOfflinePopupMap({
 }: BrandOfflinePopupMapProps) {
   return (
     <iframe
-      className="w-full max-sm:h-[130px] max-sm:px-5"
+      className="max-sm:h-32.5 w-full max-sm:px-5"
       height="300"
       loading="lazy"
       src={`https://maps.google.com/maps?q=${latitude},${longitude}&z=16&output=embed`}

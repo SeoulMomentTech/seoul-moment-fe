@@ -29,8 +29,8 @@ export default function BrandFilterSidebar({
   const t = useTranslations();
 
   return (
-    <aside className="min-w-[197px] max-sm:hidden">
-      <h2 className="text-title-4 mb-[20px] font-bold max-sm:hidden">
+    <aside className="min-w-49.25 max-sm:hidden">
+      <h2 className="text-title-4 mb-5 font-bold max-sm:hidden">
         {t("product_brand")}
       </h2>
       <Accordion collapsible type="single">
@@ -44,8 +44,8 @@ export default function BrandFilterSidebar({
                 {item.brandNameList.map((brand) => (
                   <Button
                     className={cn(
-                      "justify-start px-0 py-[10px] text-start text-black/40",
-                      "h-[34px] hover:bg-transparent hover:text-black focus:ring-0",
+                      "justify-start px-0 py-2.5 text-start text-black/40",
+                      "h-8.5 hover:bg-transparent hover:text-black focus:ring-0",
                       currentBrandId === brand.id && "text-black",
                     )}
                     key={brand.id}

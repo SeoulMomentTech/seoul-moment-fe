@@ -27,7 +27,7 @@ export function AuthorWithDate({
       <span>{author}</span>
       <Divider
         className={cn(
-          "mx-[8px] inline-block bg-black/40 max-sm:inline-block",
+          "mx-2 inline-block bg-black/40 max-sm:inline-block",
           textColor === "white" && "bg-white/80",
         )}
       />

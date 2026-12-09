@@ -26,12 +26,12 @@ export function News({ promise }: NewsProps) {
 
   return (
     <SectionWithLabel
-      className={cn("w-[1280px] pt-[100px]", "max-sm:w-full max-sm:pt-[50px]")}
+      className={cn("w-7xl pt-25", "max-sm:pt-12.5 max-sm:w-full")}
       label={
         <div
           className={cn(
-            "mb-[30px] flex w-full items-end justify-between",
-            "max-sm:mb-[20px] max-sm:px-[20px]",
+            "mb-7.5 flex w-full items-end justify-between",
+            "max-sm:mb-5 max-sm:px-5",
           )}
         >
           <h3 className="text-title-2 max-sm:text-title-4">
@@ -63,7 +63,7 @@ export function NewsContents({ data }: NewsContentsProps) {
   if (isEmpty) {
     return (
       <Empty
-        className="h-[360px] w-full max-sm:h-[240px]"
+        className="h-90 w-full max-sm:h-60"
         description={t("no_news_found")}
         icon={
           <NewspaperIcon

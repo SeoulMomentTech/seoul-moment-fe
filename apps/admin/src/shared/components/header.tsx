@@ -51,7 +51,7 @@ export default function Header({ onMenuToggle }: HeaderProps) {
             className={cn("flex items-center", "max-lg:px-0")}
             variant="ghost"
           >
-            <Avatar className={cn("mr-[8px] h-8 w-8", "max-lg:mr-0")}>
+            <Avatar className={cn("mr-2 h-8 w-8", "max-lg:mr-0")}>
               <AvatarFallback className="bg-gray-900 text-white">
                 {getInitials(user?.name ?? "")}
               </AvatarFallback>

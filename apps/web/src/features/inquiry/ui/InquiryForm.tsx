@@ -151,14 +151,11 @@ export default function InquiryForm() {
 
   return (
     <>
-      <form
-        className="flex flex-col gap-[40px]"
-        onSubmit={handleSubmit(onSubmit)}
-      >
-        <div className="flex flex-col gap-[20px]">
+      <form className="flex flex-col gap-10" onSubmit={handleSubmit(onSubmit)}>
+        <div className="flex flex-col gap-5">
           <div>
             <Input
-              className="h-[48px]"
+              className="h-12"
               placeholder="Your Name"
               {...register("name")}
             />
@@ -167,14 +164,14 @@ export default function InquiryForm() {
             )}
           </div>
           <div>
-            <div className="flex h-[48px] gap-[8px]">
+            <div className="flex h-12 gap-2">
               <Input
                 placeholder="Please enter your email"
                 {...register("email")}
                 disabled={isCodeSent}
               />
               <Button
-                className="h-[48px] w-[68px] whitespace-pre font-semibold"
+                className="w-17 h-12 whitespace-pre font-semibold"
                 disabled={isCodeSent}
                 onClick={handleClickVerify}
                 type="button"
@@ -193,14 +190,14 @@ export default function InquiryForm() {
           </div>
           {isCodeSent && (
             <>
-              <div className="flex flex-col gap-[8px]">
-                <div className="flex h-[48px] gap-[8px]">
+              <div className="flex flex-col gap-2">
+                <div className="flex h-12 gap-2">
                   <Input
                     placeholder="Please enter the verification code"
                     {...register("code")}
                   />
                   <Button
-                    className="h-[48px] whitespace-pre"
+                    className="h-12 whitespace-pre"
                     disabled={!formValues.code || formValues.isVerified}
                     onClick={handleCheckCode}
                     type="button"
@@ -220,12 +217,12 @@ export default function InquiryForm() {
             </>
           )}
           <div>
-            <div className="flex h-[48px] gap-[8px]">
+            <div className="flex h-12 gap-2">
               <Select onValueChange={handleSelectSubject} value={emailSubject}>
-                <SelectTrigger className="h-full max-w-[150px]">
+                <SelectTrigger className="max-w-37.5 h-full">
                   {emailSubject.length === 0 ? t("select") : t(emailSubject)}
                 </SelectTrigger>
-                <SelectContent className="w-[150px]">
+                <SelectContent className="w-37.5">
                   <SelectItem value="partnership_inquiry">
                     {t("partnership_inquiry")}
                   </SelectItem>
@@ -246,7 +243,7 @@ export default function InquiryForm() {
           </div>
           <div>
             <Textarea
-              className="h-[100px] resize-none"
+              className="h-25 resize-none"
               placeholder="Write your message(30 characters)"
               {...register("message")}
             />
@@ -255,9 +252,9 @@ export default function InquiryForm() {
             )}
           </div>
         </div>
-        <div className="flex flex-col gap-[10px]">
+        <div className="flex flex-col gap-2.5">
           <Button
-            className="h-auto w-full px-[20px] py-[16px]"
+            className="h-auto w-full px-5 py-4"
             disabled={isDisabled}
             type="submit"
           >
@@ -295,7 +292,7 @@ export default function InquiryForm() {
           onOpenChange={handleOpen("success")}
           open={modalOpen?.open}
         >
-          <div className="flex flex-col items-center justify-center gap-[24px]">
+          <div className="flex flex-col items-center justify-center gap-6">
             <Image alt="" height={40} src="/alert_complete.svg" width={40} />
             <p className="text-center">
               Your message has been sent <br />
@@ -310,7 +307,7 @@ export default function InquiryForm() {
           onOpenChange={handleOpen("error")}
           open={modalOpen?.open}
         >
-          <div className="flex flex-col items-center justify-center gap-[24px]">
+          <div className="flex flex-col items-center justify-center gap-6">
             <Image alt="" height={40} src="/alert_error.svg" width={40} />
             <p className="text-center">
               An error occurred while sending.

@@ -12,7 +12,7 @@ export default function OptionFilter({ onClick }: OptionFilterProps) {
   const t = useTranslations();
   return (
     <Button
-      className="flex h-full gap-[4px] p-0 hover:bg-transparent"
+      className="flex h-full gap-1 p-0 hover:bg-transparent"
       onClick={onClick}
       size="sm"
       variant="ghost"

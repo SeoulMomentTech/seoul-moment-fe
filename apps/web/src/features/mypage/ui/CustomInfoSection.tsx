@@ -37,7 +37,7 @@ export function CustomInfoSection({ className }: CustomInfoSectionProps) {
   return (
     <section
       className={cn(
-        "flex w-[598px] flex-col gap-10 max-sm:w-full max-sm:gap-8",
+        "w-149.5 flex flex-col gap-10 max-sm:w-full max-sm:gap-8",
         className,
       )}
     >

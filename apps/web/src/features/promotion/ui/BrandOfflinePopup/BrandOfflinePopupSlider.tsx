@@ -33,7 +33,7 @@ export function BrandOfflinePopupSlider({
   }, [imageUrlList, swiper]);
 
   return (
-    <div className="relative h-[400px] w-[630px] shrink-0 overflow-hidden border border-black/10 max-sm:h-[230px] max-sm:w-full">
+    <div className="h-100 w-157.5 max-sm:h-57.5 relative shrink-0 overflow-hidden border border-black/10 max-sm:w-full">
       <Swiper
         className="h-full w-full"
         onSlideChange={(swiperInstance) =>
@@ -75,7 +75,7 @@ export function BrandOfflinePopupSlider({
       )}
 
       {isMobile && imageUrlList.length > 1 && (
-        <div className="absolute inset-x-5 bottom-[30px] z-10 h-0.5 bg-white/40">
+        <div className="bottom-7.5 absolute inset-x-5 z-10 h-0.5 bg-white/40">
           <div
             className="h-full bg-black transition-all duration-300"
             style={{

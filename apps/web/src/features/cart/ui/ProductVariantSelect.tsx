@@ -58,7 +58,7 @@ export function ProductVariantSelect({
     >
       <SelectTrigger
         aria-label={soldOut ? t("sold_out") : t("select")}
-        className={cn("text-body-3 h-12 rounded-[4px] px-3", className)}
+        className={cn("text-body-3 h-12 rounded-sm px-3", className)}
       >
         <span className={cn(soldOut ? "font-semibold" : "text-neutral")}>
           {soldOut ? t("sold_out") : t("select")}

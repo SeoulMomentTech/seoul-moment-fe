@@ -26,17 +26,17 @@ export default function ContactLayout({ children }: PropsWithChildren) {
   return (
     <section
       className={cn(
-        "mx-auto w-[1280px] pt-[106px]",
-        "flex gap-[20px] px-[20px]",
-        "max-sm:w-full max-sm:flex-col max-sm:pt-[56px]",
+        "w-7xl pt-26.5 mx-auto",
+        "flex gap-5 px-5",
+        "max-sm:w-full max-sm:flex-col max-sm:pt-14",
         "max-sm:px-0",
       )}
     >
       <aside
         className={cn(
-          "flex min-w-[305px] flex-col gap-[40px]",
+          "min-w-76.25 flex flex-col gap-10",
           "max-sm:flex-row",
-          "max-sm:border-b max-sm:border-b-black/10 max-sm:px-[20px]",
+          "max-sm:border-b max-sm:border-b-black/10 max-sm:px-5",
         )}
       >
         <h2 className="text-[28px] font-bold max-sm:hidden">Contact</h2>
@@ -44,7 +44,7 @@ export default function ContactLayout({ children }: PropsWithChildren) {
           <Link
             className={cn(
               "font-semibold",
-              "max-sm:text-body-3 max-sm:border-b max-sm:border-b-black max-sm:pb-[16px] max-sm:pt-[10px]",
+              "max-sm:text-body-3 max-sm:border-b max-sm:border-b-black max-sm:pb-4 max-sm:pt-2.5",
             )}
             href="/contact"
           >
@@ -52,7 +52,7 @@ export default function ContactLayout({ children }: PropsWithChildren) {
           </Link>
         </div>
       </aside>
-      <div className="px-0 max-sm:px-[20px]">{children}</div>
+      <div className="px-0 max-sm:px-5">{children}</div>
     </section>
   );
 }

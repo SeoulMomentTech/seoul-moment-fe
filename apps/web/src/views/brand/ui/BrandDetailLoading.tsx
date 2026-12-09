@@ -7,64 +7,54 @@ export default function BrandDetailLoading() {
     <div>
       <section
         className={cn(
-          "mx-auto h-[856px] min-w-[1280px] max-w-[1928px] pt-[56px] max-sm:h-[456px]",
+          "h-214 min-w-7xl max-sm:h-114 mx-auto max-w-[1928px] pt-14",
           "max-sm:min-w-auto max-sm:max-w-none",
         )}
       >
         <Skeleton className="h-full w-full" />
       </section>
       <article
-        className={cn(
-          "mx-auto w-[1280px] pt-[100px]",
-          "max-sm:w-full max-sm:pt-[90px]",
-        )}
+        className={cn("w-7xl pt-25 mx-auto", "max-sm:pt-22.5 max-sm:w-full")}
       >
         <div
           className={cn(
-            "flex gap-[128px] pb-[100px]",
-            "max-sm:flex-col max-sm:gap-[40px] max-sm:pb-[90px]",
+            "pb-25 flex gap-32",
+            "max-sm:pb-22.5 max-sm:flex-col max-sm:gap-10",
           )}
         >
           <div
             className={cn(
-              "flex min-w-[522px] flex-col gap-[30px] font-semibold",
-              "max-sm:min-w-full max-sm:gap-[20px] max-sm:px-[20px]",
+              "min-w-130.5 gap-7.5 flex flex-col font-semibold",
+              "max-sm:min-w-full max-sm:gap-5 max-sm:px-5",
             )}
           >
-            <Skeleton className="h-[40px] w-[500px] max-sm:w-full" />
-            <Skeleton className="h-[60px] w-[380px] max-sm:w-full" />
+            <Skeleton className="w-125 h-10 max-sm:w-full" />
+            <Skeleton className="h-15 w-95 max-sm:w-full" />
           </div>
           <div
             className={cn(
-              "flex flex-col gap-[60px]",
-              "max-sm:flex-col-reverse max-sm:gap-[40px] max-sm:px-[20px]",
+              "gap-15 flex flex-col",
+              "max-sm:flex-col-reverse max-sm:gap-10 max-sm:px-5",
             )}
           >
-            <div
-              className={cn("flex flex-col gap-[30px]", "max-sm:gap-[20px]")}
-            >
-              <Skeleton className="h-[22px]" />
-              <Skeleton className="h-[220px]" />
+            <div className={cn("gap-7.5 flex flex-col", "max-sm:gap-5")}>
+              <Skeleton className="h-5.5" />
+              <Skeleton className="h-55" />
             </div>
-            <div
-              className={cn(
-                "flex gap-[20px]",
-                "max-sm:flex-col max-sm:gap-[40px]",
-              )}
-            >
+            <div className={cn("flex gap-5", "max-sm:flex-col max-sm:gap-10")}>
               <div className="flex max-sm:justify-start">
                 <Skeleton
                   className={cn(
-                    "h-[500px] w-[305px] bg-slate-300",
-                    "max-sm:h-[320px] max-sm:w-[208px]",
+                    "h-125 w-76.25 bg-slate-300",
+                    "max-sm:h-80 max-sm:w-52",
                   )}
                 />
               </div>
               <div className="flex max-sm:justify-end">
                 <Skeleton
                   className={cn(
-                    "h-[500px] w-[305px] bg-slate-300",
-                    "max-sm:h-[320px] max-sm:w-[208px]",
+                    "h-125 w-76.25 bg-slate-300",
+                    "max-sm:h-80 max-sm:w-52",
                   )}
                 />
               </div>
@@ -73,48 +63,45 @@ export default function BrandDetailLoading() {
         </div>
         <div
           className={cn(
-            "flex gap-[65px] pb-[140px]",
-            "max-sm:flex-col max-sm:gap-[40px] max-sm:px-[20px] max-sm:pb-[90px]",
+            "gap-16.25 pb-35 flex",
+            "max-sm:pb-22.5 max-sm:flex-col max-sm:gap-10 max-sm:px-5",
           )}
         >
           <div
             className={cn(
-              "h-[640px] min-w-[585px] bg-slate-300",
-              "max-sm:h-[400px] max-sm:min-w-full",
+              "h-160 min-w-146.25 bg-slate-300",
+              "max-sm:h-100 max-sm:min-w-full",
             )}
           >
             <Skeleton className="" />
           </div>
 
-          <div className="flex flex-col justify-end gap-[20px]">
-            <Skeleton className="h-[45px]" />
-            <Skeleton className="h-[240px]" />
+          <div className="flex flex-col justify-end gap-5">
+            <Skeleton className="h-11.25" />
+            <Skeleton className="h-60" />
           </div>
         </div>
       </article>
       <Skeleton
         className={cn(
-          "mx-auto h-[800px] min-h-[800px] min-w-[1280px] max-w-[1928px]",
-          "max-sm:min-w-auto max-sm:h-[240px] max-sm:min-h-[240px] max-sm:max-w-none",
+          "h-200 min-h-200 min-w-7xl mx-auto max-w-[1928px]",
+          "max-sm:min-w-auto max-sm:h-60 max-sm:min-h-60 max-sm:max-w-none",
         )}
       />
       <article
         className={cn(
-          "mx-auto flex w-[1280px] flex-col gap-[60px] pb-[100px] pt-[140px]",
-          "max-sm:w-full max-sm:gap-[40px] max-sm:px-[20px] max-sm:pb-[50px] max-sm:pt-[90px]",
+          "w-7xl gap-15 pb-25 pt-35 mx-auto flex flex-col",
+          "max-sm:pb-12.5 max-sm:pt-22.5 max-sm:w-full max-sm:gap-10 max-sm:px-5",
         )}
       >
-        <Skeleton className="h-[60px] w-[350px] max-sm:w-[350px]" />
+        <Skeleton className="h-15 w-87.5 max-sm:w-87.5" />
 
         <div className="flex items-center justify-center">
           <Skeleton
-            className={cn(
-              "h-[600px] w-[846px]",
-              "max-sm:h-[244px] max-sm:w-full",
-            )}
+            className={cn("h-150 w-211.5", "max-sm:h-61 max-sm:w-full")}
           />
         </div>
-        <Skeleton className="h-[40px] w-full max-sm:h-[60px]" />
+        <Skeleton className="max-sm:h-15 h-10 w-full" />
       </article>
     </div>
   );

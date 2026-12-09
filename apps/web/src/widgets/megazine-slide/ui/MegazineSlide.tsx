@@ -36,7 +36,7 @@ export function MegazineSlide({ magazines, type }: MegazineSlideProps) {
   const totalSlides = magazines.length;
 
   return (
-    <div className="hidden! max-sm:block! w-full space-y-[30px]">
+    <div className="hidden! max-sm:block! space-y-7.5 w-full">
       <Swiper
         className="w-full"
         loop
@@ -61,9 +61,9 @@ export function MegazineSlide({ magazines, type }: MegazineSlideProps) {
       </Swiper>
 
       {/* Bottom Area: Progress Bar and Pagination */}
-      <div className="flex flex-col gap-[30px]">
+      <div className="gap-7.5 flex flex-col">
         {/* Progress Bar */}
-        <div className="relative h-[2px] w-full bg-black/10">
+        <div className="relative h-0.5 w-full bg-black/10">
           <div
             className="absolute left-0 top-0 h-full bg-black transition-all duration-300"
             style={{
@@ -84,7 +84,7 @@ export function MegazineSlide({ magazines, type }: MegazineSlideProps) {
               <ChevronLeftIcon className="size-6" />
             </button>
 
-            <div className="text-body-5 min-w-[40px] text-center font-medium">
+            <div className="text-body-5 min-w-10 text-center font-medium">
               <span>{activeIndex + 1}</span>
               <span className="mx-1 text-black/40">/</span>
               <span className="text-black/40">{totalSlides}</span>

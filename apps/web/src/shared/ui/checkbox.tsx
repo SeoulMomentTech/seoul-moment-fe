@@ -40,9 +40,7 @@ export function Checkbox({
   const filled = indeterminate || !!checked;
 
   return (
-    <span
-      className={cn("relative inline-flex size-[20px] shrink-0", className)}
-    >
+    <span className={cn("relative inline-flex size-5 shrink-0", className)}>
       <input
         checked={checked}
         className="peer absolute inset-0 size-full cursor-pointer appearance-none opacity-0 disabled:cursor-not-allowed"
@@ -61,7 +59,7 @@ export function Checkbox({
         )}
       >
         {indeterminate ? (
-          <span className="h-[1.5px] w-[9px] rounded-[1px] bg-white" />
+          <span className="w-2.25 h-[1.5px] rounded-[1px] bg-white" />
         ) : (
           checked && (
             <CheckIcon

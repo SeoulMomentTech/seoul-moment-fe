@@ -22,7 +22,7 @@ export function OptionTypeInput({
       </div>
       <OptionTypeSelector />
       <Input
-        className="h-[36px] rounded-md bg-white"
+        className="h-9 rounded-md bg-white"
         disabled={isPending}
         onChange={(e) => setOptionType(e.target.value)}
         placeholder="옵션 분류를 입력하세요"

@@ -79,11 +79,11 @@ export function InterestProductTab({ className }: InterestProductTabProps) {
         <div className="flex flex-col">
           {Array.from({ length: 4 }).map((_, i) => (
             <div
-              className="flex items-center gap-[10px] border-b border-black/10 py-[16px]"
+              className="flex items-center gap-2.5 border-b border-black/10 py-4"
               key={`mypage-like-product-skel-${i + 1}`}
             >
-              <Skeleton className="size-[80px]" />
-              <div className="flex flex-1 flex-col gap-[16px]">
+              <Skeleton className="size-20" />
+              <div className="flex flex-1 flex-col gap-4">
                 <Skeleton className="h-4 w-16" />
                 <Skeleton className="h-5 w-2/3" />
                 <Skeleton className="h-4 w-20" />
@@ -94,7 +94,7 @@ export function InterestProductTab({ className }: InterestProductTabProps) {
         </div>
       ) : items.length === 0 ? (
         <Empty
-          className="py-[60px]"
+          className="py-15"
           description={t("no_favorite_products")}
           icon={<HeartIcon className="size-10 text-black/20" />}
         />

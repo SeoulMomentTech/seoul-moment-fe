@@ -24,7 +24,7 @@ export function ProductBasicInfoSection({
         <div className="space-y-2">
           <Label htmlFor="productId">상품 대주제 ID *</Label>
           <Input
-            className="h-[40px] bg-white"
+            className="h-10 bg-white"
             disabled={isPending}
             id="productId"
             name="productId"
@@ -40,7 +40,7 @@ export function ProductBasicInfoSection({
         <div className="space-y-2">
           <Label htmlFor="price">가격 *</Label>
           <Input
-            className="h-[40px] bg-white"
+            className="h-10 bg-white"
             disabled={isPending}
             id="price"
             name="price"
@@ -56,7 +56,7 @@ export function ProductBasicInfoSection({
         <div className="space-y-2">
           <Label htmlFor="discountPrice">할인가</Label>
           <Input
-            className="h-[40px] bg-white"
+            className="h-10 bg-white"
             disabled={isPending}
             id="discountPrice"
             name="discountPrice"

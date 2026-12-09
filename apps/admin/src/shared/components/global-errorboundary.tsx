@@ -9,7 +9,6 @@ import { ErrorBoundary, type FallbackProps } from "react-error-boundary";
 import { Button, HStack, VStack } from "@seoul-moment/ui";
 import { QueryErrorResetBoundary } from "@tanstack/react-query";
 
-
 import { DevErrorDetails } from "./dev-error-details";
 
 interface ErrorConfig {
@@ -55,7 +54,8 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
       icon: <ServerCrash className="h-8 w-8 text-red-600" />,
       iconBg: "bg-red-100",
       title: "서버 오류가 발생했습니다",
-      description: "서버에 일시적인 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+      description:
+        "서버에 일시적인 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.",
     },
   };
 
@@ -96,7 +96,7 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
           </div>
 
           <VStack align="center" className="gap-3">
-            <Button className="min-w-[140px]" onClick={handleAction}>
+            <Button className="min-w-35" onClick={handleAction}>
               {config.buttonText || "다시 시도"}
             </Button>
           </VStack>

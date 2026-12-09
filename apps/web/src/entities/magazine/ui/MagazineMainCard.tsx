@@ -14,18 +14,18 @@ export function MagazineMainCard({
   return (
     <div
       className={cn(
-        "flex gap-[30px]",
+        "gap-7.5 flex",
         {
           "flex-row-reverse": direction === "row-reverse",
         },
-        "max-sm:flex-col max-sm:py-[20px]",
+        "max-sm:flex-col max-sm:py-5",
         className,
       )}
     >
       <div
         className={cn(
-          "h-[327px] w-[305px] bg-slate-300",
-          "max-sm:h-[202px] max-sm:w-full",
+          "h-81.75 w-76.25 bg-slate-300",
+          "max-sm:h-50.5 max-sm:w-full",
         )}
       />
       <MagazineCardInfo />

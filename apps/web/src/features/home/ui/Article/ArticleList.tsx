@@ -52,7 +52,7 @@ export function ArticleList({ className, data }: ArticleListProps) {
             <Link href={`/article/${article.id}`}>
               <ArticleCard
                 author={article.writer}
-                className="w-[407px] flex-none"
+                className="w-101.75 flex-none"
                 date={article.createDate}
                 imageUrl={article.homeImage}
                 subTitle={article.content}
@@ -66,7 +66,7 @@ export function ArticleList({ className, data }: ArticleListProps) {
       <button
         aria-label="Previous slide"
         className={cn(
-          "absolute left-[10px] top-[250px] z-10 -translate-y-1/2",
+          "top-62.5 absolute left-2.5 z-10 -translate-y-1/2",
           "flex h-8 w-8 items-center justify-center rounded-full border border-black/20 bg-white",
           "shadow-[0_0_4px_rgba(0,0,0,0.16)] transition-opacity",
           "hover:bg-gray-50",
@@ -81,7 +81,7 @@ export function ArticleList({ className, data }: ArticleListProps) {
       <button
         aria-label="Next slide"
         className={cn(
-          "absolute right-[10px] top-[250px] z-10 -translate-y-1/2",
+          "top-62.5 absolute right-2.5 z-10 -translate-y-1/2",
           "flex h-8 w-8 items-center justify-center rounded-full border border-black/20 bg-white",
           "shadow-[0_0_4px_rgba(0,0,0,0.16)] transition-opacity",
           "hover:bg-gray-50",

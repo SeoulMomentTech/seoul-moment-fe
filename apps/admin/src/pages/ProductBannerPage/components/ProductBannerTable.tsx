@@ -84,10 +84,10 @@ export function ProductBannerTable({
         <TableRow>
           <TableHead className="w-20">ID</TableHead>
           <TableHead className="w-20">순서</TableHead>
-          <TableHead className="w-[140px]">이미지</TableHead>
+          <TableHead className="w-35">이미지</TableHead>
           <TableHead>링크 URL</TableHead>
-          <TableHead className="w-[160px]">생성 시간</TableHead>
-          <TableHead className="w-[120px] text-center">액션</TableHead>
+          <TableHead className="w-40">생성 시간</TableHead>
+          <TableHead className="w-30 text-center">액션</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

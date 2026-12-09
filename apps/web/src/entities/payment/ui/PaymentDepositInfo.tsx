@@ -68,7 +68,7 @@ function CopyableNumber({ value }: { value: string }) {
         {value}
       </span>
       <button
-        className="text-body-5 shrink-0 rounded-[4px] border border-black/15 bg-white px-2 py-1 font-semibold"
+        className="text-body-5 shrink-0 rounded-sm border border-black/15 bg-white px-2 py-1 font-semibold"
         onClick={() => void copy(value)}
         type="button"
       >

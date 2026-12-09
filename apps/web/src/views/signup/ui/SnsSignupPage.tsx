@@ -12,12 +12,12 @@ export function SnsSignupPage() {
 
   return (
     <GuestOnly>
-      <VStack className="w-full px-4 pb-[122px] pt-[136px] max-md:pb-[50px] max-md:pt-[106px]">
-        <VStack className="w-full max-w-[414px]">
+      <VStack className="pb-30.5 pt-34 max-md:pb-12.5 max-md:pt-26.5 w-full px-4">
+        <VStack className="max-w-103.5 w-full">
           <h1 className="text-title-3 w-full font-semibold leading-tight">
             {t("signup_with_sns")}
           </h1>
-          <p className="text-body-3 w-full pt-[12px] leading-normal text-black/60">
+          <p className="text-body-3 w-full pt-3 leading-normal text-black/60">
             {t("enter_your_nickname")}
           </p>
           <SnsSignupForm />

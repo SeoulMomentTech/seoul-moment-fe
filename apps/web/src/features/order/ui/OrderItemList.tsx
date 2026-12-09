@@ -81,14 +81,14 @@ export function OrderItemList({ groups }: OrderItemListProps) {
     <>
       {groups.map((group) => (
         <div
-          className="border-b border-black/[0.06] pb-2 pt-1 last:border-b-0"
+          className="border-black/6 border-b pb-2 pt-1 last:border-b-0"
           key={group.brandId}
         >
           <div className="flex items-center gap-2 pb-1">
             {group.brandProfileImage && (
               <BaseImage
                 alt=""
-                className="size-6 shrink-0 rounded-full border border-black/[0.08] object-cover"
+                className="border-black/8 size-6 shrink-0 rounded-full border object-cover"
                 height={48}
                 src={group.brandProfileImage}
                 unoptimized

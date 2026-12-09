@@ -53,8 +53,8 @@ export function DeleteProfileImageDialog({
     >
       <DialogContent
         className={cn(
-          "gap-0 border-0 bg-white p-[24px]",
-          "sm:w-[400px] sm:max-w-[400px] sm:rounded-[8px]",
+          "gap-0 border-0 bg-white p-6",
+          "sm:w-100 sm:max-w-100 sm:rounded-lg",
         )}
         showCloseButton={false}
       >
@@ -67,9 +67,9 @@ export function DeleteProfileImageDialog({
           </DialogDescription>
         </VStack>
 
-        <DialogFooter className="mt-[24px] flex-row gap-[8px]">
+        <DialogFooter className="mt-6 flex-row gap-2">
           <Button
-            className="flex-1 rounded-[4px] border-black/20 py-[12px] font-semibold text-black"
+            className="flex-1 rounded-sm border-black/20 py-3 font-semibold text-black"
             disabled={deleteMutation.isPending}
             onClick={handleCancel}
             type="button"
@@ -78,7 +78,7 @@ export function DeleteProfileImageDialog({
             {t("cancel")}
           </Button>
           <Button
-            className="flex-1 rounded-[4px] bg-black py-[12px] font-semibold text-white"
+            className="flex-1 rounded-sm bg-black py-3 font-semibold text-white"
             disabled={deleteMutation.isPending}
             onClick={handleConfirm}
             type="button"

@@ -8,7 +8,7 @@ export function BnrBanner({ className }: BnrBannerProps) {
   return (
     <div
       className={cn(
-        "flex h-20 items-center justify-center rounded-[8px] bg-black/5 text-[18px] text-black/30",
+        "text-body-1 flex h-20 items-center justify-center rounded-lg bg-black/5 text-black/30",
         className,
       )}
     >

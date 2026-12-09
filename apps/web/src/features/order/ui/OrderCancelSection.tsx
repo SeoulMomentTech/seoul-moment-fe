@@ -76,7 +76,7 @@ export function OrderCancelSection({ order }: OrderCancelSectionProps) {
               </StatusNotice>
             </div>
             <Button
-              className="h-11 rounded-[4px] border-black/20 px-6 font-semibold text-black"
+              className="h-11 rounded-sm border-black/20 px-6 font-semibold text-black"
               onClick={() => setIsDialogOpen(true)}
               type="button"
               variant="outline"

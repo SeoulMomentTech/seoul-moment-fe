@@ -61,7 +61,7 @@ export function BrandTab({ promotionId, selectedId }: BrandTabProps) {
                 onMouseEnter={() => prefetchBrand(brand.id)}
                 type="button"
               >
-                <div className="relative h-[50px] w-[50px] overflow-hidden rounded-full border border-black/10 max-sm:size-10">
+                <div className="h-12.5 w-12.5 relative overflow-hidden rounded-full border border-black/10 max-sm:size-10">
                   <Image
                     alt={brand.name}
                     className="object-cover"

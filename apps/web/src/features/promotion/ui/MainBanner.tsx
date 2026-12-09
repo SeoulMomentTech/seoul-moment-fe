@@ -20,8 +20,8 @@ export function MainBanner({ bannerList }: MainBannerProps) {
   return (
     <section
       className={cn(
-        "min-w-7xl relative h-[556px] pt-14",
-        "max-sm:h-[656px] max-sm:min-w-full",
+        "min-w-7xl h-139 relative pt-14",
+        "max-sm:h-164 max-sm:min-w-full",
       )}
     >
       <Image

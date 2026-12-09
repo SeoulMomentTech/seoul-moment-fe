@@ -53,7 +53,7 @@ export function NewsDesktopSlider({ data }: NewsDesktopSliderProps) {
 
           return (
             <SwiperSlide key={`news-page-${pageKey}-${id}`}>
-              <div className="flex gap-[40px]">
+              <div className="flex gap-10">
                 {main && (
                   <Link href={`/news/${main.id}`}>
                     <FeaturedMainNewsCard
@@ -88,7 +88,7 @@ export function NewsDesktopSlider({ data }: NewsDesktopSliderProps) {
       <button
         aria-label="Previous slide"
         className={cn(
-          "absolute left-[10px] top-[298px] z-10 -translate-y-1/2",
+          "top-74.5 absolute left-2.5 z-10 -translate-y-1/2",
           "flex h-8 w-8 items-center justify-center rounded-full border border-black/20 bg-white",
           "shadow-[0_0_4px_rgba(0,0,0,0.16)] transition-opacity",
           "hover:bg-gray-50",
@@ -103,7 +103,7 @@ export function NewsDesktopSlider({ data }: NewsDesktopSliderProps) {
       <button
         aria-label="Next slide"
         className={cn(
-          "absolute right-[10px] top-[298px] z-10 -translate-y-1/2",
+          "top-74.5 absolute right-2.5 z-10 -translate-y-1/2",
           "flex h-8 w-8 items-center justify-center rounded-full border border-black/20 bg-white",
           "shadow-[0_0_4px_rgba(0,0,0,0.16)] transition-opacity",
           "hover:bg-gray-50",

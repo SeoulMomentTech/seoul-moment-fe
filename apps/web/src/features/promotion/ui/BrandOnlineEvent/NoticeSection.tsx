@@ -16,7 +16,7 @@ export function NoticeSection({ noticeList }: NoticeSectionProps) {
       className={cn(
         "w-full bg-neutral-50 py-10",
         "max-lg:w-7xl",
-        "max-sm:w-full max-sm:px-5 max-sm:py-[30px]",
+        "max-sm:py-7.5 max-sm:w-full max-sm:px-5",
       )}
       direction="column"
     >

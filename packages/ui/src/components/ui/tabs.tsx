@@ -42,9 +42,9 @@ function TabsTrigger({
   return (
     <TabsPrimitive.Trigger
       className={cn(
-        "inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-transparent px-2 py-1 text-[18px] font-medium text-black/40 transition-[color] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "text-body-1 inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 whitespace-nowrap border border-transparent px-2 py-1 font-medium text-black/40 transition-[color] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         "data-[state=active]:bg-background cursor-pointer data-[state=active]:border-b-2 data-[state=active]:border-b-black data-[state=active]:font-bold data-[state=active]:text-black",
-        "max-sm:text-[14px]",
+        "max-sm:text-body-3",
         className,
       )}
       data-slot="tabs-trigger"

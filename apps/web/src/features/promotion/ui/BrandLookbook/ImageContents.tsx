@@ -14,7 +14,7 @@ interface ImageTypeProps {
 
 const SingleImageContent = ({ imageList }: ImageTypeProps) => {
   return (
-    <div className="relative h-[944px] w-[630px] max-sm:h-[540px] max-sm:w-full">
+    <div className="h-236 w-157.5 max-sm:h-135 relative max-sm:w-full">
       <Image
         alt="Lookbook Top"
         className="object-cover"
@@ -31,11 +31,11 @@ const PairImageContent = ({ imageList }: ImageTypeProps) => {
   const id = useId();
 
   return (
-    <div className="max-w-[1064px] px-4 max-sm:w-full max-sm:px-0">
+    <div className="max-w-266 px-4 max-sm:w-full max-sm:px-0">
       <HStack gap={isMobile ? 0 : 30}>
         {imageList.map((src, idx) => (
           <div
-            className="relative h-[644px] w-[517px] flex-1 max-sm:h-[218px]"
+            className="h-161 w-129.25 max-sm:h-54.5 relative flex-1"
             key={`${id}-${idx + 1}`}
           >
             <Image
@@ -64,7 +64,7 @@ const StripImageContent = ({ imageList }: ImageTypeProps) => {
       >
         {imageList.slice(0, 4).map((src, idx) => (
           <div
-            className="relative h-[530px] w-full flex-1 max-sm:h-[120px]"
+            className="h-132.5 max-sm:h-30 relative w-full flex-1"
             key={`${id}-${idx + 1}`}
           >
             <Image
@@ -88,13 +88,13 @@ const BottomSmallContent = ({ imageList }: ImageTypeProps) => {
     <Flex
       align="center"
       className={cn(
-        "w-full max-w-[1280px] max-sm:items-start",
-        isMobile ? "mb-[60px]" : "mb-[100px]",
+        "w-full max-w-7xl max-sm:items-start",
+        isMobile ? "mb-15" : "mb-25",
       )}
       direction="column"
     >
       <Flex className="w-full">
-        <div className="relative h-[644px] w-[847px] max-sm:h-[220px] max-sm:w-[288px]">
+        <div className="h-161 w-211.75 max-sm:h-55 relative max-sm:w-[288px]">
           <Image
             alt="Lookbook Bottom 1"
             className="object-cover"
@@ -112,10 +112,10 @@ const BottomFullContent = ({ imageList }: ImageTypeProps) => {
   return (
     <Flex
       align="center"
-      className="w-full max-w-[1280px] max-sm:items-start"
+      className="w-full max-w-7xl max-sm:items-start"
       direction="column"
     >
-      <div className="relative h-[680px] w-full max-sm:h-[261px]">
+      <div className="h-170 max-sm:h-65.25 relative w-full">
         <Image
           alt="Lookbook Bottom 2"
           className="object-cover"

@@ -18,8 +18,7 @@ export interface DetailContentProps {
 }
 
 const styleMap = {
-  section:
-    "mx-auto w-[1280px] max-sm:w-full pt-[100px] max-sm:pt-[50px] text-center",
+  section: "mx-auto w-7xl max-sm:w-full pt-25 max-sm:pt-12.5 text-center",
 };
 
 export function DetailContent({ data, inArticleAdSlot }: DetailContentProps) {
@@ -35,29 +34,29 @@ export function DetailContent({ data, inArticleAdSlot }: DetailContentProps) {
       <div>
         <h3
           className={cn(
-            "mb-[30px] text-center text-[40px] font-semibold",
-            "max-sm:text-title-4 max-sm:px-[20px]",
+            "mb-7.5 text-center text-[40px] font-semibold",
+            "max-sm:text-title-4 max-sm:px-5",
           )}
         >
           {first?.title}
         </h3>
         <h4
           className={cn(
-            "mb-[40px] text-[22px] font-semibold",
-            "max-sm:text-body-2 max-sm:px-[20px]",
+            "mb-10 text-[22px] font-semibold",
+            "max-sm:text-body-2 max-sm:px-5",
           )}
         >
           {first?.subTitle}
         </h4>
         <HtmlContent
           className={cn(
-            "leading-6! mb-[60px] text-black/80",
-            "max-sm:px-[20px] max-sm:text-start",
+            "leading-6! mb-15 text-black/80",
+            "max-sm:px-5 max-sm:text-start",
           )}
           html={first?.content}
         />
 
-        <div className="mb-[100px] h-[642px] max-sm:mb-[90px] max-sm:h-[200px]">
+        <div className="mb-25 h-160.5 max-sm:mb-22.5 max-sm:h-50">
           <BaseImage
             alt=""
             className="h-full w-full object-cover object-top"
@@ -69,21 +68,21 @@ export function DetailContent({ data, inArticleAdSlot }: DetailContentProps) {
       </div>
       {inArticleAdSlot !== undefined && (
         <AdSense
-          className="mb-[100px] max-sm:mb-[90px] max-sm:px-[20px]"
+          className="mb-25 max-sm:mb-22.5 max-sm:px-5"
           format="in-article"
           slot={inArticleAdSlot}
         />
       )}
       <div
         className={cn(
-          "mb-[140px] flex gap-[128px]",
-          "max-sm:mb-[50px] max-sm:flex-col-reverse max-sm:gap-[40px]",
+          "mb-35 flex gap-32",
+          "max-sm:mb-12.5 max-sm:flex-col-reverse max-sm:gap-10",
         )}
       >
         <figure
           className={cn(
-            "relative h-[681px] w-[523px]",
-            "max-sm:mx-[20px] max-sm:h-[284px] max-sm:w-[264px]",
+            "h-170.25 w-130.75 relative",
+            "max-sm:h-71 max-sm:w-66 max-sm:mx-5",
           )}
         >
           <BaseImage
@@ -94,11 +93,11 @@ export function DetailContent({ data, inArticleAdSlot }: DetailContentProps) {
             src={second?.imageList?.[0] ?? DEFAULT_IMAGE_SRC}
           />
         </figure>
-        <div className="w-[630px] text-start max-sm:w-full max-sm:px-[20px]">
-          <h3 className="text-title-3 max-sm:text-title-4 mb-[60px] font-semibold max-sm:mb-[30px]">
+        <div className="w-157.5 text-start max-sm:w-full max-sm:px-5">
+          <h3 className="text-title-3 max-sm:text-title-4 mb-15 max-sm:mb-7.5 font-semibold">
             {second?.title}
           </h3>
-          <div className="flex flex-col gap-[30px] max-sm:gap-[20px]">
+          <div className="gap-7.5 flex flex-col max-sm:gap-5">
             <p className="text-body-1 max-sm:text-body-2 font-semibold">
               {second?.subTitle}
             </p>
@@ -108,20 +107,20 @@ export function DetailContent({ data, inArticleAdSlot }: DetailContentProps) {
       </div>
       <div
         className={cn(
-          "mb-[100px] flex gap-[128px]",
-          "max-sm:mb-[90px] max-sm:flex-col-reverse max-sm:items-end max-sm:gap-[40px]",
+          "mb-25 flex gap-32",
+          "max-sm:mb-22.5 max-sm:flex-col-reverse max-sm:items-end max-sm:gap-10",
         )}
       >
         <div
           className={cn(
-            "w-[630px] text-start max-sm:w-full max-sm:px-[20px]",
+            "w-157.5 text-start max-sm:w-full max-sm:px-5",
             third?.imageList.length === 0 && "w-full text-center",
           )}
         >
-          <h3 className="text-title-3 max-sm:text-title-4 mb-[30px] font-semibold max-sm:mb-[30px]">
+          <h3 className="text-title-3 max-sm:text-title-4 mb-7.5 max-sm:mb-7.5 font-semibold">
             {third?.title}
           </h3>
-          <div className="flex flex-col gap-[30px] max-sm:gap-[20px]">
+          <div className="gap-7.5 flex flex-col max-sm:gap-5">
             <p className="text-body-1 max-sm:text-body-2 font-semibold">
               {third?.subTitle}
             </p>
@@ -131,8 +130,8 @@ export function DetailContent({ data, inArticleAdSlot }: DetailContentProps) {
         {third?.imageList.length > 0 && (
           <figure
             className={cn(
-              "relative h-[680px] w-[541px]",
-              "max-sm:mx-[20px] max-sm:h-[284px] max-sm:w-[264px]",
+              "h-170 w-135.25 relative",
+              "max-sm:h-71 max-sm:w-66 max-sm:mx-5",
             )}
           >
             <BaseImage
@@ -147,13 +146,13 @@ export function DetailContent({ data, inArticleAdSlot }: DetailContentProps) {
       </div>
       <div
         className={cn(
-          "mb-[140px] flex flex-col gap-[40px]",
-          "max-sm:mb-[90px] max-sm:gap-[50px]",
+          "mb-35 flex flex-col gap-10",
+          "max-sm:mb-22.5 max-sm:gap-12.5",
           fourth?.imageList.length === 0 && "text-center",
         )}
       >
         {fourth?.imageList.length > 0 && (
-          <figure className="h-[482px] max-sm:h-[200px]">
+          <figure className="h-120.5 max-sm:h-50">
             <BaseImage
               alt=""
               className="h-full w-full object-cover"
@@ -163,13 +162,13 @@ export function DetailContent({ data, inArticleAdSlot }: DetailContentProps) {
             />
           </figure>
         )}
-        <div className="space-y-[30px] max-sm:px-[20px]">
+        <div className="space-y-7.5 max-sm:px-5">
           <h3
             className={cn("text-title-3 font-semibold", "max-sm:text-title-4")}
           >
             {fourth?.title}
           </h3>
-          <div className="flex flex-col gap-[30px] max-sm:gap-[20px]">
+          <div className="gap-7.5 flex flex-col max-sm:gap-5">
             <p
               className={cn("text-body-1 font-semibold", "max-sm:text-body-2")}
             >

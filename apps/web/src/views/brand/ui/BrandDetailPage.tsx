@@ -31,7 +31,7 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
     <div className="**:leading-loose!">
       <ResponsiveBanner
         containerClassName={cn(
-          "mx-auto h-[856px] w-[1280px] pt-[56px] max-sm:h-[456px]",
+          "mx-auto h-214 w-7xl pt-14 max-sm:h-114",
           "max-sm:w-full",
         )}
         desktop={{
@@ -49,21 +49,18 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
       />
 
       <article
-        className={cn(
-          "mx-auto w-[1280px] pt-[100px]",
-          "max-sm:w-full max-sm:pt-[90px]",
-        )}
+        className={cn("w-7xl pt-25 mx-auto", "max-sm:pt-22.5 max-sm:w-full")}
       >
         <div
           className={cn(
-            "flex gap-[128px] pb-[100px]",
-            "max-sm:flex-col max-sm:gap-[40px] max-sm:pb-[90px]",
+            "pb-25 flex gap-32",
+            "max-sm:pb-22.5 max-sm:flex-col max-sm:gap-10",
           )}
         >
           <div
             className={cn(
-              "flex min-w-[522px] flex-col gap-[20px] font-semibold",
-              "max-sm:min-w-full max-sm:px-[20px]",
+              "min-w-130.5 flex flex-col gap-5 font-semibold",
+              "max-sm:min-w-full max-sm:px-5",
             )}
           >
             <h2 className="max-sm:text-title-4 text-[40px]">{data?.name}</h2>
@@ -71,11 +68,11 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
           </div>
           <div
             className={cn(
-              "flex flex-col gap-[60px]",
-              "max-sm:flex-col-reverse max-sm:gap-[40px] max-sm:px-[20px]",
+              "gap-15 flex flex-col",
+              "max-sm:flex-col-reverse max-sm:gap-10 max-sm:px-5",
             )}
           >
-            <div className={cn("flex flex-col gap-[20px]")}>
+            <div className={cn("flex flex-col gap-5")}>
               <HtmlContent
                 as="h4"
                 className={cn(
@@ -86,12 +83,7 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
               />
               <HtmlContent html={first?.content} />
             </div>
-            <div
-              className={cn(
-                "flex gap-[20px]",
-                "max-sm:flex-col max-sm:gap-[40px]",
-              )}
-            >
+            <div className={cn("flex gap-5", "max-sm:flex-col max-sm:gap-10")}>
               {first?.imageList?.map((image, idx) => (
                 <div
                   className={cn(
@@ -103,8 +95,8 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
                   <Image
                     alt={`${data.name} - ${idx + 1}`}
                     className={cn(
-                      "h-[500px] w-[305px] bg-transparent",
-                      "max-sm:h-[320px] max-sm:w-[208px]",
+                      "h-125 w-76.25 bg-transparent",
+                      "max-sm:h-80 max-sm:w-52",
                       "object-cover",
                     )}
                     height={500}
@@ -118,15 +110,15 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
         </div>
         <div
           className={cn(
-            "flex gap-[65px] pb-[140px]",
-            "max-sm:flex-col max-sm:gap-[40px] max-sm:px-[20px] max-sm:pb-[90px]",
+            "gap-16.25 pb-35 flex",
+            "max-sm:pb-22.5 max-sm:flex-col max-sm:gap-10 max-sm:px-5",
           )}
         >
           {second?.imageList?.[0] && (
             <div
               className={cn(
-                "h-[640px] min-w-[585px] bg-transparent",
-                "max-sm:h-[400px] max-sm:min-w-full",
+                "h-160 min-w-146.25 bg-transparent",
+                "max-sm:h-100 max-sm:min-w-full",
               )}
             >
               <Image
@@ -138,7 +130,7 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
               />
             </div>
           )}
-          <div className="flex flex-col justify-end gap-[20px]">
+          <div className="flex flex-col justify-end gap-5">
             <HtmlContent
               as="h4"
               className={cn("text-title-4 font-semibold", "max-sm:text-body-2")}
@@ -150,15 +142,15 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
       </article>
 
       <AdSense
-        className="mb-[100px] max-sm:mb-[90px] max-sm:px-[20px]"
+        className="mb-25 max-sm:mb-22.5 max-sm:px-5"
         format="in-article"
         slot={BRAND_IN_ARTICLE_AD_SLOT}
       />
 
       <ResponsiveBanner
         containerClassName={cn(
-          "mx-auto h-[800px] min-h-[800px] w-[1280px]",
-          "max-sm:h-[240px] max-sm:min-h-[240px] max-sm:w-full",
+          "mx-auto h-200 min-h-200 w-7xl",
+          "max-sm:h-60 max-sm:min-h-60 max-sm:w-full",
         )}
         desktop={{
           className: "max-sm:hidden",
@@ -176,8 +168,8 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
 
       <article
         className={cn(
-          "mx-auto flex w-[1280px] flex-col gap-[60px] pb-[100px] pt-[140px]",
-          "max-sm:w-full max-sm:gap-[40px] max-sm:px-[20px] max-sm:pb-[50px] max-sm:pt-[90px]",
+          "w-7xl gap-15 pb-25 pt-35 mx-auto flex flex-col",
+          "max-sm:pb-12.5 max-sm:pt-22.5 max-sm:w-full max-sm:gap-10 max-sm:px-5",
         )}
       >
         <HtmlContent
@@ -191,10 +183,7 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
         {third?.imageList && (
           <div className="flex items-center justify-center">
             <figure
-              className={cn(
-                "h-[600px] w-[846px]",
-                "max-sm:h-[244px] max-sm:w-full",
-              )}
+              className={cn("h-150 w-211.5", "max-sm:h-61 max-sm:w-full")}
             >
               <Image
                 alt={data.name}
@@ -210,15 +199,15 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
       </article>
       {fourth && (
         <article
-          className={cn("mx-auto w-[1280px]", "max-sm:w-full max-sm:pt-[90px]")}
+          className={cn("w-7xl mx-auto", "max-sm:pt-22.5 max-sm:w-full")}
         >
           <div
             className={cn(
-              "flex gap-[65px] pb-[140px]",
-              "max-sm:flex-col max-sm:gap-[40px] max-sm:px-[20px] max-sm:pb-[90px]",
+              "gap-16.25 pb-35 flex",
+              "max-sm:pb-22.5 max-sm:flex-col max-sm:gap-10 max-sm:px-5",
             )}
           >
-            <div className="flex flex-col justify-center gap-[20px]">
+            <div className="flex flex-col justify-center gap-5">
               <HtmlContent
                 as="h4"
                 className={cn(
@@ -232,8 +221,8 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
             {fourth?.imageList?.[0] && (
               <div
                 className={cn(
-                  "h-[640px] min-w-[585px] bg-transparent",
-                  "max-sm:h-[400px] max-sm:min-w-full",
+                  "h-160 min-w-146.25 bg-transparent",
+                  "max-sm:h-100 max-sm:min-w-full",
                 )}
               >
                 <Image
@@ -251,8 +240,8 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
       {fifth && (
         <article
           className={cn(
-            "mx-auto flex w-[1280px] flex-col gap-[60px] pb-[100px]",
-            "max-sm:w-full max-sm:gap-[40px] max-sm:px-[20px] max-sm:pb-[50px] max-sm:pt-[90px]",
+            "w-7xl gap-15 pb-25 mx-auto flex flex-col",
+            "max-sm:pb-12.5 max-sm:pt-22.5 max-sm:w-full max-sm:gap-10 max-sm:px-5",
           )}
         >
           <HtmlContent
@@ -263,10 +252,7 @@ export default function BrandDetailPage({ promise }: BrandDetailPageProps) {
           {fifth?.imageList && (
             <div className="flex items-center justify-center">
               <figure
-                className={cn(
-                  "h-[600px] w-[846px]",
-                  "max-sm:h-[244px] max-sm:w-full",
-                )}
+                className={cn("h-150 w-211.5", "max-sm:h-61 max-sm:w-full")}
               >
                 <Image
                   alt={data.name}

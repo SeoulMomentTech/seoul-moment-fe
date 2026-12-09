@@ -105,7 +105,7 @@ export default function ProductDetailPage({
         "max-sm:px-0 max-sm:pb-0 max-sm:pt-14",
       )}
     >
-      <section className={cn("mx-auto w-[1200px]", "max-sm:w-full")}>
+      <section className={cn("w-300 mx-auto", "max-sm:w-full")}>
         <div
           className={cn(
             "pb-12.5 flex gap-20 border-b border-b-black/10",
@@ -123,7 +123,7 @@ export default function ProductDetailPage({
               {data.name}
               {/* 담기 영역까지 내려가야 알 수 있으면 늦다. 이름 옆에서 바로 보인다. */}
               {isSoldOut && (
-                <span className="text-body-4 ml-2 rounded-[2px] bg-black/70 px-2 py-1 align-middle font-semibold text-white">
+                <span className="text-body-4 rounded-xs ml-2 bg-black/70 px-2 py-1 align-middle font-semibold text-white">
                   {t("sold_out")}
                 </span>
               )}
@@ -246,7 +246,7 @@ export default function ProductDetailPage({
               likeSlot={
                 <LikeCount
                   active={liked}
-                  className="size-12 shrink-0 justify-center rounded-[4px] border border-black/20"
+                  className="size-12 shrink-0 justify-center rounded-sm border border-black/20"
                   iconSize={24}
                   onClick={handleToggleLike}
                 />
@@ -258,7 +258,7 @@ export default function ProductDetailPage({
         </div>
         <BrandProductList data={data.relate} />
         <AdSense
-          className="my-[60px] max-sm:my-10 max-sm:px-5"
+          className="my-15 max-sm:my-10 max-sm:px-5"
           format="display"
           slot={PRODUCT_DISPLAY_AD_SLOT}
         />

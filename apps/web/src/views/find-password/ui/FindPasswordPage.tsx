@@ -46,20 +46,20 @@ export function FindPasswordPage() {
 
   return (
     <GuestOnly>
-      <div className="max-sm:min-w-auto min-w-[1280px]">
-        <div className="max:max-w-none mx-auto flex w-[414px] flex-col pb-[122px] pt-[136px] max-sm:w-auto max-sm:px-0 max-sm:pb-[90px] max-sm:pt-[56px]">
+      <div className="max-sm:min-w-auto min-w-7xl">
+        <div className="max:max-w-none w-103.5 pb-30.5 pt-34 max-sm:pb-22.5 mx-auto flex flex-col max-sm:w-auto max-sm:px-0 max-sm:pt-14">
           {step === "verify" || !resetToken ? (
             <>
-              <FindPasswordHeader className="max-sm:order-2 max-sm:mt-[42px] max-sm:px-4 md:order-1" />
+              <FindPasswordHeader className="max-sm:mt-10.5 max-sm:order-2 max-sm:px-4 md:order-1" />
               <FindPasswordTabs
-                className="max-sm:order-1 md:order-2 md:mt-[34px]"
+                className="md:mt-8.5 max-sm:order-1 md:order-2"
                 onValueChange={setMethod}
                 value={method}
               />
-              <p className="text-body-3 order-3 mt-[38px] text-center font-medium leading-none text-black/80 max-sm:hidden">
+              <p className="text-body-3 mt-9.5 order-3 text-center font-medium leading-none text-black/80 max-sm:hidden">
                 {t(REQUEST_DESCRIPTION_KEY_BY_METHOD[method])}
               </p>
-              <div className="order-4 mt-[30px] max-sm:mt-[38px] max-sm:px-4">
+              <div className="mt-7.5 max-sm:mt-9.5 order-4 max-sm:px-4">
                 <VerificationForm
                   key={method}
                   method={method}
@@ -70,7 +70,7 @@ export function FindPasswordPage() {
           ) : (
             <div className="max-sm:px-4">
               <FindPasswordHeader />
-              <div className="mt-[64px]">
+              <div className="mt-16">
                 <ResetPasswordForm
                   onSuccess={handleResetSuccess}
                   token={resetToken}

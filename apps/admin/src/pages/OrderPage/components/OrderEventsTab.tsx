@@ -27,7 +27,7 @@ export function OrderEventsTab({ events }: OrderEventsTabProps) {
         <li className="relative text-sm" key={event.eventId}>
           <span
             aria-hidden
-            className="absolute -left-[21px] top-1.5 size-2 rounded-full bg-gray-300"
+            className="-left-5.25 absolute top-1.5 size-2 rounded-full bg-gray-300"
           />
           <p className="text-xs text-gray-500">
             {formatTaipeiDateTime(event.createdAt)} · {getActor(event)}
@@ -36,7 +36,9 @@ export function OrderEventsTab({ events }: OrderEventsTabProps) {
             {ORDER_EVENT_LABEL[event.type] ?? event.type}
           </p>
           {event.message && (
-            <p className="break-words text-xs text-gray-600">{event.message}</p>
+            <p className="wrap-break-word text-xs text-gray-600">
+              {event.message}
+            </p>
           )}
         </li>
       ))}

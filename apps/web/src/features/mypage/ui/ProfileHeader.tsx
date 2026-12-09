@@ -35,7 +35,7 @@ export function ProfileHeader({ className }: ProfileHeaderProps) {
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-4 rounded-[12px] border border-black/10 px-6 py-5",
+        "flex items-center justify-between gap-4 rounded-xl border border-black/10 px-6 py-5",
         "max-sm:flex-col max-sm:items-stretch max-sm:gap-4 max-sm:border-none max-sm:px-0 max-sm:pb-0",
         className,
       )}
@@ -48,7 +48,7 @@ export function ProfileHeader({ className }: ProfileHeaderProps) {
           />
           <AvatarFallback>
             <CircleUserRound
-              className="size-[60px] text-black/30"
+              className="size-15 text-black/30"
               strokeWidth={0.75}
             />
           </AvatarFallback>

@@ -105,7 +105,7 @@ export default function ProductOptionAddPage() {
                   옵션 이름({LANGUAGE_OPTIONS[index].label}) *
                 </Label>
                 <Input
-                  className="h-[40px] rounded-md bg-white"
+                  className="h-10 rounded-md bg-white"
                   disabled={isPending}
                   id={`optionName-${text.languageId}`}
                   onChange={(e) => handleChangeName(index, e.target.value)}
@@ -132,7 +132,7 @@ export default function ProductOptionAddPage() {
       </div>
       <Flex className="pt-6" gap={4} justify="flex-end">
         <Button
-          className="w-[120px]"
+          className="w-30"
           disabled={
             isPending ||
             textList.some((text) => !text.name.trim().length) ||
@@ -143,7 +143,7 @@ export default function ProductOptionAddPage() {
           {isPending ? "등록 중..." : "저장"}
         </Button>
         <Button
-          className="w-[120px]"
+          className="w-30"
           disabled={isPending}
           onClick={() => navigate(PATH.PRODUCT_OPTIONS)}
           variant="outline"

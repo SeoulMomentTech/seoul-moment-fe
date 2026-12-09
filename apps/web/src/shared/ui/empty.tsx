@@ -12,7 +12,7 @@ export function Empty({ className, icon, description }: EmptyProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-[16px]",
+        "flex flex-col items-center justify-center gap-4",
         className,
       )}
     >

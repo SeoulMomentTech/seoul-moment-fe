@@ -1,6 +1,5 @@
 import { X } from "lucide-react";
 
-
 import {
   useAdminProductOptionListQuery,
   useAdminProductOptionQuery,
@@ -69,7 +68,7 @@ export function OptionValueModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="fixed inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative z-10 w-[520px] max-w-[92vw] rounded-xl bg-white p-6 shadow-2xl">
+      <div className="w-130 relative z-10 max-w-[92vw] rounded-xl bg-white p-6 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg font-semibold text-gray-900">옵션 값 선택</h3>
           <button
@@ -93,7 +92,7 @@ export function OptionValueModal({
               <SelectTrigger className="bg-gray-50">
                 <SelectValue placeholder="옵션을 선택하세요" />
               </SelectTrigger>
-              <SelectContent className="max-h-[260px] bg-white">
+              <SelectContent className="max-h-65 bg-white">
                 {optionList.map((option) => (
                   <SelectItem key={option.id} value={String(option.id)}>
                     {getOptionLabel(option.nameDto)}
@@ -119,10 +118,11 @@ export function OptionValueModal({
 
                   return (
                     <button
-                      className={`flex items-center gap-2 rounded-full border px-3 py-1 text-sm transition ${isSelected
-                        ? "border-gray-900 bg-gray-900 text-white"
-                        : "border-gray-200 bg-white text-gray-700 hover:border-gray-400"
-                        }`}
+                      className={`flex items-center gap-2 rounded-full border px-3 py-1 text-sm transition ${
+                        isSelected
+                          ? "border-gray-900 bg-gray-900 text-white"
+                          : "border-gray-200 bg-white text-gray-700 hover:border-gray-400"
+                      }`}
                       key={value.id}
                       onClick={() => onToggleValue(value.id)}
                       type="button"

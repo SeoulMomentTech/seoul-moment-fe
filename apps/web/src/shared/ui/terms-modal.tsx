@@ -32,7 +32,7 @@ export function TermsModal({
         aria-describedby={undefined}
         className={cn(
           "gap-0 border-0 bg-white p-0 shadow-[0px_2px_10px_rgba(0,0,0,0.04)]",
-          "sm:w-[630px] sm:max-w-[630px] sm:rounded-[8px]",
+          "sm:w-157.5 sm:max-w-157.5 sm:rounded-lg",
           "max-sm:left-0 max-sm:top-0 max-sm:h-screen max-sm:w-screen",
           "max-sm:max-w-full max-sm:translate-x-0 max-sm:translate-y-0",
           "max-sm:rounded-none",
@@ -49,13 +49,13 @@ export function TermsModal({
           <header
             className={cn(
               "relative w-full",
-              "sm:px-[24px] sm:pt-[32px]",
-              "max-sm:h-14 max-sm:px-[20px]",
+              "sm:px-6 sm:pt-8",
+              "max-sm:h-14 max-sm:px-5",
             )}
           >
             <DialogClose
               aria-label="Back"
-              className="absolute left-[20px] top-1/2 -translate-y-1/2 cursor-pointer outline-none sm:hidden"
+              className="absolute left-5 top-1/2 -translate-y-1/2 cursor-pointer outline-none sm:hidden"
             >
               <ChevronLeftIcon size={24} />
             </DialogClose>
@@ -64,7 +64,7 @@ export function TermsModal({
               <DialogTitle
                 className={cn(
                   "text-foreground text-title-4 font-semibold leading-none",
-                  "max-sm:text-body-2 max-sm:w-full max-sm:pl-[28px] max-sm:text-left",
+                  "max-sm:text-body-2 max-sm:w-full max-sm:pl-7 max-sm:text-left",
                 )}
               >
                 {title}
@@ -74,7 +74,7 @@ export function TermsModal({
             <DialogClose
               aria-label="Close"
               className={cn(
-                "absolute right-[24px] top-[32px] cursor-pointer outline-none",
+                "absolute right-6 top-8 cursor-pointer outline-none",
                 "max-sm:hidden",
               )}
             >
@@ -85,8 +85,8 @@ export function TermsModal({
           <div
             className={cn(
               "w-full overflow-y-auto",
-              "sm:h-[600px] sm:px-[24px] sm:pb-[24px] sm:pt-[32px]",
-              "max-sm:flex-1 max-sm:px-[20px] max-sm:pb-[20px] max-sm:pt-[20px]",
+              "sm:h-150 sm:px-6 sm:pb-6 sm:pt-8",
+              "max-sm:flex-1 max-sm:px-5 max-sm:pb-5 max-sm:pt-5",
             )}
           >
             {children}

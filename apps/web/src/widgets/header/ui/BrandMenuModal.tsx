@@ -63,8 +63,8 @@ export function BrandMenuModal({
         hideClose
         side="left"
       >
-        <SheetHeader className="relative flex h-[56px] items-center justify-center border-b border-black/5 px-[20px] py-0">
-          <SheetClose className="absolute left-[20px] flex h-full cursor-pointer items-center">
+        <SheetHeader className="relative flex h-14 items-center justify-center border-b border-black/5 px-5 py-0">
+          <SheetClose className="absolute left-5 flex h-full cursor-pointer items-center">
             <XIcon className="size-5 text-black" />
           </SheetClose>
           <SheetTitle className="text-body-2 font-semibold">
@@ -72,7 +72,7 @@ export function BrandMenuModal({
           </SheetTitle>
           <SheetDescription className="sr-only" />
         </SheetHeader>
-        <div className="scrollbar-hide flex-1 overflow-y-auto px-[20px] py-[10px]">
+        <div className="scrollbar-hide flex-1 overflow-y-auto px-5 py-2.5">
           <Accordion collapsible type="single">
             {brandGroups
               .filter((group) => group.brandNameList.length > 0)
@@ -86,11 +86,11 @@ export function BrandMenuModal({
                     {filterName[group.filter] || group.filter}
                   </AccordionTrigger>
                   <AccordionContent>
-                    <ul className="flex flex-col pb-[10px] pl-[10px]">
+                    <ul className="flex flex-col pb-2.5 pl-2.5">
                       {group.brandNameList.map((brand) => (
                         <li key={brand.id}>
                           <Link
-                            className="text-body-3 block py-[8px] text-black/60 transition-colors hover:font-medium hover:text-black"
+                            className="text-body-3 block py-2 text-black/60 transition-colors hover:font-medium hover:text-black"
                             href={`/product?brandId=${brand.id}`}
                             onClick={() => onOpenChange(false)}
                           >

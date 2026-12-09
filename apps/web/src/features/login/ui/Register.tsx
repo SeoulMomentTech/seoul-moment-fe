@@ -13,7 +13,7 @@ export function Register() {
     <div
       className={cn(
         "mt-10 flex w-full justify-center gap-1 border-t border-t-black/10 pt-10",
-        "max-md:mt-0 max-md:border-t-0 max-md:pt-[50px]",
+        "max-md:pt-12.5 max-md:mt-0 max-md:border-t-0",
       )}
     >
       <span>{t("no_account_yet")}</span>

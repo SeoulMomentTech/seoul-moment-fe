@@ -56,7 +56,7 @@ export function CartSelectionBar({
         >
           {t("delete_selected")}
         </button>
-        <span className="h-[11px] w-px bg-black/20" />
+        <span className="h-2.75 w-px bg-black/20" />
         <button className="cursor-pointer" onClick={onDeleteAll} type="button">
           {t("delete_all")}
         </button>

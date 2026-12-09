@@ -1,4 +1,5 @@
 import nextJsConfig from "@seoul-moment/eslint-config/next-js";
+import betterTailwindcss from "eslint-plugin-better-tailwindcss";
 
 const config = [
   {
@@ -104,6 +105,26 @@ const config = [
             },
           ],
         },
+      ],
+    },
+  },
+
+  {
+    // IntelliSense 의 "can be written as" 경고를 리뷰 대신 린트로 막는다.
+    // 같은 CSS 를 만드는 더 짧은 클래스가 있으면 그쪽으로 쓴다 (px-[20px] -> px-5).
+    // collapse 는 끈다: px-4 py-4 -> p-4 같은 병합은 아직 일괄 적용하지 않았다.
+    files: ["src/**/*.{ts,tsx}"],
+    plugins: { "better-tailwindcss": betterTailwindcss },
+    settings: {
+      "better-tailwindcss": {
+        entryPoint: "src/app/globals.css",
+        rootFontSize: 16,
+      },
+    },
+    rules: {
+      "better-tailwindcss/enforce-canonical-classes": [
+        "error",
+        { collapse: false },
       ],
     },
   },

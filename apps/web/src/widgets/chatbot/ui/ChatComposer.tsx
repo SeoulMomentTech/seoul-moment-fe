@@ -68,7 +68,7 @@ export default function ChatComposer({ disabled, onSend }: ChatComposerProps) {
           aria-invalid={isOverflow}
           className={cn(
             // 5줄을 넘으면 textarea 안에서 스크롤되므로 여기도 체이닝을 막는다.
-            "text-body-3 max-h-[118px] min-h-11 flex-1 resize-none overflow-y-auto overscroll-contain rounded-xl border px-3 py-2.5 leading-relaxed outline-none",
+            "text-body-3 max-h-29.5 min-h-11 flex-1 resize-none overflow-y-auto overscroll-contain rounded-xl border px-3 py-2.5 leading-relaxed outline-none",
             CHAT_SCROLLBAR,
             "focus:ring-brand focus:border-transparent focus:ring-2",
             isOverflow ? "border-danger" : "border-neutral-subtle",

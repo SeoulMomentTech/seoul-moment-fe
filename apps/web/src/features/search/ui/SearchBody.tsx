@@ -21,14 +21,14 @@ function Desktop({ value, handleOnChange }: SearchBodyProps) {
     <div className="max-sm:hidden">
       <div
         className={cn(
-          "mx-auto flex h-[103px] flex-col justify-center pb-[20px]",
-          "gap-[10px] border-b border-b-black/5",
+          "h-25.75 mx-auto flex flex-col justify-center pb-5",
+          "gap-2.5 border-b border-b-black/5",
         )}
       >
         <div
           className={cn(
-            "mx-auto flex w-[580px] items-center gap-[4px]",
-            "h-[48px] py-[16px]",
+            "w-145 mx-auto flex items-center gap-1",
+            "h-12 py-4",
             "border-b border-black",
           )}
         >
@@ -52,8 +52,8 @@ function Desktop({ value, handleOnChange }: SearchBodyProps) {
             </Button>
           )}
         </div>
-        <div className="mx-auto flex w-[580px] items-center justify-between">
-          <div className="flex gap-[8px]" />
+        <div className="w-145 mx-auto flex items-center justify-between">
+          <div className="flex gap-2" />
           <Button
             className="text-body-5 h-auto p-0 text-black/80 hover:bg-transparent"
             variant="ghost"
@@ -70,12 +70,9 @@ function Mobile({ value, handleOnChange, handleClose }: SearchBodyProps) {
   return (
     <div className="hidden max-sm:block">
       <div
-        className={cn(
-          "flex items-center",
-          "h-[56px] border-b border-b-black/10",
-        )}
+        className={cn("flex items-center", "h-14 border-b border-b-black/10")}
       >
-        <div className="flex w-full items-center gap-[4px] px-[20px]">
+        <div className="flex w-full items-center gap-1 px-5">
           <Button
             className="h-auto w-auto p-0"
             onClick={handleClose}

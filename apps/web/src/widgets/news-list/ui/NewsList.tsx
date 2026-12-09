@@ -1,7 +1,7 @@
 export default function NewsList() {
   return (
     <div
-      className="grid gap-x-[40px] gap-y-[50px] max-sm:gap-x-[16px] max-sm:gap-y-[40px]"
+      className="gap-y-12.5 grid gap-x-10 max-sm:gap-x-4 max-sm:gap-y-10"
       style={{
         gridTemplateColumns: "repeat(2,1fr)",
       }}

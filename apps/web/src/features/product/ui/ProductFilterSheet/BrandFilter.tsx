@@ -28,7 +28,7 @@ const BrandFilter = ({ filter, handleFilter }: BrandFilterProps) => {
         <Accordion collapsible type="single">
           {brandFilters.map((item) => (
             <AccordionItem
-              className="pl-[14px]"
+              className="pl-3.5"
               hideBorder
               key={item.name}
               value={item.filter}
@@ -37,11 +37,11 @@ const BrandFilter = ({ filter, handleFilter }: BrandFilterProps) => {
                 {item.name}
               </AccordionTrigger>
               {item.brandNameList.length > 0 && (
-                <AccordionContent className="flex flex-col pb-0 pl-[12px]">
+                <AccordionContent className="flex flex-col pb-0 pl-3">
                   {item.brandNameList.map((brand) => (
                     <Button
                       className={cn(
-                        "justify-start px-0 py-[10px] text-start text-black/40",
+                        "justify-start px-0 py-2.5 text-start text-black/40",
                         "hover:bg-transparent hover:text-black",
                         filter.brandId === brand.id && "text-black",
                       )}

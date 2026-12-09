@@ -102,14 +102,14 @@ export function OptionValueTable({
         <Table>
           <TableHeader className="bg-gray-50">
             <TableRow>
-              <TableHead className="w-[80px]">ID</TableHead>
+              <TableHead className="w-20">ID</TableHead>
               {languages.map((lang) => (
                 <TableHead key={lang.id}>{lang.label}</TableHead>
               ))}
               {type === "COLOR" && (
-                <TableHead className="w-[120px] text-center">색상</TableHead>
+                <TableHead className="w-30 text-center">색상</TableHead>
               )}
-              <TableHead className="w-[120px] text-center">액션</TableHead>
+              <TableHead className="w-30 text-center">액션</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -151,7 +151,7 @@ export function OptionValueTable({
                     <TableCell className="text-center">
                       <div className="flex items-center justify-center gap-2">
                         <span
-                          className="block h-[12px] w-[12px] border"
+                          className="block h-3 w-3 border"
                           style={{ backgroundColor: value.colorCode }}
                         />
                         {value.colorCode}

@@ -20,25 +20,25 @@ const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
     };
 
     return (
-      <div className={cn("relative flex items-center w-full", className)}>
+      <div className={cn("relative flex w-full items-center", className)}>
         <input
           className={cn(
-            "w-full rounded-[4px] border border-black/20 bg-white px-[12px] h-full pr-[44px]",
-            "text-[14px] leading-none text-black placeholder:text-black/20",
+            "h-full w-full rounded-sm border border-black/20 bg-white px-3 pr-11",
+            "text-body-3 leading-none text-black placeholder:text-black/20",
             "focus:outline-none focus:ring-0",
-            "disabled:cursor-not-allowed disabled:bg-black/5"
+            "disabled:cursor-not-allowed disabled:bg-black/5",
           )}
           onKeyDown={handleKeyDown}
           ref={ref}
           {...props}
         />
         <Search
-          className="absolute right-[12px] text-black/20 pointer-events-none"
+          className="pointer-events-none absolute right-3 text-black/20"
           size={24}
         />
       </div>
     );
-  }
+  },
 );
 SearchBar.displayName = "SearchBar";
 

@@ -15,7 +15,7 @@ export function NewsCard({ category, title, imageUrl }: NewsCardProps) {
       )}
     >
       <div
-        className="min-h-[90px] min-w-[90px] bg-slate-300"
+        className="min-h-22.5 min-w-22.5 bg-slate-300"
         style={{ backgroundImage: `url(${imageUrl})`, backgroundSize: "cover" }}
       />
       <div className="flex flex-col justify-center gap-2.5">

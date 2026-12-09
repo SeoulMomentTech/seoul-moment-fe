@@ -18,7 +18,7 @@ export default function Chip({
   return (
     <Button
       className={cn(
-        "flex items-center justify-center rounded-full px-[12px] py-[8px]",
+        "flex items-center justify-center rounded-full px-3 py-2",
         "text-body-3 border border-black/10 bg-white",
         active &&
           "border-black bg-black font-semibold text-white hover:bg-black",

@@ -100,15 +100,15 @@ export default function ProductFilterModal({
 
   return (
     <Dialog onOpenChange={handleIsOpen} open={isOpen}>
-      <DialogContent className="w-[522px] pt-[32px]">
+      <DialogContent className="w-130.5 pt-8">
         <DialogHeader>
           <DialogTitle className="text-title-4 text-center font-semibold">
             {t("select_filter")}
           </DialogTitle>
           <DialogDescription className="sr-only" />
         </DialogHeader>
-        <div className="relative flex flex-col gap-[32px]">
-          <div className="scrollbar-medium max-h-[550px] min-h-[300px] overflow-y-auto overflow-x-hidden">
+        <div className="relative flex flex-col gap-8">
+          <div className="scrollbar-medium max-h-137.5 min-h-75 overflow-y-auto overflow-x-hidden">
             <Accordion defaultValue={["category"]} type="multiple">
               {filter.categoryId == null && (
                 <AccordionItem className="border-b-black/20" value="category">
@@ -117,7 +117,7 @@ export default function ProductFilterModal({
                     {categoriesData?.map((item) => (
                       <Button
                         className={cn(
-                          "justify-start py-[10px] pl-[14px] text-start text-black/40",
+                          "justify-start py-2.5 pl-3.5 text-start text-black/40",
                           "hover:bg-transparent hover:text-black",
                           instantFilter.categoryId === item.id && "text-black",
                         )}
@@ -143,7 +143,7 @@ export default function ProductFilterModal({
               />
             </Accordion>
           </div>
-          <div className={cn("flex justify-center gap-[8px] px-[20px]")}>
+          <div className={cn("flex justify-center gap-2 px-5")}>
             <Button
               className="flex-1"
               onClick={handleCloseFilter}

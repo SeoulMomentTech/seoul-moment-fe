@@ -2,7 +2,6 @@ import { Link } from "react-router";
 
 import { Edit, Trash2 } from "lucide-react";
 
-
 import { PATH } from "@shared/constants/route";
 import { type AdminProductItem } from "@shared/services/products";
 
@@ -98,7 +97,7 @@ export const ProductTable = ({
                 {product.colorCode ? (
                   <Flex align="center" className="text-sm" gap={4}>
                     <div
-                      className="aspect-square w-[20px] rounded-full border border-black/30"
+                      className="aspect-square w-5 rounded-full border border-black/30"
                       style={{
                         background: product.colorCode,
                       }}
@@ -117,12 +116,12 @@ export const ProductTable = ({
                   ? formatPrice(product.discountPrice)
                   : "-"}
               </TableCell>
-              <TableCell className="text-sm text-gray-600 text-center">
+              <TableCell className="text-center text-sm text-gray-600">
                 {product.createDate
                   ? new Date(product.createDate).toLocaleDateString()
                   : "-"}
               </TableCell>
-              <TableCell className="text-sm text-gray-600 text-center">
+              <TableCell className="text-center text-sm text-gray-600">
                 {product.updateDate
                   ? new Date(product.updateDate).toLocaleDateString()
                   : "-"}
@@ -132,10 +131,7 @@ export const ProductTable = ({
                   <Link
                     aria-label="상품 수정"
                     className="flex items-center justify-center"
-                    to={PATH.PRODUCT_EDIT.replace(
-                      ":id",
-                      String(product.id),
-                    )}
+                    to={PATH.PRODUCT_EDIT.replace(":id", String(product.id))}
                   >
                     <Edit className="h-4 w-4" />
                   </Link>
@@ -155,6 +151,6 @@ export const ProductTable = ({
           ))
         )}
       </TableBody>
-    </Table >
+    </Table>
   );
 };

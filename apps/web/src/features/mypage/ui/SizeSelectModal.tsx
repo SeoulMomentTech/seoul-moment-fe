@@ -50,14 +50,14 @@ export function SizeSelectModal({
   };
 
   const optionGrid = (
-    <div className="grid grid-cols-3 gap-[10px]">
+    <div className="grid grid-cols-3 gap-2.5">
       {options.map((option) => {
         const active = option === selected;
 
         return (
           <button
             className={cn(
-              "text-body-2 flex h-[48px] items-center justify-center rounded-[8px] border transition-colors",
+              "text-body-2 flex h-12 items-center justify-center rounded-lg border transition-colors",
               active
                 ? "border-black bg-black font-semibold text-white"
                 : "border-black/20 bg-white text-black hover:border-black/40",
@@ -76,8 +76,8 @@ export function SizeSelectModal({
   if (isMobile) {
     return (
       <Drawer onOpenChange={onOpenChange} open={open}>
-        <DrawerContent className="px-[24px] pb-[24px]">
-          <div className="flex flex-col gap-[28px] pt-[20px]">
+        <DrawerContent className="px-6 pb-6">
+          <div className="flex flex-col gap-7 pt-5">
             <div className="relative flex items-center justify-center">
               <DrawerTitle className="text-title-4 font-bold text-black">
                 {title}
@@ -93,7 +93,7 @@ export function SizeSelectModal({
             </div>
             {optionGrid}
             <Button
-              className="h-[48px] w-full"
+              className="h-12 w-full"
               onClick={handleConfirm}
               type="button"
             >
@@ -108,7 +108,7 @@ export function SizeSelectModal({
   return (
     <Dialog onOpenChange={onOpenChange} open={open}>
       <DialogContent
-        className="gap-[28px] p-[24px] sm:max-w-[482px]"
+        className="sm:max-w-120.5 gap-7 p-6"
         showCloseButton={false}
       >
         <div className="relative flex items-center justify-center">
@@ -125,11 +125,7 @@ export function SizeSelectModal({
           </button>
         </div>
         {optionGrid}
-        <Button
-          className="h-[48px] w-full"
-          onClick={handleConfirm}
-          type="button"
-        >
+        <Button className="h-12 w-full" onClick={handleConfirm} type="button">
           {t("confirm")}
         </Button>
       </DialogContent>
