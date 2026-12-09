@@ -120,15 +120,14 @@ function loadConventions(changedFiles) {
   const repoRoot = process.cwd();
   const sections = [];
 
+  // REVIEW.md says what breaks in this repo; it goes first and wins over the guides below.
+  // The style/general/api references are no longer sent: ESLint and Prettier enforce most of
+  // them, and sending them pushed the bot toward convention nits instead of bugs.
+  const review = readIfExists(path.join(repoRoot, "REVIEW.md"));
   const root = readIfExists(path.join(repoRoot, ".claude/CLAUDE.md"));
-  const general = readIfExists(path.join(repoRoot, ".claude/references/general.md"));
-  const style = readIfExists(path.join(repoRoot, ".claude/references/style.md"));
-  const api = readIfExists(path.join(repoRoot, ".claude/references/api.md"));
 
+  if (review) sections.push(`## Review Rules (highest priority)\n${review}`);
   if (root) sections.push(`## Repository Overview\n${root}`);
-  if (general) sections.push(`## General Conventions\n${general}`);
-  if (style) sections.push(`## Style & UI Conventions\n${style}`);
-  if (api) sections.push(`## API Layer Conventions\n${api}`);
 
   const touchesWeb = changedFiles.some((f) => f.startsWith("apps/web/"));
   const touchesAdmin = changedFiles.some((f) => f.startsWith("apps/admin/"));
@@ -326,7 +325,9 @@ You are a **senior software engineer** with extensive production experience revi
 2. **No Duplicate Reviews**: If a pattern is repeated, comment on the first occurrence only and mention it applies globally. Never review unmodified code.
 3. **Actionable & Concise**: Always provide a concrete code snippet or clear instruction. No fluff.
 4. **English Language**: All comments and the summary must be in **English**.
-5. **Convention Compliance**: When code violates the project conventions (FSD layer rules, restricted imports, @seoul-moment/ui usage, ky/axios layer patterns, Tailwind v4 tokens), flag it as Medium or High severity with a reference to the rule.
+5. **Review Rules First**: The "Review Rules" section below lists the failures that matter in this repo and what not to comment on. Follow it over everything else. Flag a convention break only when it can cause a bug; lint-enforced style (formatting, import order, Tailwind classes) is never a finding.
+6. **Evidence Required**: Every finding must point at an added/modified line and say what goes wrong at runtime or build time. If you cannot name the failure, drop the finding.
+7. **Summary Starts With a Count**: Begin "summary" with the number of findings by severity, e.g. "2 High, 1 Medium", or "No issues found".
 
 # Diff Annotation
 - Lines starting with "+" are added/modified.
