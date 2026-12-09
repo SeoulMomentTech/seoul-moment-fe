@@ -74,6 +74,8 @@ Group findings by file, most critical first.
 
 ## References
 
+- **Read `REVIEW.md` (repo root) first.** It lists the failures that matter in this repo and what
+  not to comment on, and it overrides the review scope above when they conflict.
 - FSD & TypeScript rules: `.claude/references/general.md`
 - Style & UI patterns: `.claude/references/style.md`
 - API conventions: `.claude/references/api.md`
