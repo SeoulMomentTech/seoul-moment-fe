@@ -24,6 +24,12 @@ import {
   useOptionValueModal,
   useUpdateAdminProductItemMutation,
 } from "../../hooks";
+import {
+  getFirstDispatchError,
+  toDispatchFormValues,
+  toDispatchPayload,
+} from "../../lib/dispatchInfo";
+import { getSaveErrorMessage } from "../../lib/saveError";
 import type {
   OptionValueBadge,
   ProductFormValues,
@@ -33,6 +39,7 @@ import {
   createEmptyVariant,
   createInitialValues,
   duplicateVariant,
+  isSameVariants,
   parseOptionValueIds,
   validateProductForm,
 } from "../../utils";
@@ -49,6 +56,7 @@ const buildInitialValues = (
   discountPrice: detail.discountPrice ? String(detail.discountPrice) : "",
   shippingCost: String(detail.shippingCost),
   shippingInfo: String(detail.shippingInfo),
+  ...toDispatchFormValues(detail),
   mainImageFile: null,
   mainImagePreview: detail.mainImageUrl ?? "",
   imageUrlList: detail.imageUrlList ?? [],
@@ -77,6 +85,8 @@ export default function ProductEditForm({
 }: ProductEditFormProps) {
   const navigate = useNavigate();
   const initializedRef = useRef(false);
+  /** 폼을 채울 때의 옵션. 저장할 때 실제로 고쳤는지 비교한다 */
+  const initialVariantsRef = useRef<VariantForm[]>([]);
 
   const {
     data: detailResponse,
@@ -125,18 +135,28 @@ export default function ProductEditForm({
             : null,
           shippingCost: Number(values.shippingCost),
           shippingInfo: Number(values.shippingInfo),
+          ...toDispatchPayload(values),
           imageUrlList: values.imageUrlList.map(stripImageDomain),
-          variantList: values.variants.map((variant) => ({
+        };
+
+        // 보내면 서버가 SKU 를 새로 만들어 고객 장바구니가 끊긴다. 고쳤을 때만 보낸다
+        if (!isSameVariants(values.variants, initialVariantsRef.current)) {
+          payload.variantList = values.variants.map((variant) => ({
             sku: variant.sku.trim(),
             stockQuantity: Number(variant.stockQuantity),
             optionValueIdList: parseOptionValueIds(variant.optionValueIds),
-          })),
-        };
+          }));
+        }
 
         await updateProductItem({ productItemId, payload });
       } catch (error) {
         console.error("상품 아이템 수정 오류:", error);
-        alert("상품 아이템을 수정하는 중 오류가 발생했습니다.");
+        alert(
+          getSaveErrorMessage(
+            error,
+            "상품 아이템을 수정하는 중 오류가 발생했습니다.",
+          ),
+        );
       }
     },
   });
@@ -173,6 +193,7 @@ export default function ProductEditForm({
 
     const nextValues = buildInitialValues(detail);
     setValues(nextValues, true);
+    initialVariantsRef.current = nextValues.variants;
     initializedRef.current = true;
   }, [detail, setValues]);
 
@@ -223,12 +244,13 @@ export default function ProductEditForm({
     );
   };
 
-  // 변형 에러 문구는 섹션 상단에 있어 저장 버튼을 누를 때 화면 밖일 수 있으므로 토스트로도 알린다.
+  // 변형·출고 정보 에러 문구는 섹션 안에 있어 저장 버튼을 누를 때 화면 밖일 수 있으므로 토스트로도 알린다.
   const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const errors = await formik.validateForm();
-    if (errors.variants) {
-      toast.error(errors.variants as string);
+    const message = errors.variants ?? getFirstDispatchError(errors);
+    if (message) {
+      toast.error(message as string);
     }
     await formik.submitForm();
   };

@@ -119,8 +119,6 @@ function DrawerBody({
   initialTab: OrderDrawerTab;
 }) {
   const { order, payments, purchase, timer } = detail;
-  // 박스 수가 없으면 새 요금 전 주문이라 배송비를 나누지 않고 한 줄로 적는다
-  const isBoxFeeOrder = Boolean(order.shippingBoxCount);
   const { copy } = useCopyToClipBoard();
   const [tab, setTab] = useState<OrderDrawerTab>(initialTab);
 
@@ -257,29 +255,25 @@ function DrawerBody({
                     </span>
                   </Row>
                 )}
-                {isBoxFeeOrder && order.koreaShippingFee > 0 && (
-                  <Row label="한국배송비">
-                    {formatCurrency(order.koreaShippingFee)}
-                  </Row>
-                )}
-                <Row
-                  label={
-                    isBoxFeeOrder
-                      ? `대만 국내 배송비 (${order.shippingBoxCount}박스)`
-                      : "배송비"
-                  }
-                >
-                  {formatCurrency(
-                    isBoxFeeOrder
-                      ? order.domesticShippingFee
-                      : order.shippingFee,
-                  )}
+                <Row label="배송비">
+                  {formatCurrency(order.shippingFee)}
                   {order.isRemoteIsland && (
                     <span className="ml-1 text-xs text-gray-500">
                       (외곽 섬)
                     </span>
                   )}
                 </Row>
+                {/* 배송비 합계의 내역. 새 요금 전 주문은 값이 없어 0 으로 적는다 */}
+                <div className="grid gap-1 border-l-2 border-gray-200 pl-3 text-xs">
+                  <Row label="한국배송비">
+                    {formatCurrency(order.koreaShippingFee ?? 0)}
+                  </Row>
+                  <Row
+                    label={`대만 국내 배송비 (${order.shippingBoxCount ?? 0}박스)`}
+                  >
+                    {formatCurrency(order.domesticShippingFee ?? 0)}
+                  </Row>
+                </div>
                 <div className="mt-1 border-t border-gray-200 pt-2">
                   <Row label="최종 결제액" strong>
                     {formatCurrency(order.totalAmount)}

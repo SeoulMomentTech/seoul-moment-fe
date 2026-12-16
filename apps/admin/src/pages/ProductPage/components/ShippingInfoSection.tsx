@@ -3,6 +3,7 @@ import type { FormikProps } from "formik";
 import { Input, Label } from "@seoul-moment/ui";
 
 import type { ProductFormValues } from "../types";
+import { DispatchInfoFields } from "./DispatchInfoFields";
 
 interface ShippingInfoSectionProps {
   formik: FormikProps<ProductFormValues>;
@@ -53,6 +54,14 @@ export function ShippingInfoSection({
             <p className="text-xs text-red-500">{formik.errors.shippingInfo}</p>
           )}
         </div>
+      </div>
+      <div className="border-t border-gray-200 px-6 py-5">
+        <DispatchInfoFields
+          disabled={isPending}
+          errors={formik.errors}
+          onChange={(field, value) => formik.setFieldValue(field, value)}
+          values={values}
+        />
       </div>
     </div>
   );

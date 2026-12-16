@@ -19,6 +19,11 @@ import {
   useCreateAdminProductItemMutation,
   useOptionValueModal,
 } from "../../hooks";
+import {
+  getFirstDispatchError,
+  toDispatchPayload,
+} from "../../lib/dispatchInfo";
+import { getSaveErrorMessage } from "../../lib/saveError";
 import type { ProductFormValues, VariantForm } from "../../types";
 import {
   createEmptyVariant,
@@ -66,6 +71,7 @@ export default function ProductAddForm() {
             : undefined,
           shippingCost: Number(values.shippingCost),
           shippingInfo: Number(values.shippingInfo),
+          ...toDispatchPayload(values),
           imageUrlList: values.imageUrlList.length
             ? values.imageUrlList.map(stripImageDomain)
             : undefined,
@@ -79,7 +85,12 @@ export default function ProductAddForm() {
         await createProductItem(payload);
       } catch (error) {
         console.error("상품 아이템 등록 오류:", error);
-        alert("상품 아이템을 등록하는 중 오류가 발생했습니다.");
+        alert(
+          getSaveErrorMessage(
+            error,
+            "상품 아이템을 등록하는 중 오류가 발생했습니다.",
+          ),
+        );
       }
     },
   });
@@ -151,12 +162,13 @@ export default function ProductAddForm() {
     );
   };
 
-  // 변형 에러 문구는 섹션 상단에 있어 저장 버튼을 누를 때 화면 밖일 수 있으므로 토스트로도 알린다.
+  // 변형·출고 정보 에러 문구는 섹션 안에 있어 저장 버튼을 누를 때 화면 밖일 수 있으므로 토스트로도 알린다.
   const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const errors = await formik.validateForm();
-    if (errors.variants) {
-      toast.error(errors.variants as string);
+    const message = errors.variants ?? getFirstDispatchError(errors);
+    if (message) {
+      toast.error(message as string);
     }
     await formik.submitForm();
   };
