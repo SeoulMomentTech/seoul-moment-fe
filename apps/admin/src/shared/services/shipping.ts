@@ -7,6 +7,18 @@ export type AdminShippingRemoteAreaId = Branded<
   "AdminShippingRemoteAreaId"
 >;
 
+/** 우체국 구간 요금 한 줄 (박스당 NT$) */
+export interface AdminShippingPostFee {
+  /** 박스 실중량 상한 kg (이하). 5 · 10 · 15 · 20 고정 */
+  maxWeightKg: number;
+  /** 동일 권역 */
+  sameZone: number;
+  /** 본섬 타지역 */
+  mainIsland: number;
+  /** 본섬 ↔ 외섬 */
+  remoteIsland: number;
+}
+
 export interface AdminShippingPolicy {
   /** 본섬 배송비 */
   baseFee: number;
@@ -18,6 +30,18 @@ export interface AdminShippingPolicy {
   freeShippingThreshold: number;
   /** 국제배송비 지원 할인 ON/OFF. NT$4,000 이상 120/250/450/700 (구간별 하나) */
   internationalDiscountEnabled: boolean;
+  /**
+   * 박스 단위 새 요금(한국배송비 + 편의점·우체국) 사용 여부. 켜면 baseFee · remoteIslandFee ·
+   * remoteIslandPromotion 은 쓰지 않는다
+   */
+  boxFeeEnabled: boolean;
+  /**
+   * 새 요금에서 무료배송 사용 여부. 켜면 freeShippingThreshold 이상일 때 대만 국내 배송비만
+   * 0 이 된다 (한국배송비는 그대로)
+   */
+  freeShippingEnabled: boolean;
+  /** 우체국 구간 요금. 무게 오름차순 4줄 */
+  postFees: AdminShippingPostFee[];
 }
 
 /** 보낸 필드만 바뀐다. 이미 생성된 주문 금액은 스냅샷이라 영향이 없다 */
@@ -30,6 +54,15 @@ export interface PatchAdminShippingPolicyRequest {
   freeShippingThreshold?: number;
   /** 국제배송비 지원 할인 켜기/끄기. 무료배송 임계금액은 freeShippingThreshold 로 따로 맞춘다 */
   internationalDiscountEnabled?: boolean;
+  /**
+   * 켜는 즉시 기존 무료배송도 멈추고, 출고처·무게·포장 크기가 빈 상품은 주문할 수 없게 된다.
+   * 상품 정보를 다 넣은 뒤 켠다
+   */
+  boxFeeEnabled?: boolean;
+  /** 새 요금에서 무료배송 켜기/끄기 (대만 국내 배송비만 0) */
+  freeShippingEnabled?: boolean;
+  /** 우체국 구간 요금 전체. 5 · 10 · 15 · 20kg 순서로 4줄을 모두 보낸다 */
+  postFees?: AdminShippingPostFee[];
 }
 
 export interface AdminShippingRemoteArea {

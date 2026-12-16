@@ -66,6 +66,8 @@ export interface GetAdminProductDetailResponse {
   productCategoryId: number;
   detailInfoImageUrl: string;
   status: AdminProductStatus;
+  /** 상품 원산지 */
+  origin: string;
   nameDto: GetAdminProductNameDto[];
   createDate: string;
   updateDate: string;
