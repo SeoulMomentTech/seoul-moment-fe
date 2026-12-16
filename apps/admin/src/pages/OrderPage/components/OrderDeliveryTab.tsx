@@ -39,7 +39,7 @@ interface OrderDeliveryTabProps {
  * 완료가 아니고, 묶음의 통관을 완료로 바꿔도 단계는 그대로다.
  */
 export function OrderDeliveryTab({ detail }: OrderDeliveryTabProps) {
-  const { delivery } = detail;
+  const { delivery, order } = detail;
 
   return (
     <div className="grid gap-5">
@@ -52,6 +52,35 @@ export function OrderDeliveryTab({ detail }: OrderDeliveryTabProps) {
         detail={detail}
         key={`${delivery.localCarrier}-${delivery.localTrackingNo}`}
       />
+
+      <Section title="상품별 출고 정보">
+        <ul className="grid gap-2">
+          {order.items.map((item) => (
+            <li
+              className="flex items-center gap-3 rounded-md border border-gray-200 px-3 py-2"
+              key={item.orderItemId}
+            >
+              <img
+                alt=""
+                className="size-10 shrink-0 rounded border border-gray-100 object-cover"
+                src={item.imageUrl}
+              />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-gray-900">
+                  {item.productName}
+                </p>
+                <p className="text-xs text-gray-500">
+                  {item.optionText} · {item.quantity}개
+                </p>
+                {/* 주문 시점 스냅샷. 출고처 입력 전 주문이면 null 이다 */}
+                <p className="mt-0.5 text-xs text-gray-700">
+                  {item.dispatch?.label ?? "출고 정보 없음"}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section title="국제배송 묶음">
         {delivery.shipments.length === 0 ? (
