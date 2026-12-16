@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Copy, X } from "lucide-react";
 
 import { CompactButton } from "@shared/components/compact-form";
+import { PaymentAttemptTable } from "@shared/components/payment-attempt-table";
+import { getMainTradeNo } from "@shared/constants/payment";
 import useCopyToClipBoard from "@shared/hooks/useCopyToClipBoard";
 import type {
   AdminOrderId,
@@ -25,7 +27,7 @@ import {
   cn,
 } from "@seoul-moment/ui";
 
-import { PAYMENT_METHOD_LABEL, TIMER_BADGE_CLASS } from "../constants";
+import { TIMER_BADGE_CLASS } from "../constants";
 import { useAdminOrderDetailQuery } from "../hooks";
 import { OrderDeliveryTab } from "./OrderDeliveryTab";
 import { Row, Section } from "./OrderDetailParts";
@@ -116,13 +118,17 @@ function DrawerBody({
   onStartPurchase(timer: AdminOrderListItem): void;
   initialTab: OrderDrawerTab;
 }) {
-  const { order, purchase, timer } = detail;
+  const { order, payments, purchase, timer } = detail;
+  // 박스 수가 없으면 새 요금 전 주문이라 배송비를 나누지 않고 한 줄로 적는다
+  const isBoxFeeOrder = Boolean(order.shippingBoxCount);
   const { copy } = useCopyToClipBoard();
   const [tab, setTab] = useState<OrderDrawerTab>(initialTab);
 
-  const handleCopy = async () => {
-    if (await copy(order.orderNumber)) {
-      toast.success("주문번호를 복사했습니다.");
+  const tradeNo = getMainTradeNo(payments);
+
+  const handleCopy = async (text: string, message: string) => {
+    if (await copy(text)) {
+      toast.success(message);
     }
   };
 
@@ -137,7 +143,9 @@ function DrawerBody({
         <button
           aria-label="주문번호 복사"
           className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
-          onClick={handleCopy}
+          onClick={() =>
+            handleCopy(order.orderNumber, "주문번호를 복사했습니다.")
+          }
           type="button"
         >
           <Copy className="size-4" />
@@ -249,8 +257,23 @@ function DrawerBody({
                     </span>
                   </Row>
                 )}
-                <Row label="배송비">
-                  {formatCurrency(order.shippingFee)}
+                {isBoxFeeOrder && order.koreaShippingFee > 0 && (
+                  <Row label="한국배송비">
+                    {formatCurrency(order.koreaShippingFee)}
+                  </Row>
+                )}
+                <Row
+                  label={
+                    isBoxFeeOrder
+                      ? `대만 국내 배송비 (${order.shippingBoxCount}박스)`
+                      : "배송비"
+                  }
+                >
+                  {formatCurrency(
+                    isBoxFeeOrder
+                      ? order.domesticShippingFee
+                      : order.shippingFee,
+                  )}
                   {order.isRemoteIsland && (
                     <span className="ml-1 text-xs text-gray-500">
                       (외곽 섬)
@@ -298,11 +321,26 @@ function DrawerBody({
             <Section title="결제 · 발표">
               <dl className="grid gap-1.5 text-sm">
                 <Row label="결제 수단">
-                  {PAYMENT_METHOD_LABEL[order.paymentMethod]}
-                  {order.payment?.pgPaymentType && (
-                    <span className="ml-1 text-xs text-gray-500">
-                      ({order.payment.pgPaymentType})
+                  {/* 서버가 만든 문구다. 실제 결제수단까지 들어 있어 덧붙이지 않는다 */}
+                  {order.paymentMethodLabel}
+                </Row>
+                <Row label="거래번호">
+                  {tradeNo ? (
+                    <span className="inline-flex items-center gap-1">
+                      {tradeNo}
+                      <button
+                        aria-label="거래번호 복사"
+                        className="rounded p-0.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+                        onClick={() =>
+                          handleCopy(tradeNo, "거래번호를 복사했습니다.")
+                        }
+                        type="button"
+                      >
+                        <Copy className="size-3.5" />
+                      </button>
                     </span>
+                  ) : (
+                    EMPTY_VALUE
                   )}
                 </Row>
                 <Row label="주문 상태">{order.statusLabel}</Row>
@@ -315,6 +353,16 @@ function DrawerBody({
                 </Row>
               </dl>
             </Section>
+
+            {payments.length > 0 && (
+              <Section title={`결제 시도 ${payments.length}건`}>
+                <PaymentAttemptTable
+                  attempts={payments}
+                  className="w-full"
+                  formatTime={formatTaipeiDateTime}
+                />
+              </Section>
+            )}
           </TabsContent>
 
           <TabsContent className="pt-3" value="purchase">

@@ -16,15 +16,17 @@ interface PaymentAttemptTableProps {
   attempts: AdminOrderPaymentAttempt[];
   /** 주변 화면의 시간대에 맞춘다. 기본은 이 PC 시간 */
   formatTime?(value: string | null): string;
+  className?: string;
 }
 
 /** 결제 시도 이력 표. 같은 주문을 다시 결제하면 시도가 여러 건이다 */
 export function PaymentAttemptTable({
   attempts,
   formatTime = formatDateTime,
+  className,
 }: PaymentAttemptTableProps) {
   return (
-    <table aria-label="결제 시도" className="text-xs">
+    <table aria-label="결제 시도" className={cn("text-xs", className)}>
       <thead>
         <tr className="border-b border-gray-200">
           <th className={HEAD_CLASS} scope="col">

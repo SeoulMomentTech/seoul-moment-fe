@@ -33,3 +33,13 @@ export const getPaymentAttemptLabel = (
   isSupersededAttempt(attempt)
     ? "다시 결제함"
     : PAYMENT_STATUS_LABEL[attempt.status];
+
+/**
+ * 주문을 대표하는 거래번호. 결제된 시도를 먼저 보고, 없으면 가장 최근 시도를 쓴다.
+ * attempts 는 오래된 순이어야 한다
+ */
+export const getMainTradeNo = (
+  attempts: Pick<AdminOrderPaymentAttempt, "status" | "merchantTradeNo">[],
+) =>
+  (attempts.find(({ status }) => status === "PAID") ?? attempts.at(-1))
+    ?.merchantTradeNo ?? null;
