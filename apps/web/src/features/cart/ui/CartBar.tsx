@@ -16,7 +16,7 @@ import type { CartSummaryValues } from "./CartSummary";
 import { useCartShippingText } from "../model/useCartShippingText";
 
 interface CartBarProps extends CartSummaryValues {
-  /** 주문서로 갈 링크. 고른 라인이 없으면 `null` 이고 버튼은 비활성이다 */
+  /** 주문서로 갈 링크. 고른 라인이 없거나 주문할 수 없으면 `null` 이고 버튼은 비활성이다 */
   orderHref: string | null;
 }
 
@@ -57,7 +57,10 @@ export function CartBar({
           {totalAmount == null ? "-" : toNTCurrency(totalAmount)}
         </span>
       </div>
-      <p className="text-body-5 text-neutral -mt-1.5 whitespace-pre-line tabular-nums">
+      <p
+        className="text-body-5 text-neutral -mt-1.5 whitespace-pre-line tabular-nums"
+        id="cart-bar-shipping"
+      >
         {koreaFeeText && (
           <>
             {t("korea_shipping_fee")} {koreaFeeText}
@@ -84,16 +87,21 @@ export function CartBar({
       ) : (
         <>
           <Button
-            aria-describedby="cart-bar-hint"
+            aria-describedby={
+              reasonText ? "cart-bar-shipping" : "cart-bar-hint"
+            }
             className="h-12 w-full rounded-sm"
             disabled
             type="button"
           >
             {t("place_order")}
           </Button>
-          <p className="text-body-5 text-neutral sr-only" id="cart-bar-hint">
-            {t("select_items_to_order")}
-          </p>
+          {/* 주문할 수 없는 이유는 배송비 자리에 이미 나와 있다 */}
+          {!reasonText && (
+            <p className="text-body-5 text-neutral sr-only" id="cart-bar-hint">
+              {t("select_items_to_order")}
+            </p>
+          )}
         </>
       )}
     </div>

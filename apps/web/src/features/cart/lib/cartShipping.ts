@@ -51,3 +51,13 @@ export const getCartTotalAmount = (
     ? preview.estimatedTotalAmount
     : null;
 };
+
+/**
+ * 주문서로 보내도 주문할 수 없는 상태인지.
+ *
+ * 출고 정보가 없는 상품은 어떤 방법으로도 배송비를 계산할 수 없다. 크기·무게·금액 초과는 막지
+ * 않는다 — 장바구니는 주소배송 기준이라 주문서에서 다른 방법을 고르면 보낼 수 있을지도 모른다.
+ */
+export const isCartOrderBlocked = (shipping: CartShipping): boolean =>
+  shipping.status === "unavailable" &&
+  shipping.reason === "MISSING_PRODUCT_INFO";

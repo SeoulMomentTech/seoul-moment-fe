@@ -29,7 +29,7 @@ export interface CartSummaryValues {
 }
 
 interface CartSummaryProps extends CartSummaryValues {
-  /** 주문서로 갈 링크. 고른 라인이 없으면 `null` 이고 버튼은 비활성이다 */
+  /** 주문서로 갈 링크. 고른 라인이 없거나 주문할 수 없으면 `null` 이고 버튼은 비활성이다 */
   orderHref: string | null;
   className?: string;
 }
@@ -105,7 +105,10 @@ export function CartSummary({
           {reasonText && (
             <div>
               <dt className="sr-only">{feeLabel}</dt>
-              <dd className="text-body-5 text-neutral whitespace-pre-line leading-relaxed">
+              <dd
+                className="text-body-5 text-neutral whitespace-pre-line leading-relaxed"
+                id="cart-shipping-reason"
+              >
                 {reasonText}
               </dd>
             </div>
@@ -150,16 +153,21 @@ export function CartSummary({
         ) : (
           <>
             <Button
-              aria-describedby="cart-order-hint"
+              aria-describedby={
+                reasonText ? "cart-shipping-reason" : "cart-order-hint"
+              }
               className="h-12 w-full rounded-sm"
               disabled
               type="button"
             >
               {t("place_order")}
             </Button>
-            <p className="text-body-5 text-neutral mt-2" id="cart-order-hint">
-              {t("select_items_to_order")}
-            </p>
+            {/* 주문할 수 없는 이유는 배송비 자리에 이미 나와 있다 */}
+            {!reasonText && (
+              <p className="text-body-5 text-neutral mt-2" id="cart-order-hint">
+                {t("select_items_to_order")}
+              </p>
+            )}
           </>
         )}
       </div>

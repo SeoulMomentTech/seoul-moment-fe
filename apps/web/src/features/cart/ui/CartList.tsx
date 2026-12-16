@@ -27,7 +27,11 @@ import { CartBrandGroupSection } from "./CartBrandGroup";
 import { CartEmpty } from "./CartEmpty";
 import { CartSelectionBar } from "./CartSelectionBar";
 import { CartSummary } from "./CartSummary";
-import { getCartShipping, getCartTotalAmount } from "../lib/cartShipping";
+import {
+  getCartShipping,
+  getCartTotalAmount,
+  isCartOrderBlocked,
+} from "../lib/cartShipping";
 import { useCartPreview } from "../model/useCartPreview";
 import { useCartSelection } from "../model/useCartSelection";
 
@@ -116,20 +120,21 @@ export function CartList() {
 
   if (!items.length) return <CartEmpty />;
 
-  // 주문서는 고른 라인만 다룬다. id 를 URL 로 넘기므로 새로고침·뒤로가기에도 대상이 남는다.
-  // 고른 것이 없으면 링크 자체를 만들지 않는다 — 빈 주문서로 보내지 않는다.
-  const orderHref = selection.selectedCount
-    ? toOrderHref({
-        type: "cart",
-        cartItemIds: [...selection.selectedCartItemIds],
-      })
-    : null;
-
   const shipping = getCartShipping({
     hasSelection: selection.selectedCount > 0,
     preview,
     isError: isPreviewError,
   });
+
+  // 주문서는 고른 라인만 다룬다. id 를 URL 로 넘기므로 새로고침·뒤로가기에도 대상이 남는다.
+  // 고른 것이 없거나 배송비를 계산할 수 없는 상품이 있으면 링크 자체를 만들지 않는다.
+  const canOrder = selection.selectedCount > 0 && !isCartOrderBlocked(shipping);
+  const orderHref = canOrder
+    ? toOrderHref({
+        type: "cart",
+        cartItemIds: [...selection.selectedCartItemIds],
+      })
+    : null;
 
   // 금액은 고른 라인 기준 서버 계산(장바구니 미리보기)을 쓴다. 첫 응답 전이거나 실패했으면
   // 상품 금액만 화면에서 더한다 — 배송비·할인은 서버만 알아서 그동안은 비워 둔다.

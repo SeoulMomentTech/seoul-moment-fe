@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import type { GetUserCartRes } from "@shared/services/userCart";
 
-import { getCartShipping, getCartTotalAmount } from "./cartShipping";
+import {
+  getCartShipping,
+  getCartTotalAmount,
+  isCartOrderBlocked,
+} from "./cartShipping";
 
 const preview = (overrides: Partial<GetUserCartRes> = {}) =>
   ({
@@ -70,5 +74,24 @@ describe("getCartShipping", () => {
       shipping: { status: "unavailable", reason: "MISSING_PRODUCT_INFO" },
       total: null,
     });
+  });
+});
+
+describe("isCartOrderBlocked", () => {
+  it("출고 정보가 없는 상품이 있으면 막는다", () => {
+    expect(
+      isCartOrderBlocked({
+        status: "unavailable",
+        reason: "MISSING_PRODUCT_INFO",
+      }),
+    ).toBe(true);
+  });
+
+  it("받는 방법을 바꾸면 풀릴 수 있는 사유나 일시적인 실패는 막지 않는다", () => {
+    expect(
+      isCartOrderBlocked({ status: "unavailable", reason: "OVER_SIZE" }),
+    ).toBe(false);
+    expect(isCartOrderBlocked({ status: "error" })).toBe(false);
+    expect(isCartOrderBlocked({ status: "calculating" })).toBe(false);
   });
 });
