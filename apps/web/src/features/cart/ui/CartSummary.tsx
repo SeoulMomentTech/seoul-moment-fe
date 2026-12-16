@@ -9,26 +9,27 @@ import { Link } from "@/i18n/navigation";
 
 import { Button } from "@seoul-moment/ui";
 
+import type { CartShipping } from "../lib/cartShipping";
+import { useCartShippingText } from "../model/useCartShippingText";
+
 export interface CartSummaryValues {
   selectedCount: number;
   /** 선택된 라인의 상품 금액 합 */
   amount: number;
-  /** 고른 라인 기준 예상 배송비(본섬). 0 이면 무료 구간이다 */
-  shippingFee: number;
-  /** 무료배송까지 남은 금액. 0 이면 이미 무료배송이다 */
-  amountToFreeShipping: number;
+  /** 고른 라인 기준 예상 배송비(본섬). 아직 정해지지 않았으면 그 이유 */
+  shipping: CartShipping;
   /** 국제배송비 지원 할인액. 0 이면 행을 그리지 않는다 */
   discount: number;
   /** 외섬 배송비 (안내용) */
   remoteIslandFee: number;
-  /** 상품 금액 + 배송비 - 할인 */
-  totalAmount: number;
+  /** 상품 금액 + 배송비 - 할인. 배송비가 정해지지 않았으면 `null` */
+  totalAmount: number | null;
   /** 고른 라인·수량이 바뀌어 서버가 다시 계산하는 중. 지금 금액은 직전 기준이다 */
   isRecalculating?: boolean;
 }
 
 interface CartSummaryProps extends CartSummaryValues {
-  /** 주문서로 갈 링크. 고른 라인이 없으면 `null` 이고 버튼은 비활성이다 */
+  /** 주문서로 갈 링크. 고른 라인이 없거나 주문할 수 없으면 `null` 이고 버튼은 비활성이다 */
   orderHref: string | null;
   className?: string;
 }
@@ -45,7 +46,7 @@ interface CartSummaryProps extends CartSummaryValues {
 export function CartSummary({
   selectedCount,
   amount,
-  shippingFee,
+  shipping,
   discount,
   remoteIslandFee,
   totalAmount,
@@ -54,6 +55,8 @@ export function CartSummary({
   className,
 }: CartSummaryProps) {
   const t = useTranslations();
+  const { isBoxFee, isFree, koreaFeeText, feeLabel, feeText, reasonText } =
+    useCartShippingText(shipping);
 
   return (
     <div className={cn("grid gap-4", className)}>
@@ -82,19 +85,34 @@ export function CartSummary({
             <dt>{t("total_product_amount")}</dt>
             <dd className="tabular-nums">{toNTCurrency(amount)}</dd>
           </div>
+          {koreaFeeText && (
+            <div className="flex justify-between gap-4">
+              <dt>{t("korea_shipping_fee")}</dt>
+              <dd className="tabular-nums">{koreaFeeText}</dd>
+            </div>
+          )}
           <div className="flex justify-between gap-4">
-            {/* 배송지가 아직 없어 본섬 기준으로 계산한 값이다. 금액 옆에서 바로 알 수 있어야
-                사용자가 이 숫자를 확정 배송비로 읽지 않는다 — 확정은 주문서에서 한다. */}
-            <dt>{t("cart_shipping_fee_estimate")}</dt>
+            <dt className="shrink-0">{feeLabel}</dt>
             <dd
               className={cn(
-                "tabular-nums",
-                shippingFee === 0 && amount > 0 && "text-brand font-semibold",
+                "text-right tabular-nums",
+                isFree && "text-brand font-semibold",
               )}
             >
-              {shippingFee > 0 ? toNTCurrency(shippingFee) : t("free_shipping")}
+              {feeText}
             </dd>
           </div>
+          {reasonText && (
+            <div>
+              <dt className="sr-only">{feeLabel}</dt>
+              <dd
+                className="text-body-5 text-neutral whitespace-pre-line leading-relaxed"
+                id="cart-shipping-reason"
+              >
+                {reasonText}
+              </dd>
+            </div>
+          )}
           {discount > 0 && (
             <div className="flex justify-between gap-4">
               <dt>{t("international_shipping_discount")}</dt>
@@ -116,7 +134,7 @@ export function CartSummary({
               isRecalculating && "opacity-40",
             )}
           >
-            {toNTCurrency(totalAmount)}
+            {totalAmount == null ? "-" : toNTCurrency(totalAmount)}
           </span>
         </div>
       </section>
@@ -135,24 +153,31 @@ export function CartSummary({
         ) : (
           <>
             <Button
-              aria-describedby="cart-order-hint"
+              aria-describedby={
+                reasonText ? "cart-shipping-reason" : "cart-order-hint"
+              }
               className="h-12 w-full rounded-sm"
               disabled
               type="button"
             >
               {t("place_order")}
             </Button>
-            <p className="text-body-5 text-neutral mt-2" id="cart-order-hint">
-              {t("select_items_to_order")}
-            </p>
+            {/* 주문할 수 없는 이유는 배송비 자리에 이미 나와 있다 */}
+            {!reasonText && (
+              <p className="text-body-5 text-neutral mt-2" id="cart-order-hint">
+                {t("select_items_to_order")}
+              </p>
+            )}
           </>
         )}
       </div>
 
       <p className="text-body-5 text-neutral leading-relaxed">
-        {t("cart_shipping_estimate_note", {
-          amount: toNTCurrency(remoteIslandFee),
-        })}
+        {isBoxFee
+          ? t("cart_shipping_estimate_note_box")
+          : t("cart_shipping_estimate_note", {
+              amount: toNTCurrency(remoteIslandFee),
+            })}
       </p>
     </div>
   );

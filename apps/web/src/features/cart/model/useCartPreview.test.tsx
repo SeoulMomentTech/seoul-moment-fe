@@ -143,4 +143,23 @@ describe("useCartPreview", () => {
     expect(result.current.preview?.totalProductAmount).toBe(2000);
     expect(result.current.isRecalculating).toBe(false);
   });
+
+  it("다시 계산하다 실패하면 실패로 알리고 직전 금액을 내주지 않는다", async () => {
+    const { result } = renderHook(() => useCartPreview(new Set([1])), {
+      wrapper,
+    });
+    await flush();
+    expect(result.current.isError).toBe(false);
+
+    postUserCartPreview.mockRejectedValue(new Error("500"));
+    await act(async () => {
+      void queryClient.invalidateQueries({ queryKey: USER_CART_QUERY_KEY });
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    await flush();
+
+    expect(result.current.isError).toBe(true);
+    expect(result.current.isRecalculating).toBe(false);
+    expect(result.current.preview).toBeUndefined();
+  });
 });

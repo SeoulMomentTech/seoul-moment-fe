@@ -1,5 +1,7 @@
 import { languageMap } from "@/i18n/const";
 
+import type { DispatchInfo, ShippingFeeBreakdown } from "./shipping";
+
 import type { CommonRes, PublicLanguageCode } from "./";
 import { api } from "./";
 
@@ -59,6 +61,8 @@ export interface UserCartItem {
   isSoldOut: boolean;
   /** false 인 라인은 금액 합계에서 제외된다 */
   isAvailable: boolean;
+  /** 배송 구분·예상 출고일. 출고처 입력 전이면 null */
+  dispatch: DispatchInfo | null;
 }
 
 export interface UserCartBrandGroup {
@@ -85,17 +89,22 @@ export interface UserInternationalDiscount {
   amountToNextDiscount: number;
 }
 
-export interface GetUserCartRes extends UserInternationalDiscount {
+export interface GetUserCartRes
+  extends UserInternationalDiscount,
+    ShippingFeeBreakdown {
   /** 브랜드별 묶음은 표시용이다. 배송비는 브랜드와 무관하게 주문 1건당 1회다 */
   brandGroups: UserCartBrandGroup[];
   /** 상품 금액 합 (구매 가능 라인만) */
   totalProductAmount: number;
-  /** 배송지가 아직 없으므로 본섬 기준 예상값. 확정은 주문서에서 한다 */
+  /** 예상 배송비 합 (한국배송비 + 대만 국내 배송비). 배송지가 아직 없으므로 본섬 기준 예상값. 확정은 주문서에서 한다 */
   estimatedShippingFee: number;
   /** 외섬 배송비 (안내용) */
   remoteIslandFee: number;
   freeShippingThreshold: number;
-  /** 무료배송까지 남은 금액. 0이면 이미 무료배송이다 */
+  /**
+   * 무료배송까지 남은 금액. 0이면 이미 무료배송이다. 단 freeShippingThreshold 가 0 이면
+   * 무료배송이 없는 것이니 안내를 숨긴다
+   */
   amountToFreeShipping: number;
   estimatedTotalAmount: number;
   totalCount: number;

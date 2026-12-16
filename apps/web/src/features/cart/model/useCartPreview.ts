@@ -65,9 +65,17 @@ export const useCartPreview = (selectedCartItemIds: ReadonlySet<number>) => {
 
   const hasSelection = cartItemIds.length > 0;
 
+  // 다시 묻는 동안은 실패로 보지 않는다
+  const isError = hasSelection && query.isError && !query.isFetching;
+
   return {
-    /** 고른 라인 기준 서버 금액. 고른 것이 없거나 첫 응답 전·실패면 undefined */
-    preview: hasSelection ? query.data : undefined,
+    /**
+     * 고른 라인 기준 서버 금액. 고른 것이 없거나 첫 응답 전·실패면 undefined.
+     * 다시 묻다 실패하면 직전 금액이 캐시에 남지만 지금 선택·수량과 달라 쓰지 않는다
+     */
+    preview: hasSelection && !isError ? query.data : undefined,
+    /** 서버가 금액을 주지 못했는지 */
+    isError,
     /** 지금 보이는 금액이 직전 선택·수량 기준이라 다시 계산 중인지 */
     isRecalculating:
       hasSelection &&

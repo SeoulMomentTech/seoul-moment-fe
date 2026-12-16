@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  estimateShipping,
   getCartItemUnitPrice,
   isCartItemLowStock,
   isCartItemUnavailable,
@@ -27,6 +26,7 @@ const item = (
   stockQuantity: 50,
   isSoldOut: false,
   isAvailable: true,
+  dispatch: null,
   ...overrides,
 });
 
@@ -91,42 +91,5 @@ describe("sumSelectedAmount", () => {
 
     expect(sumSelectedAmount(items, new Set([1, 3]))).toBe(1400);
     expect(sumSelectedAmount(items, new Set())).toBe(0);
-  });
-});
-
-describe("estimateShipping", () => {
-  const policy = { estimatedShippingFee: 60, freeShippingThreshold: 3000 };
-
-  it("기준액에 못 미치면 배송비가 붙고 남은 금액을 알려준다", () => {
-    expect(estimateShipping({ selectedAmount: 1000, ...policy })).toEqual({
-      fee: 60,
-      amountToFreeShipping: 2000,
-    });
-  });
-
-  it("기준액을 채우면 무료다", () => {
-    expect(estimateShipping({ selectedAmount: 3000, ...policy })).toEqual({
-      fee: 0,
-      amountToFreeShipping: 0,
-    });
-  });
-
-  // 서버가 준 값은 장바구니 전체 기준이라, 아무것도 안 고른 상태에서 그대로 쓰면
-  // 합계 0 에 배송비만 붙는다.
-  it("아무것도 고르지 않으면 배송비를 매기지 않는다", () => {
-    expect(estimateShipping({ selectedAmount: 0, ...policy })).toEqual({
-      fee: 0,
-      amountToFreeShipping: 0,
-    });
-  });
-
-  it("무료배송 기준이 없으면 항상 배송비가 붙는다", () => {
-    expect(
-      estimateShipping({
-        selectedAmount: 100000,
-        estimatedShippingFee: 60,
-        freeShippingThreshold: 0,
-      }),
-    ).toEqual({ fee: 60, amountToFreeShipping: 0 });
   });
 });

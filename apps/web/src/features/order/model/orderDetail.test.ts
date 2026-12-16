@@ -25,6 +25,7 @@ const item = (
   unitDiscountPrice: 900,
   quantity: 2,
   totalPrice: 1800,
+  dispatch: null,
 });
 
 describe("orderDetail", () => {

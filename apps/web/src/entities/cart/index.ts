@@ -7,13 +7,11 @@ export {
 } from "./api/useUserCart";
 export { USER_CART_QUERY_KEY, userCartQueryKeys } from "./api/queryKey";
 export {
-  estimateShipping,
   getCartItemUnitPrice,
   isCartItemLowStock,
   isCartItemUnavailable,
   listCartItems,
   sumSelectedAmount,
-  type ShippingEstimate,
 } from "./model/cartSelectors";
 export {
   clampLineQuantity,

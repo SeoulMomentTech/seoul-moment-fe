@@ -42,6 +42,7 @@ const cartItem = (
     stockQuantity: 50,
     isSoldOut: false,
     isAvailable: true,
+    dispatch: null,
     ...overrides,
   };
 };

@@ -10,8 +10,8 @@ export interface FreeShippingProgress {
 /**
  * 장바구니 혜택 진행 카드의 무료배송 진행도.
  *
- * `estimateShipping` 의 `amountToFreeShipping` 을 그대로 쓰지 않는다 — 그 값은 아무것도
- * 고르지 않았을 때도 0 이라 "달성"으로 읽힌다. 진행 바는 선택 0원일 때 기준 금액 전체가
+ * 서버의 `amountToFreeShipping` 을 그대로 쓰지 않는다 — 장바구니 전체 기준이고, 기준 금액이
+ * 없을 때도 0 이라 "달성"으로 읽힌다. 진행 바는 선택 0원일 때 기준 금액 전체가
  * 남은 것으로 보여야 한다. 기준이 없으면(`threshold` 0) 그릴 진행도가 없다.
  */
 export const getFreeShippingProgress = ({

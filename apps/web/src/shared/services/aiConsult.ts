@@ -14,7 +14,10 @@ export type AiConsultAnswerTag =
   | "OFF_TOPIC"
   | "RATE_LIMITED"
   | "UNAVAILABLE"
-  | "PRODUCT_LIST";
+  | "PRODUCT_LIST"
+  | "COLOR_LIST"
+  | "SMALL_TALK"
+  | "NOT_FOUND";
 
 /** 질문 길이 제한. 서버가 400 으로 거절하므로 전송 전에 막는다. */
 export const AI_CONSULT_MESSAGE_MIN_LENGTH = 2;
@@ -56,6 +59,25 @@ export interface AiConsultProduct {
   image: string | null;
 }
 
+export interface AiConsultColor {
+  /** 옵션값(색상) ID */
+  id: number;
+  /** 색상 이름 */
+  name: string;
+  /** 색상 칩을 그릴 hex 값. 미등록이면 null */
+  code: string | null;
+}
+
+/** 실제로 적용된 검색 조건. 못 붙인 조건은 null 이다 */
+export interface AiConsultAppliedFilter {
+  /** 적용된 카테고리 이름 */
+  category: string | null;
+  /** 적용된 색상 이름 */
+  color: string | null;
+  /** 적용된 상품명 검색어. DB 이름이 아니라 모델이 뽑은 값이다 */
+  keyword: string | null;
+}
+
 export interface AskAiConsultRes {
   /** 고객에게 보여줄 답변. 서버 상수에서 꺼낸 문장이며 AI 가 생성하지 않는다 */
   answer: string;
@@ -70,6 +92,9 @@ export interface AskAiConsultRes {
   parentCategory: AiConsultCategory | null;
   /** 상품 목록. tag 가 PRODUCT_LIST 일 때만 채워지고 그 외에는 빈 배열 */
   products: AiConsultProduct[];
+  /** 취급 색상 목록. tag 가 COLOR_LIST 일 때만 채워지고 그 외에는 빈 배열 */
+  colors: AiConsultColor[];
+  appliedFilter: AiConsultAppliedFilter | null;
 }
 
 /**

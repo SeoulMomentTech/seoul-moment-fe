@@ -12,7 +12,6 @@ import { Empty } from "@shared/ui/empty";
 import FixedBox from "@shared/ui/fixed-box";
 
 import {
-  estimateShipping,
   isCartItemUnavailable,
   listCartItems,
   sumSelectedAmount,
@@ -28,6 +27,11 @@ import { CartBrandGroupSection } from "./CartBrandGroup";
 import { CartEmpty } from "./CartEmpty";
 import { CartSelectionBar } from "./CartSelectionBar";
 import { CartSummary } from "./CartSummary";
+import {
+  getCartShipping,
+  getCartTotalAmount,
+  isCartOrderBlocked,
+} from "../lib/cartShipping";
 import { useCartPreview } from "../model/useCartPreview";
 import { useCartSelection } from "../model/useCartSelection";
 
@@ -35,7 +39,6 @@ export function CartList() {
   const t = useTranslations();
   const {
     brandGroups,
-    estimatedShippingFee,
     freeShippingThreshold,
     isError,
     refetch,
@@ -57,9 +60,11 @@ export function CartList() {
   );
 
   const selection = useCartSelection(items, unselectableIds);
-  const { preview, isRecalculating } = useCartPreview(
-    selection.selectedCartItemIds,
-  );
+  const {
+    preview,
+    isError: isPreviewError,
+    isRecalculating,
+  } = useCartPreview(selection.selectedCartItemIds);
 
   // 되돌리기용 스냅샷. 토스트 액션이 실행될 시점에는 목록에서 이미 사라졌으므로 따로 들고 있는다.
   const removedRef = useRef<UserCartItem[]>([]);
@@ -86,16 +91,6 @@ export function CartList() {
   const selectedAmount = useMemo(
     () => sumSelectedAmount(items, selection.selectedCartItemIds),
     [items, selection.selectedCartItemIds],
-  );
-
-  const shipping = useMemo(
-    () =>
-      estimateShipping({
-        selectedAmount,
-        estimatedShippingFee,
-        freeShippingThreshold,
-      }),
-    [selectedAmount, estimatedShippingFee, freeShippingThreshold],
   );
 
   // 조회 실패를 빈 장바구니로 그리면 담아둔 것이 사라진 것처럼 보인다.
@@ -125,37 +120,33 @@ export function CartList() {
 
   if (!items.length) return <CartEmpty />;
 
+  const shipping = getCartShipping({
+    hasSelection: selection.selectedCount > 0,
+    preview,
+    isError: isPreviewError,
+  });
+
   // 주문서는 고른 라인만 다룬다. id 를 URL 로 넘기므로 새로고침·뒤로가기에도 대상이 남는다.
-  // 고른 것이 없으면 링크 자체를 만들지 않는다 — 빈 주문서로 보내지 않는다.
-  const orderHref = selection.selectedCount
+  // 고른 것이 없거나 배송비를 계산할 수 없는 상품이 있으면 링크 자체를 만들지 않는다.
+  const canOrder = selection.selectedCount > 0 && !isCartOrderBlocked(shipping);
+  const orderHref = canOrder
     ? toOrderHref({
         type: "cart",
         cartItemIds: [...selection.selectedCartItemIds],
       })
     : null;
 
-  // 사이드 패널 금액은 고른 라인 기준 서버 계산(장바구니 미리보기)을 쓴다. 첫 응답 전이거나
-  // 실패했으면 화면 추정치로 채운다 — 할인은 서버만 알아서 그동안은 빼지 않는다.
+  // 금액은 고른 라인 기준 서버 계산(장바구니 미리보기)을 쓴다. 첫 응답 전이거나 실패했으면
+  // 상품 금액만 화면에서 더한다 — 배송비·할인은 서버만 알아서 그동안은 비워 둔다.
   const summary = {
     orderHref,
     remoteIslandFee,
     selectedCount: selection.selectedCount,
     isRecalculating,
-    ...(preview
-      ? {
-          amount: preview.totalProductAmount,
-          amountToFreeShipping: preview.amountToFreeShipping,
-          discount: preview.internationalDiscount,
-          shippingFee: preview.estimatedShippingFee,
-          totalAmount: preview.estimatedTotalAmount,
-        }
-      : {
-          amount: selectedAmount,
-          amountToFreeShipping: shipping.amountToFreeShipping,
-          discount: 0,
-          shippingFee: shipping.fee,
-          totalAmount: selectedAmount + shipping.fee,
-        }),
+    amount: preview?.totalProductAmount ?? selectedAmount,
+    discount: preview?.internationalDiscount ?? 0,
+    shipping,
+    totalAmount: getCartTotalAmount(shipping, preview),
   };
 
   return (
