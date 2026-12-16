@@ -691,5 +691,18 @@
   "order_refund_total": "총 환불 금액",
   "order_refund_delayed_notice": "환불이 지연되고 있어요. 고객센터로 문의해 주세요",
   "order_refund_card_notice": "결제 수단에 따라 환불 금액이 반영되기까지 며칠 걸릴 수 있어요",
-  "order_cancel_requested_badge": "취소 신청됨"
+  "order_cancel_requested_badge": "취소 신청됨",
+  "korea_shipping_fee": "한국배송비",
+  "domestic_shipping_fee": "대만 국내 배송비",
+  "amount_from": "{amount}부터",
+  "shipping_route_korea_taiwan": "한국 → 대만",
+  "shipping_route_within_taiwan": "대만 국내",
+  "domestic_shipping_fee_estimate": "대만 국내 배송비 (예상)",
+  "cart_shipping_estimate_note_box": "주소배송(본섬) 기준 예상 금액이에요. 받는 방법과 주소에 따라 주문서에서 확정돼요",
+  "shipping_calculating": "계산 중",
+  "shipping_reason_missing_info": "배송비를 계산할 수 없는 상품이 있어요.\n고객센터로 문의해 주세요",
+  "shipping_reason_over_size": "상품 크기가 이 방법의 규격을 넘어요",
+  "shipping_reason_over_weight": "상품 무게가 이 방법의 한도를 넘어요",
+  "shipping_reason_over_amount": "NT$20,000 을 넘는 상품은 편의점으로 받을 수 없어요",
+  "shipping_reason_unsupported_store": "이 매장으로는 보낼 수 없어요. 다른 매장을 골라 주세요"
 }

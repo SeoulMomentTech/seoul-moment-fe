@@ -691,5 +691,18 @@
   "order_refund_total": "退款總額",
   "order_refund_delayed_notice": "退款延遲中，請聯繫客服",
   "order_refund_card_notice": "依付款方式不同，退款可能需要數天才會入帳",
-  "order_cancel_requested_badge": "已申請取消"
+  "order_cancel_requested_badge": "已申請取消",
+  "korea_shipping_fee": "韓國運費",
+  "domestic_shipping_fee": "台灣境內運費",
+  "amount_from": "{amount} 起",
+  "shipping_route_korea_taiwan": "韓國 → 台灣",
+  "shipping_route_within_taiwan": "台灣境內",
+  "domestic_shipping_fee_estimate": "台灣境內運費（預估）",
+  "cart_shipping_estimate_note_box": "以本島宅配估算，實際運費將於結帳頁依取貨方式與地址確認",
+  "shipping_calculating": "計算中",
+  "shipping_reason_missing_info": "部分商品暫時無法計算運費，\n請聯絡客服",
+  "shipping_reason_over_size": "商品尺寸超過此配送方式的限制",
+  "shipping_reason_over_weight": "商品重量超過此配送方式的限制",
+  "shipping_reason_over_amount": "單件超過 NT$20,000 的商品無法超商取貨",
+  "shipping_reason_unsupported_store": "無法配送至此門市，請選擇其他門市"
 }
