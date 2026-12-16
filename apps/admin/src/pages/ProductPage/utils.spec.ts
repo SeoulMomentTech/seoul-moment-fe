@@ -6,6 +6,7 @@ import {
   duplicateVariant,
   findDuplicateOptionNumbers,
   findDuplicateSkuNumbers,
+  isSameVariants,
   parseOptionValueIds,
   validateProductForm,
 } from './utils';
@@ -171,5 +172,23 @@ describe('validateProductForm variants', () => {
       baseValues([variant('A', '1'), variant('', '1')]),
     );
     expect(errors.variants).toBe('옵션(재고) 정보를 모두 입력해주세요.');
+  });
+});
+
+describe('isSameVariants', () => {
+  it('옵션 값 순서와 SKU 공백만 다르면 같다', () => {
+    expect(
+      isSameVariants([variant('A', '1, 2')], [variant(' A ', '2,1')]),
+    ).toBe(true);
+  });
+
+  it('SKU·재고·옵션·개수 중 하나라도 다르면 다르다', () => {
+    const base = [variant('A', '1')];
+    expect(isSameVariants([variant('B', '1')], base)).toBe(false);
+    expect(isSameVariants([variant('A', '2')], base)).toBe(false);
+    expect(
+      isSameVariants([{ ...variant('A', '1'), stockQuantity: '9' }], base),
+    ).toBe(false);
+    expect(isSameVariants([...base, variant('B', '2')], base)).toBe(false);
   });
 });

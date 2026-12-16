@@ -45,6 +45,8 @@ export const useUpdateAdminProductItemMutation = (
       });
       await queryClient.invalidateQueries({
         queryKey: productQueryKeys.detail(variables.productItemId),
+        // 목록에서 저장하면 상세는 화면에 없다. 그대로 두면 수정 화면이 옛 값으로 폼을 채운다
+        refetchType: "all",
       });
       await options?.onSuccess?.(data, variables, context, mutation);
     },

@@ -3,6 +3,7 @@ import type {
   AdminProductOptionValueName,
 } from "@shared/services/productOption";
 
+import { EMPTY_DISPATCH_VALUES, validateDispatchInfo } from "./lib/dispatchInfo";
 import type { ProductFormValues, VariantForm } from "./types";
 
 export const createEmptyVariant = (): VariantForm => ({
@@ -26,6 +27,7 @@ export const createInitialValues = (): ProductFormValues => ({
   discountPrice: "",
   shippingCost: "",
   shippingInfo: "",
+  ...EMPTY_DISPATCH_VALUES,
   mainImageFile: null,
   mainImagePreview: "",
   imageUrlList: [],
@@ -70,6 +72,24 @@ export const findDuplicateOptionNumbers = (variants: VariantForm[]) =>
       ? [...new Set(ids)].sort((a, b) => a - b).join(",")
       : null;
   });
+
+/**
+ * 옵션(재고)을 실제로 고쳤는지 본다. 옵션 값 순서와 SKU 앞뒤 공백은 무시한다.
+ * 보내면 서버가 기존 SKU 를 지우고 새로 만들어서, 그대로면 보내지 않아야 한다.
+ */
+export const isSameVariants = (a: VariantForm[], b: VariantForm[]) => {
+  const toKey = (variant: VariantForm) =>
+    JSON.stringify([
+      variant.sku.trim(),
+      Number(variant.stockQuantity),
+      parseOptionValueIds(variant.optionValueIds).sort((x, y) => x - y),
+    ]);
+
+  return (
+    a.length === b.length &&
+    a.every((variant, index) => toKey(variant) === toKey(b[index]))
+  );
+};
 
 /**
  * Parse a comma-separated string of option value IDs into an array of positive integers.
@@ -125,6 +145,8 @@ export const validateProductForm = (values: ProductFormValues) => {
   if (!values.shippingInfo || Number.isNaN(Number(values.shippingInfo))) {
     errors.shippingInfo = "배송 정보를 입력해주세요.";
   }
+
+  Object.assign(errors, validateDispatchInfo(values));
 
   if (values.variants.length === 0) {
     errors.variants = "옵션(재고) 정보를 최소 1개 이상 입력해주세요.";

@@ -1,3 +1,5 @@
+import type { DispatchFormValues } from "./lib/dispatchInfo";
+
 export interface OptionValueBadge {
   id: number;
   label: string;
@@ -18,7 +20,7 @@ export interface VariantForm {
   optionValueBadgeList?: OptionValueBadge[];
 }
 
-export interface ProductFormValues {
+export interface ProductFormValues extends DispatchFormValues {
   productId: string;
   price: string;
   discountPrice: string;
