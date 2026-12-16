@@ -691,5 +691,18 @@
   "order_refund_total": "Total refunded",
   "order_refund_delayed_notice": "Your refund is delayed. Please contact customer support",
   "order_refund_card_notice": "Depending on your payment method, it may take a few days for the refund to appear",
-  "order_cancel_requested_badge": "Cancellation requested"
+  "order_cancel_requested_badge": "Cancellation requested",
+  "korea_shipping_fee": "Shipping from Korea",
+  "domestic_shipping_fee": "Delivery within Taiwan",
+  "amount_from": "from {amount}",
+  "shipping_route_korea_taiwan": "Korea → Taiwan",
+  "shipping_route_within_taiwan": "Within Taiwan",
+  "domestic_shipping_fee_estimate": "Delivery within Taiwan (est.)",
+  "cart_shipping_estimate_note_box": "Estimated for home delivery on the main island. The final fee is set at checkout",
+  "shipping_calculating": "Calculating",
+  "shipping_reason_missing_info": "We can't calculate shipping for an item in your order.\nPlease contact us",
+  "shipping_reason_over_size": "An item is too large for this method",
+  "shipping_reason_over_weight": "An item is too heavy for this method",
+  "shipping_reason_over_amount": "Items over NT$20,000 can't be picked up at a store",
+  "shipping_reason_unsupported_store": "We can't ship to this store. Please choose another"
 }
