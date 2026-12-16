@@ -100,6 +100,13 @@ export function CartLineRow({
           <p className="text-body-5 text-neutral mb-2.5">{item.optionText}</p>
         )}
 
+        {/* 장바구니는 브라우저에 저장돼 배포 직후에는 dispatch 가 없는 옛 응답일 수 있다 */}
+        {item.dispatch?.label && (
+          <p className="text-body-5 text-neutral mb-2.5">
+            {item.dispatch.label}
+          </p>
+        )}
+
         {/* 품절이 우선이다. 둘 다 붙이면 "품절 · 2개 남음" 처럼 모순돼 보인다. */}
         {unavailable ? (
           <p className="text-body-5 mb-2.5 font-semibold text-black/70">

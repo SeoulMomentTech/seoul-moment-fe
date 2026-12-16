@@ -225,7 +225,6 @@ export const useCart = () => {
     /** 구매 가능 라인의 상품 금액 합. 선택과 무관한 **장바구니 전체** 기준이다 */
     totalProductAmount: data?.totalProductAmount ?? 0,
     /** 배송지가 아직 없으므로 본섬 기준 예상값. 확정은 주문서에서 한다 */
-    estimatedShippingFee: data?.estimatedShippingFee ?? 0,
     remoteIslandFee: data?.remoteIslandFee ?? 0,
     freeShippingThreshold: data?.freeShippingThreshold ?? 0,
     /** 라인 개수(수량 합이 아니다) */

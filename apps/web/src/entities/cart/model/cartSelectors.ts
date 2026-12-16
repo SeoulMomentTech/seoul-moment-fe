@@ -45,38 +45,3 @@ export const sumSelectedAmount = (
         : total,
     0,
   );
-
-export interface ShippingEstimate {
-  /** 선택 합계에 적용한 예상 배송비. 무료 구간이면 0 */
-  fee: number;
-  /** 무료배송까지 남은 금액. 0이면 이미 무료배송이다 */
-  amountToFreeShipping: number;
-}
-
-/**
- * 선택 합계 기준 배송비 예상값.
- *
- * 서버가 준 `estimatedShippingFee` / `amountToFreeShipping` 은 **장바구니 전체** 기준이라
- * 일부만 선택하면 어긋난다. 규칙(본섬 기준 · 기준액 이상 무료)이 단순하고 확정은 주문서에서
- * 하므로, 화면에 보이는 금액과 맞도록 선택 합계에 다시 적용한다.
- */
-export const estimateShipping = ({
-  selectedAmount,
-  estimatedShippingFee,
-  freeShippingThreshold,
-}: {
-  selectedAmount: number;
-  estimatedShippingFee: number;
-  freeShippingThreshold: number;
-}): ShippingEstimate => {
-  // 아무것도 안 골랐으면 배송비를 매길 대상이 없다.
-  if (selectedAmount <= 0) return { fee: 0, amountToFreeShipping: 0 };
-
-  const isFree =
-    freeShippingThreshold > 0 && selectedAmount >= freeShippingThreshold;
-
-  return {
-    fee: isFree ? 0 : estimatedShippingFee,
-    amountToFreeShipping: Math.max(0, freeShippingThreshold - selectedAmount),
-  };
-};
