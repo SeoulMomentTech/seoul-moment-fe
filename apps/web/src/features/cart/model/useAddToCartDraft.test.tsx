@@ -110,6 +110,7 @@ const product = (
     relate: [],
     external: [],
     isLiked: false,
+    dispatch: null,
   }) as GetProductDetailRes;
 
 const wrapper = ({ children }: { children: ReactNode }) => (

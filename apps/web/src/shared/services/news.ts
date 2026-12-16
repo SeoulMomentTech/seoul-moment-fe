@@ -53,6 +53,7 @@ export interface GetNewsDetailRes {
   brandId: number;
   writer: string;
   createDate: string;
+  categoryId: number;
   category: string;
   title: string;
   content: string;

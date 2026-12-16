@@ -2,6 +2,11 @@ import { languageMap, type LanguageType } from "@/i18n/const";
 
 import type { CvsStore } from "./logistics";
 import type {
+  DispatchInfo,
+  ShippingFeeBreakdown,
+  ShippingUnavailableReason,
+} from "./shipping";
+import type {
   UserCartBrandGroup,
   UserCartItem,
   UserInternationalDiscount,
@@ -39,18 +44,16 @@ export type UserOrderShippingType = "HOME" | "CVS";
  * 어느 쪽이든 생략하면 본섬 기준 예상값(isShippingEstimated=true)이라 택배는 둘 다 없거나
  * 둘 다 있다. 離島 매장이면 외섬 요금이 붙는다.
  */
-type UserOrderPreviewShipping =
-  | ({ shippingType?: "HOME"; cvsStoreToken?: never } & (
-      | { city: string; district: string }
-      | { city?: never; district?: never }
-    ))
+type UserOrderPreviewShipping = (
+  | { shippingType?: "HOME"; cvsStoreToken?: never }
   | {
       shippingType: "CVS";
       /** 전자지도에서 고른 매장의 cvsStoreToken. 생략하면 본섬 기준 예상 배송비다 */
       cvsStoreToken?: string;
-      city?: never;
-      district?: never;
-    };
+    }
+) &
+  // CVS 에 같이 보내면 shippingOptions 의 주소배송 비교 금액에만 쓴다
+  ({ city: string; district: string } | { city?: never; district?: never });
 
 export type PostUserOrderPreviewReq = PublicLanguageCode &
   UserOrderSourceBody &
@@ -66,15 +69,37 @@ export interface UserOrderPreviewBrandGroup
   items: UserOrderPreviewItem[];
 }
 
-export interface PostUserOrderPreviewRes extends UserInternationalDiscount {
+/** 편의점 체인. UNIMART 7-ELEVEN / FAMI FamilyMart / HILIFE Hi-Life */
+export type UserOrderCvsChain = "UNIMART" | "FAMI" | "HILIFE";
+
+/** 수령 방법 하나의 박스 수·배송비. 주문서에서 방법을 비교할 때 쓴다 */
+export interface UserOrderShippingOptionQuote {
+  shippingType: UserOrderShippingType;
+  /** 주소배송이면 null */
+  cvsChain: UserOrderCvsChain | null;
+  /** 이 방법을 고를 수 있는지 */
+  isAvailable: boolean;
+  unavailableReason: ShippingUnavailableReason | null;
+  /** 박스 수. 고를 수 없으면 0 */
+  boxCount: number;
+  /** 대만 국내 배송비 NT$ (박스 합계). 고를 수 없으면 0 */
+  fee: number;
+}
+
+export interface PostUserOrderPreviewRes
+  extends UserInternationalDiscount,
+    ShippingFeeBreakdown {
   /** 브랜드별 묶음 (표시용) */
   brandGroups: UserOrderPreviewBrandGroup[];
   totalProductAmount: number;
-  /** 배송비. isShippingEstimated 가 true 면 본섬 기준 예상값이다 */
+  /** 배송비 합 (한국 + 대만 국내). isShippingEstimated 가 true 면 본섬 기준 예상값이다 */
   shippingFee: number;
+  /** 수령 방법별 비교 (주소배송 · 7-ELEVEN · FamilyMart). 새 요금이 꺼져 있으면 빈 배열 */
+  shippingOptions: UserOrderShippingOptionQuote[];
   isRemoteIsland: boolean;
   /** city·district(또는 cvsStoreToken)를 생략하면 true 이고 본섬 기준으로 계산된다 */
   isShippingEstimated: boolean;
+  /** 0 이면 무료배송이 없다 (안내를 숨긴다) */
   freeShippingThreshold: number;
   amountToFreeShipping: number;
   totalAmount: number;
@@ -264,6 +289,17 @@ export interface UserOrderPayment {
 /** 발행 상태. PENDING 결제 전·발행 대기 / ISSUED 발행됨 / FAILED 발행 실패(서버가 다시 시도한다) */
 export type UserOrderInvoiceStatus = "PENDING" | "ISSUED" | "FAILED";
 
+/**
+ * 환불 뒤 발표 정정 상태.
+ * NONE 정정 없음 / PENDING 정정 대기 / VOIDED 作廢 / ALLOWANCED 折讓 / FAILED 정정 지연
+ */
+export type UserOrderInvoiceAdjustStatus =
+  | "NONE"
+  | "PENDING"
+  | "VOIDED"
+  | "ALLOWANCED"
+  | "FAILED";
+
 export interface UserOrderInvoiceInfo {
   type: UserOrderInvoiceType;
   status: UserOrderInvoiceStatus;
@@ -277,6 +313,7 @@ export interface UserOrderInvoiceInfo {
   invoiceDate?: string | null;
   /** 랜덤 번호 4자리 */
   randomNumber?: string | null;
+  adjustStatus: UserOrderInvoiceAdjustStatus;
 }
 
 export interface UserOrderItem {
@@ -295,6 +332,8 @@ export interface UserOrderItem {
   unitDiscountPrice: number;
   quantity: number;
   totalPrice: number;
+  /** 주문 시점의 배송 구분·예상 출고일. 출고처 입력 전 주문이면 null */
+  dispatch: DispatchInfo | null;
 }
 
 /**
@@ -350,9 +389,17 @@ export interface GetUserOrderDetailRes {
   orderNumber: string;
   status: UserOrderStatus;
   paymentMethod?: UserOrderPaymentMethod;
+  /** 결제수단 이름 (번역됨). 고객이 고른 수단을 알면 괄호로 붙는다. 예: "ECPay (信用卡)" */
+  paymentMethodLabel: string;
   totalProductAmount: number;
   /** 청구된 배송비 */
   shippingFee: number;
+  /** shippingFee 중 한국배송비 NT$. 없으면 0 */
+  koreaShippingFee: number;
+  /** shippingFee 중 대만 국내 배송비 NT$ */
+  domesticShippingFee: number;
+  /** 배송비를 매긴 박스 수. 새 요금 전 주문은 null */
+  shippingBoxCount?: number | null;
   isRemoteIsland: boolean;
   /** 주문 시점의 무료배송 임계금액 */
   freeShippingThreshold: number;
@@ -467,6 +514,8 @@ export interface UserOrderListItem {
   representativeOptionText?: string | null;
   /** 주문 상품 라인 수 ("외 N건" 계산용) */
   itemCount: number;
+  /** 주문 상품 전부 (담은 순). 개당 가격은 unitDiscountPrice */
+  items: UserOrderItem[];
   /** 취소·계약해제가 접수된 주문인지. 배송 진행바에 섞지 않고 배지로 보여준다 */
   cancellationRequested: boolean;
 }

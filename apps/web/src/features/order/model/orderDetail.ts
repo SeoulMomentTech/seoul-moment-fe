@@ -65,6 +65,7 @@ export const toOrderItemGroups = (
       stockQuantity: 0,
       isSoldOut: false,
       isAvailable: true,
+      dispatch: item.dispatch,
     });
     group.productAmount += item.totalPrice;
     groups.set(item.brandId, group);

@@ -1,5 +1,7 @@
 import { isHTTPError, isTimeoutError } from "ky";
 
+import type { ShippingUnavailableReason } from "@shared/services/shipping";
+
 /**
  * 서버가 에러 응답 본문으로 내려주는 공통 shape.
  * swagger 의 4xx/5xx 응답이 모두 이 형태다.
@@ -10,6 +12,10 @@ export interface ApiErrorData {
   field?: string;
   /** 409 — 재고가 모자란 SKU */
   productVariantIds?: number[];
+  /** 409 — 주문을 만들 때 고른 방법으로 보낼 수 없는 이유 */
+  shippingUnavailableReason?: ShippingUnavailableReason;
+  /** 409 — 배송할 수 없는 원인이 된 상품 아이템 */
+  productItemIds?: number[];
 }
 
 export interface ApiErrorBody {

@@ -1,5 +1,6 @@
 import type { Category } from "./category";
 import type { OptionType } from "./generated/productOptionType";
+import type { DispatchInfo } from "./shipping";
 
 import type { CommonRes, PublicLanguageCode } from ".";
 import { api } from ".";
@@ -166,6 +167,8 @@ export interface GetProductDetailRes {
   relate: ProductItem[];
   external: External[];
   isLiked: boolean;
+  /** 배송 구분·예상 출고일. 출고처 입력 전이면 null */
+  dispatch: DispatchInfo | null;
 }
 
 /**

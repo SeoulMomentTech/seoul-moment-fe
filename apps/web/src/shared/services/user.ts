@@ -171,3 +171,9 @@ export const getUserFit = () =>
  * @description 유저 체형 정보 삭제
  */
 export const deleteUserFit = () => api.delete("user/fit");
+
+/**
+ * @description 회원 탈퇴. 복구되지 않으므로 호출 전에 반드시 확인을 받는다.
+ * 발급된 토큰이 즉시 무효화되어 이후 요청은 401 이다.
+ */
+export const deleteUser = () => api.delete("user");

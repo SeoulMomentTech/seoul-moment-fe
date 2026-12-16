@@ -19,6 +19,7 @@ const item = (cartItemId: number): UserCartItem => ({
   stockQuantity: 50,
   isSoldOut: false,
   isAvailable: true,
+  dispatch: null,
 });
 
 const items = [item(1), item(2), item(3)];
