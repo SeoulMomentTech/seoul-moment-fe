@@ -17,13 +17,18 @@ import {
 
 import { PAYMENT_METHOD_LABEL, TIMER_ROW_CLASS } from "../constants";
 import { OrderTimerBadge } from "./OrderTimerBadge";
-import { formatTaipeiDateTime } from "../lib/taipeiDate";
+import { isEarlyPurchase } from "../lib/purchase";
+import {
+  formatTaipeiDateTime,
+  formatTaipeiShortDateTime,
+} from "../lib/taipeiDate";
 
 const SKELETON_ROW_KEYS = ["row-1", "row-2", "row-3", "row-4", "row-5"];
-const COLUMN_COUNT = 8;
+const COLUMN_COUNT = 9;
 
-const CELL_CLASS = "px-4 py-3";
-const HEAD_CLASS = "px-4 text-xs font-medium text-gray-500";
+const CELL_CLASS = "px-3 py-3 first:pl-4 last:pr-4";
+const HEAD_CLASS =
+  "px-3 first:pl-4 last:pr-4 text-xs font-medium text-gray-500";
 
 interface OrderTableProps {
   orders: AdminOrderListItem[];
@@ -68,6 +73,7 @@ export function OrderTable({
           </TableHead>
           <TableHead className={HEAD_CLASS}>24시간 경과/남은 시간</TableHead>
           <TableHead className={HEAD_CLASS}>한국 발주</TableHead>
+          <TableHead className={HEAD_CLASS}>배송 단계</TableHead>
           <TableHead className={HEAD_CLASS}>취소</TableHead>
           <TableHead className={cn(HEAD_CLASS, "text-right")}>
             <span className="sr-only">작업</span>
@@ -155,6 +161,11 @@ export function OrderTable({
                   receivedAt={receivedAt}
                   timer={order}
                 />
+                {isEarlyPurchase(order) && order.readyAt && (
+                  <p className="mt-0.5 text-xs tabular-nums text-gray-500">
+                    {formatTaipeiShortDateTime(order.readyAt)}부터
+                  </p>
+                )}
               </TableCell>
 
               <TableCell className={cn(CELL_CLASS, "text-gray-600")}>
@@ -163,6 +174,15 @@ export function OrderTable({
                 ) : (
                   "미발주"
                 )}
+                {order.supplierOrderedAt && (
+                  <p className="text-xs tabular-nums text-gray-500">
+                    {formatTaipeiDateTime(order.supplierOrderedAt)}
+                  </p>
+                )}
+              </TableCell>
+
+              <TableCell className={cn(CELL_CLASS, "text-gray-600")}>
+                {order.deliveryStageLabel}
               </TableCell>
 
               <TableCell className={CELL_CLASS}>

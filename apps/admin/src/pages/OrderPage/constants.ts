@@ -2,7 +2,6 @@ import type {
   AdminOrderChip,
   AdminOrderDeliveryStage,
   AdminOrderEventType,
-  AdminOrderPaymentMethod,
   AdminOrderTimerState,
 } from "@shared/services/order";
 import type {
@@ -40,10 +39,7 @@ export const DELIVERY_STAGE_LABEL = Object.fromEntries(
   DELIVERY_STAGES.map((stage) => [stage.value, stage.label]),
 ) as Record<AdminOrderDeliveryStage, string>;
 
-export const PAYMENT_METHOD_LABEL: Record<AdminOrderPaymentMethod, string> = {
-  LINE_PAY: "LINE Pay",
-  ECPAY: "ECPay",
-};
+export { PAYMENT_METHOD_LABEL } from "@shared/constants/payment";
 
 /**
  * 행 색. 색만으로 상태를 읽게 하지 않으려고 표에는 timerStateLabel 을 함께 적는다.

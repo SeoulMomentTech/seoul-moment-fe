@@ -98,17 +98,17 @@ export function OrderFilters({
       </div>
 
       <div className="flex flex-wrap items-center gap-3 p-4">
-        <div className="min-w-55 relative flex-1">
+        <div className="relative min-w-64 flex-1">
           <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400" />
           <Input
             aria-label="주문 검색"
             className={cn(
-              "rounded-md bg-white py-0 pl-9 placeholder:text-gray-500",
+              "rounded-md bg-white py-0 pl-9 pr-2 placeholder:text-sm placeholder:text-gray-500",
               CONTROL_HEIGHT,
             )}
             onChange={(event) => onSearchInputChange(event.target.value)}
             onKeyDown={handleSearchKeyDown}
-            placeholder="주문번호 · 받는 분 · 상품명"
+            placeholder="주문번호 · 받는 분 · 상품명 · 거래번호"
             value={searchInput}
           />
         </div>

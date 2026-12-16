@@ -1,3 +1,4 @@
+import { type AdminOrderPaymentAttempt } from "./order";
 import { type ApiResponse, type SortDirection } from "./types";
 
 import { fetcher } from ".";
@@ -165,11 +166,17 @@ export interface AdminMemberOrderListItem {
   totalProductAmount: number;
   /** 실제 청구한 배송비 */
   shippingFeeApplied: number;
+  /** 국제배송비 지원 할인 (상품 금액 − 할인 + 배송비 = 결제 금액) */
+  internationalDiscount: number;
   totalAmount: number;
   /** 결제 수단. 미선택이면 null */
   paymentMethod: AdminMemberPaymentMethod | null;
   /** 주문 라인 수 */
   itemCount: number;
+  /** 고객이 취소·계약해제를 접수한 시각. 접수하지 않았으면 null */
+  cancellationRequestedAt: string | null;
+  /** 결제 시도 이력 (오래된 순). 실패 후 다시 결제해 성공했으면 2건이다 */
+  payments: AdminOrderPaymentAttempt[];
   createDate: string;
 }
 

@@ -2,7 +2,6 @@ import { PATH } from "@shared/constants/route";
 import type {
   AdminMemberLikeType,
   AdminMemberOrderStatus,
-  AdminMemberPaymentMethod,
   AdminMemberProvider,
   AdminMemberStatus,
 } from "@shared/services/member";
@@ -69,14 +68,6 @@ export const MEMBER_ORDER_STATUSES: AdminMemberOrderStatus[] = [
   "CANCELED",
   "FAILED",
 ];
-
-export const MEMBER_PAYMENT_METHOD_LABEL: Record<
-  AdminMemberPaymentMethod,
-  string
-> = {
-  LINE_PAY: "LINE Pay",
-  ECPAY: "ECPay",
-};
 
 export const MEMBER_LIKE_TYPE_LABEL: Record<AdminMemberLikeType, string> = {
   PRODUCT: "상품",

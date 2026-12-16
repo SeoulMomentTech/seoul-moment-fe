@@ -8,9 +8,35 @@ export type AdminProductItemId = Branded<number, "AdminProductItemId">;
 
 export type AdminProductId = Branded<number, "AdminProductId">;
 
-export interface AdminProductItem {
+/** 출고처 (제조국과 별개). KOREA 는 해외배송, 나머지는 대만배송으로 보인다 */
+export type AdminProductItemShipFrom =
+  | "KOREA"
+  | "TAIWAN_WAREHOUSE"
+  | "TAIWAN_PARTNER";
+
+/**
+ * 출고처·예상 출고일·포장 정보. 입력 전이면 null 이다. 새 요금(boxFeeEnabled)을 켜면
+ * 출고처·무게·포장 크기가 빈 상품은 주문할 수 없다
+ */
+export interface AdminProductItemShippingSpec {
+  shipFrom: AdminProductItemShipFrom | null;
+  /** 예상 출고 최소일 (달력일). 최대일과 함께 넣는다 */
+  dispatchMinDays: number | null;
+  /** 예상 출고 최대일 (달력일) */
+  dispatchMaxDays: number | null;
+  /** 포장 포함 무게 (g). 옵션이 달라도 상품 하나에 값 하나 */
+  weightG: number | null;
+  /** 포장 크기 (cm, 소수는 올림). 세 변을 함께 넣는다 */
+  packageLengthCm: number | null;
+  packageWidthCm: number | null;
+  packageHeightCm: number | null;
+}
+
+export interface AdminProductItem extends AdminProductItemShippingSpec {
   id: AdminProductItemId;
   productId: AdminProductId;
+  /** 상품 이름 (한국어) */
+  productName: string | null;
   imageUrl: string;
   colorCode: string;
   price: number;
@@ -49,7 +75,7 @@ export interface AdminProductItemVariantInput {
   optionValueIdList: AdminProductItemVariantOptionValueInput[];
 }
 
-export interface AdminProductItemDetail {
+export interface AdminProductItemDetail extends AdminProductItemShippingSpec {
   id: AdminProductItemId;
   productId: AdminProductId;
   mainImageUrl: string;
@@ -73,7 +99,8 @@ export interface AdminProductItemListParams {
   sort?: AdminProductItemSort;
 }
 
-export interface CreateAdminProductItemRequest {
+export interface CreateAdminProductItemRequest
+  extends Partial<AdminProductItemShippingSpec> {
   productId: number;
   mainImageUrl: string;
   price: number;
@@ -84,7 +111,8 @@ export interface CreateAdminProductItemRequest {
   variantList: AdminProductItemVariantInput[];
 }
 
-export interface UpdateAdminProductItemRequest {
+export interface UpdateAdminProductItemRequest
+  extends Partial<AdminProductItemShippingSpec> {
   productId?: number;
   mainImageUrl?: string;
   price?: number;
@@ -92,6 +120,7 @@ export interface UpdateAdminProductItemRequest {
   shippingCost?: number;
   shippingInfo?: number;
   imageUrlList?: string[];
+  /** 보내면 기존 옵션을 지우고 새로 만든다. 생략하면 그대로 둔다 */
   variantList?: AdminProductItemVariantInput[];
 }
 

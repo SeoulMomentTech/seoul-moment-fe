@@ -157,6 +157,16 @@ export interface AdminOrderPayment {
   failureCode: string | null;
 }
 
+/** 결제 시도 이력 한 건 */
+export interface AdminOrderPaymentAttempt extends AdminOrderPayment {
+  /** PG 에 보낸 거래번호 (ECPay MerchantTradeNo · LINE Pay orderId) */
+  merchantTradeNo: string | null;
+  /** 결제를 시작한 시각 */
+  requestedAt: string | null;
+  /** 실패 사유 문구. failureCode 가 SUPERSEDED 면 고객이 다시 결제를 눌러 밀려난 시도다 */
+  failureMessage: string | null;
+}
+
 /**
  * 전자발표 받는 방법.
  * MEMBER_CARRIER 회원 載具 / MOBILE_BARCODE 휴대폰 바코드 / CITIZEN_CERT 自然人憑證 /
@@ -188,6 +198,18 @@ export interface AdminOrderInvoice {
   adjustStatus: AdminInvoiceAdjustStatus;
 }
 
+/** 주문 시점의 배송 구분·예상 출고일 */
+export interface AdminOrderItemDispatch {
+  /** 해외배송(한국 출고) 여부. false 면 대만배송 */
+  isOverseas: boolean;
+  /** 예상 출고 최소일 (달력일). 입력 전이면 null */
+  minDays: number | null;
+  /** 예상 출고 최대일 (달력일). 입력 전이면 null */
+  maxDays: number | null;
+  /** 화면에 그대로 보여 줄 문구 (Accept-Language 기준) */
+  label: string;
+}
+
 export interface AdminOrderItem {
   orderItemId: number;
   productItemId: number;
@@ -205,6 +227,8 @@ export interface AdminOrderItem {
   unitDiscountPrice: number;
   quantity: number;
   totalPrice: number;
+  /** 출고처 입력 전 주문이면 null */
+  dispatch: AdminOrderItemDispatch | null;
 }
 
 /** 편의점 픽업 매장 */
@@ -248,9 +272,17 @@ export interface AdminOrderCustomerDetail {
   orderNumber: string;
   status: AdminOrderStatus;
   paymentMethod: AdminOrderPaymentMethod;
+  /** 화면에 보여줄 결제수단 이름. 고객이 고른 수단을 알면 괄호로 붙는다 (ECPay (信用卡)) */
+  paymentMethodLabel: string;
   totalProductAmount: number;
   /** 청구된 배송비 */
   shippingFee: number;
+  /** shippingFee 중 한국배송비 NT$. 없으면 0 */
+  koreaShippingFee: number;
+  /** shippingFee 중 대만 국내 배송비 NT$ */
+  domesticShippingFee: number;
+  /** 배송비를 매긴 박스 수. 새 요금 전 주문은 null */
+  shippingBoxCount: number | null;
   isRemoteIsland: boolean;
   /** 주문 시점의 무료배송 임계금액 */
   freeShippingThreshold: number;
@@ -355,6 +387,8 @@ export interface AdminOrderEvent {
 
 export interface GetAdminOrderDetailResponse {
   order: AdminOrderCustomerDetail;
+  /** 결제 시도 이력 (오래된 순). order.payment 는 이 중 마지막 시도다 */
+  payments: AdminOrderPaymentAttempt[];
   purchase: AdminOrderPurchase;
   timer: AdminOrderListItem;
   delivery: AdminOrderDelivery;
