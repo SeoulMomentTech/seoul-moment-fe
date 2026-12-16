@@ -36,6 +36,8 @@ import type { CommonRes } from "@shared/services";
 import { ProductDetailImage } from "@widgets/product-detail-image";
 import { ProductGallery } from "@widgets/product-gallery";
 
+import { getShippingFeeLines } from "../lib/shippingFeeLines";
+
 interface ProductDetailPageProps {
   id: number;
   initialData: CommonRes<GetProductDetailRes>;
@@ -78,25 +80,21 @@ export default function ProductDetailPage({
     setShowMore(showMore);
   };
 
-  // 배송비는 상품이 아니라 배송지로 정해져서 상세 v1 응답에 없다. 요율표로 안내만 한다.
-  // 외섬 프로모션 중이면 외섬도 baseFee 라 괄호 안내를 붙이지 않는다.
-  const shippingFeeText = shippingPolicy
-    ? [
-        shippingPolicy.remoteIslandPromotion
-          ? toNTCurrency(shippingPolicy.baseFee)
-          : `${toNTCurrency(shippingPolicy.baseFee)} (${t("remote_island")} ${toNTCurrency(shippingPolicy.remoteIslandFee)})`,
-        shippingPolicy.freeShippingThreshold > 0 &&
-          t("free_shipping_over", {
-            amount: toNTCurrency(shippingPolicy.freeShippingThreshold),
-          }),
-      ]
-        .filter(Boolean)
-        .join(" / ")
-    : null;
+  const shippingFeeLines =
+    shippingPolicy &&
+    getShippingFeeLines({
+      policy: shippingPolicy,
+      isOverseas: data?.dispatch?.isOverseas ?? false,
+      t,
+    });
 
   if (!data) return null;
 
   const isSoldOut = isProductSoldOut(data.variants);
+  // 출고 정보 입력 전 상품은 dispatch 가 없어 예전 문구로 대신한다. label 은 서버가 번역까지 끝낸 문구다.
+  const dispatchText =
+    data.dispatch?.label ||
+    (data.shippingInfo > 0 && t("within_days", { n: data.shippingInfo }));
 
   return (
     <div
@@ -216,18 +214,29 @@ export default function ProductDetailPage({
                   <span>{data.origin}</span>
                 </div>
               )}
-              {data.shippingInfo > 0 && (
+              {dispatchText && (
                 <div className={cn("text-body-3 flex", "text-body-4")}>
                   <span className="min-w-32.5">
                     {t("shipping_information")}
                   </span>
-                  <span>{t("within_days", { n: data.shippingInfo })}</span>
+                  <span>{dispatchText}</span>
                 </div>
               )}
-              {shippingFeeText && (
+              {shippingFeeLines && (
                 <div className={cn("text-body-3 flex", "text-body-4")}>
                   <span className="min-w-32.5">{t("shipping_fee")}</span>
-                  <span>{shippingFeeText}</span>
+                  <div className="flex flex-col gap-1">
+                    {shippingFeeLines.map(({ label, text }) => (
+                      <div className="flex gap-3" key={label ?? text}>
+                        {label && (
+                          <span className="min-w-24 text-black/60">
+                            {label}
+                          </span>
+                        )}
+                        <span>{text}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
               {/* 옵션 축 - 상품이 실제로 가진 축만 OPTION_AXIS_ORDER 순서로 노출한다.
