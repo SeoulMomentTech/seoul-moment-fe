@@ -39,10 +39,8 @@ export const useCartShippingText = (shipping: CartShipping) => {
       shipping.status === "ready" && shipping.koreaFee > 0
         ? toNTCurrency(shipping.koreaFee)
         : null,
-    // 배송지가 아직 없어 본섬 기준으로 계산한 값이다. 이름에서 바로 알 수 있어야 사용자가
-    // 이 숫자를 확정 배송비로 읽지 않는다 — 확정은 주문서에서 한다.
     feeLabel: isBoxFee
-      ? t("domestic_shipping_fee_estimate")
+      ? t("domestic_shipping_fee")
       : t("cart_shipping_fee_estimate"),
     feeText: getFeeText(),
     /** 보낼 수 없는 이유. 금액 칸에 넣기엔 길어 따로 한 줄로 그린다. 문장 사이 개행이 들어 있다 */
