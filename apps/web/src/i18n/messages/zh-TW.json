@@ -704,5 +704,8 @@
   "shipping_reason_over_size": "商品尺寸超過此配送方式的限制",
   "shipping_reason_over_weight": "商品重量超過此配送方式的限制",
   "shipping_reason_over_amount": "單件超過 NT$20,000 的商品無法超商取貨",
-  "shipping_reason_unsupported_store": "無法配送至此門市，請選擇其他門市"
+  "shipping_reason_unsupported_store": "無法配送至此門市，請選擇其他門市",
+  "shipping_box_count": "{count} 箱",
+  "shipping_fee_estimated_amount": "預估 {amount}",
+  "amount_per_item": "{amount} / 件"
 }

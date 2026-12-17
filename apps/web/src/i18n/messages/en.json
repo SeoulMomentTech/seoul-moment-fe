@@ -704,5 +704,8 @@
   "shipping_reason_over_size": "An item is too large for this method",
   "shipping_reason_over_weight": "An item is too heavy for this method",
   "shipping_reason_over_amount": "Items over NT$20,000 can't be picked up at a store",
-  "shipping_reason_unsupported_store": "We can't ship to this store. Please choose another"
+  "shipping_reason_unsupported_store": "We can't ship to this store. Please choose another",
+  "shipping_box_count": "{count} box(es)",
+  "shipping_fee_estimated_amount": "Est. {amount}",
+  "amount_per_item": "{amount} each"
 }
