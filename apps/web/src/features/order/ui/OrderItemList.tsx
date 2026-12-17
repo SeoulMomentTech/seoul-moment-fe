@@ -45,6 +45,11 @@ function OrderLine({ item }: { item: UserOrderPreviewItem }) {
         {item.optionText && (
           <p className="text-body-5 text-neutral mt-1.5">{item.optionText}</p>
         )}
+        {item.dispatch?.label && (
+          <p className="text-body-5 text-neutral mt-1.5">
+            {item.dispatch.label}
+          </p>
+        )}
         <p className="text-body-5 text-neutral mt-1.5 tabular-nums">
           {t("quantity")} {item.quantity}
         </p>
@@ -65,6 +70,8 @@ function OrderLine({ item }: { item: UserOrderPreviewItem }) {
 
 interface OrderItemListProps {
   groups: ReadonlyArray<UserOrderPreviewBrandGroup>;
+  /** 박스 단위 새 요금인지. 출고처가 다르면 배송비가 따로 붙어 "한 번만 청구" 안내를 숨긴다 */
+  isBoxFee?: boolean;
 }
 
 /**
@@ -74,7 +81,10 @@ interface OrderItemListProps {
  * 브랜드 묶음은 장바구니와 같은 표시 단위로만 남는다. 배송비는 브랜드가 아니라 주문 1건에
  * 붙으므로 그룹마다 소계·배송비를 달지 않는다.
  */
-export function OrderItemList({ groups }: OrderItemListProps) {
+export function OrderItemList({
+  groups,
+  isBoxFee = false,
+}: OrderItemListProps) {
   const t = useTranslations();
 
   return (
@@ -106,9 +116,11 @@ export function OrderItemList({ groups }: OrderItemListProps) {
         </div>
       ))}
 
-      <p className="text-body-5 text-neutral mt-2 leading-relaxed">
-        {t("order_single_shipping_fee_note")}
-      </p>
+      {!isBoxFee && (
+        <p className="text-body-5 text-neutral mt-2 leading-relaxed">
+          {t("order_single_shipping_fee_note")}
+        </p>
+      )}
     </>
   );
 }

@@ -44,6 +44,7 @@ function Panel(props: Partial<PanelProps>) {
     <OrderCvsPickupPanel
       chain={null}
       form={form}
+      isChainBlocked={() => false}
       isStoreError={false}
       isStoreExpired={false}
       isStoreLoading={false}
@@ -69,12 +70,16 @@ describe("OrderCvsPickupPanel", () => {
     onRetry.mockReset();
   });
 
-  it("매장이 없으면 빈 카드(제목·안내)와 체인 칩 세 개를 그린다", () => {
+  it("매장이 없으면 빈 카드(제목·안내)와 체인 칩 두 개를 그린다", () => {
     render(<Panel />, { wrapper });
 
     expect(screen.getByText(ko.cvs_store_empty_title)).toBeInTheDocument();
     expect(screen.getByText(ko.cvs_store_empty)).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(3);
+    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(2);
+    // 정책상 더 이상 보내지 않는 체인이다
+    expect(
+      screen.queryByRole("button", { name: "萊爾富" }),
+    ).not.toBeInTheDocument();
   });
 
   it("체인 칩은 이동 표시 › 를 달되 접근 가능한 이름에는 넣지 않는다", () => {
@@ -91,6 +96,13 @@ describe("OrderCvsPickupPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "全家" }));
 
     expect(onOpenMap).toHaveBeenCalledWith("FAMI");
+  });
+
+  it("고를 수 없는 체인만 누를 수 없다", () => {
+    render(<Panel isChainBlocked={(chain) => chain === "FAMI"} />, { wrapper });
+
+    expect(screen.getByRole("button", { name: "全家" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "7-ELEVEN" })).toBeEnabled();
   });
 
   it("매장이 있으면 체인명·매장명·ID·주소와 다시 고르기 링크를 그린다", () => {

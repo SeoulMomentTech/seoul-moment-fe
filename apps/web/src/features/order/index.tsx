@@ -17,6 +17,8 @@ export { CVS_CHAINS, getCvsChainLabel } from "./model/cvsChain";
 export { INVOICE_TYPES, type OrderInvoiceValues } from "./model/invoiceSchema";
 export { clearOrderDraft } from "./model/orderDraft";
 export { clearPendingOrder } from "./model/pendingOrder";
+export { toOrderAmounts } from "./model/orderAmounts";
+export { getSelectedBoxCount } from "./model/shippingOptions";
 export { useOrderCvsReturn } from "./model/useOrderCvsReturn";
 export { useOrderInvoice } from "./model/useOrderInvoice";
 export { useOrderItems } from "./model/useOrderItems";

@@ -8,7 +8,10 @@ import type { UseFormReturn } from "react-hook-form";
 import { useLanguage } from "@shared/lib/hooks";
 import { getCityOptions, getDistrictOptions } from "@shared/lib/regions";
 import { cn } from "@shared/lib/style";
-import type { UserOrderShippingType } from "@shared/services/userOrder";
+import type {
+  UserOrderShippingOptionQuote,
+  UserOrderShippingType,
+} from "@shared/services/userOrder";
 import { Checkbox } from "@shared/ui/checkbox";
 import {
   Select,
@@ -32,6 +35,7 @@ import {
   TWO_COLUMN_CLASS,
 } from "./orderFields";
 import { OrderShippingMethodTabs } from "./OrderShippingMethodTabs";
+import { OrderShippingOptionList } from "./OrderShippingOptionList";
 import {
   SHIPPING_ERROR_KEY,
   SHIPPING_REQUEST_KEYS,
@@ -39,6 +43,10 @@ import {
   toTaiwanMobileE164,
   type OrderShippingValues,
 } from "../model/schema";
+import {
+  isCvsChainBlocked,
+  isShippingMethodBlocked,
+} from "../model/shippingOptions";
 import type { useOrderShipping } from "../model/useOrderShipping";
 
 interface OrderShippingSectionProps {
@@ -52,6 +60,9 @@ interface OrderShippingSectionProps {
   onShippingMethodChange(next: UserOrderShippingType): void;
   /** `useOrderShipping` 의 편의점 묶음을 그대로 받는다 */
   cvs: ReturnType<typeof useOrderShipping>["cvs"];
+  /** 받는 방법별 박스 수·배송비. 새 요금이 꺼져 있으면 빈 배열이고 비교 목록을 숨긴다 */
+  shippingOptions: ReadonlyArray<UserOrderShippingOptionQuote>;
+  isRecalculating: boolean;
 }
 
 /**
@@ -71,6 +82,8 @@ export function OrderShippingSection({
   shippingMethod,
   onShippingMethodChange,
   cvs,
+  shippingOptions,
+  isRecalculating,
 }: OrderShippingSectionProps) {
   const t = useTranslations();
   const locale = useLanguage();
@@ -96,10 +109,20 @@ export function OrderShippingSection({
   const phoneField = register("phone");
 
   const tabs = (
-    <OrderShippingMethodTabs
-      onChange={onShippingMethodChange}
-      value={shippingMethod}
-    />
+    <>
+      <OrderShippingOptionList
+        isHomeEstimated={!values.city || !values.district}
+        isRecalculating={isRecalculating}
+        options={shippingOptions}
+      />
+      <OrderShippingMethodTabs
+        isMethodBlocked={(method) =>
+          isShippingMethodBlocked(shippingOptions, method)
+        }
+        onChange={onShippingMethodChange}
+        value={shippingMethod}
+      />
+    </>
   );
 
   // 편의점 픽업은 기본 배송지 체크도 배송 요청사항도 없다 — 서버 cvsPickup 에 그 자리가 없다.
@@ -110,6 +133,7 @@ export function OrderShippingSection({
         <OrderCvsPickupPanel
           chain={cvs.chain}
           form={cvs.form}
+          isChainBlocked={(chain) => isCvsChainBlocked(shippingOptions, chain)}
           isStoreError={cvs.isStoreError}
           isStoreExpired={cvs.isStoreExpired}
           isStoreLoading={cvs.isStoreLoading}

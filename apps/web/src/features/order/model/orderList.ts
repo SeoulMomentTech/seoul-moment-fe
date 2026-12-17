@@ -31,7 +31,3 @@ export const DEFAULT_ORDER_LIST_PERIOD = 3;
  */
 export const showsDeliveryProgress = (status: UserOrderStatus) =>
   status === "PAID";
-
-/** "외 N건" — 대표 상품 1건을 뺀 나머지 라인 수 */
-export const getExtraItemCount = (itemCount: number) =>
-  Math.max(0, itemCount - 1);

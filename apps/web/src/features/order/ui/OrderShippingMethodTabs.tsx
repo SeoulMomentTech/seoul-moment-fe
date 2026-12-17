@@ -9,6 +9,8 @@ import { Tabs, TabsList, TabsTrigger } from "@seoul-moment/ui";
 interface OrderShippingMethodTabsProps {
   value: UserOrderShippingType;
   onChange(next: UserOrderShippingType): void;
+  /** 상품 크기·무게·금액 때문에 고를 수 없는 방법인지 */
+  isMethodBlocked(method: UserOrderShippingType): boolean;
 }
 
 /**
@@ -18,6 +20,7 @@ interface OrderShippingMethodTabsProps {
 export function OrderShippingMethodTabs({
   value,
   onChange,
+  isMethodBlocked,
 }: OrderShippingMethodTabsProps) {
   const t = useTranslations();
 
@@ -28,10 +31,18 @@ export function OrderShippingMethodTabs({
       value={value}
     >
       <TabsList className="h-11 w-full rounded-none border-b border-black/10 bg-transparent">
-        <TabsTrigger className="h-full" value="HOME">
+        <TabsTrigger
+          className="h-full"
+          disabled={isMethodBlocked("HOME")}
+          value="HOME"
+        >
           {t("shipping_method_home")}
         </TabsTrigger>
-        <TabsTrigger className="h-full" value="CVS">
+        <TabsTrigger
+          className="h-full"
+          disabled={isMethodBlocked("CVS")}
+          value="CVS"
+        >
           {t("shipping_method_cvs")}
         </TabsTrigger>
       </TabsList>

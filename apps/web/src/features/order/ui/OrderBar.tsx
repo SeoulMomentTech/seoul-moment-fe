@@ -10,7 +10,8 @@ import { toNTCurrency } from "@shared/lib/utils";
 import { Button } from "@seoul-moment/ui";
 
 interface OrderBarProps {
-  totalAmount: number;
+  /** 보낼 수 없는 방법이면 금액이 정해지지 않아 `null` 이다 */
+  totalAmount: number | null;
   /** 배송지·전자발표가 제출 가능한지. 비면 `결제하기` 가 눌리지 않는다 */
   canSubmit: boolean;
   isSubmitting: boolean;
@@ -42,7 +43,7 @@ export function OrderBar({
           {t("final_payment_amount")}
         </span>
         <span className="text-body-1 font-bold tabular-nums tracking-[-0.02em]">
-          {toNTCurrency(totalAmount)}
+          {totalAmount == null ? "-" : toNTCurrency(totalAmount)}
         </span>
       </div>
       <Button

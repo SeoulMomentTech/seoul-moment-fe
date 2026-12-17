@@ -209,7 +209,12 @@ describe("useOrderShipping", () => {
 
       act(() => result.current.setShippingMethod("CVS"));
 
-      expect(result.current.previewShipping).toEqual({ shippingType: "CVS" });
+      // 주소는 받는 방법 비교의 택배 금액용으로 같이 보낸다
+      expect(result.current.previewShipping).toEqual({
+        shippingType: "CVS",
+        city: "臺北市",
+        district: "信義區",
+      });
       await waitFor(() => expect(result.current.isValid).toBe(false));
       expect(result.current.submitShipping).toBeNull();
     });
@@ -313,7 +318,12 @@ describe("useOrderShipping", () => {
       expect(result.current.cvs.chain).toBe("UNIMART");
       expect(result.current.cvs.storeToken).toBe("tok123");
       expect(result.current.cvs.isStoreLoading).toBe(true);
-      expect(result.current.previewShipping).toEqual({ shippingType: "CVS" });
+      // 주소는 받는 방법 비교의 택배 금액용으로 같이 보낸다
+      expect(result.current.previewShipping).toEqual({
+        shippingType: "CVS",
+        city: "臺北市",
+        district: "信義區",
+      });
       expect(result.current.isValid).toBe(false);
 
       await waitFor(() => expect(resolveStore).toBeDefined());
@@ -323,6 +333,8 @@ describe("useOrderShipping", () => {
         expect(result.current.previewShipping).toEqual({
           shippingType: "CVS",
           cvsStoreToken: "tok123",
+          city: "臺北市",
+          district: "信義區",
         }),
       );
       expect(result.current.isValid).toBe(true);
