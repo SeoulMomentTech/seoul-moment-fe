@@ -186,14 +186,6 @@ export const verifyEmailCode = ({ email, code }: VerifyEmailCodePayload) =>
     .json<{ success: boolean }>();
 
 /**
- * @description 회원 가입용 휴대폰 인증 코드 발송 (응답 없음 / 409: 이미 가입된 휴대폰)
- */
-export const postUserPhoneCode = (phone: string) =>
-  api.post("user/auth/phone/code", {
-    json: { phone },
-  });
-
-/**
  * @description 휴대폰 인증번호 검증
  */
 export const verifyPhoneCode = ({ phone, code }: VerifyPhoneCodePayload) =>
