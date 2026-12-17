@@ -50,8 +50,12 @@ const base = {
   orderNumber: "SM-20261106-000011",
   status: "PAID",
   paymentMethod: "ECPAY",
+  paymentMethodLabel: "ECPay (신용카드)",
   totalProductAmount: 1470,
   shippingFee: 60,
+  koreaShippingFee: 0,
+  domesticShippingFee: 60,
+  shippingBoxCount: null,
   isRemoteIsland: false,
   freeShippingThreshold: 1500,
   totalAmount: 1530,
@@ -84,6 +88,7 @@ const base = {
       unitDiscountPrice: 1470,
       quantity: 1,
       totalPrice: 1470,
+      dispatch: null,
     },
   ],
   shipping: {
@@ -97,13 +102,16 @@ const base = {
   },
 };
 
+// 새 키는 로케일 동기화 전이라 여기서 채운다
+const messages = { ...ko, shipping_box_count: "{count}박스" };
+
 const ok = (data: object) => ({ result: true, data });
 
 const wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider
     client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
   >
-    <NextIntlClientProvider locale="ko" messages={ko}>
+    <NextIntlClientProvider locale="ko" messages={messages}>
       {children}
     </NextIntlClientProvider>
   </QueryClientProvider>
@@ -136,6 +144,65 @@ describe("OrderDetail", () => {
     expect(screen.getByText("/ABC1234")).toBeInTheDocument();
     expect(screen.getAllByText("NT$1,530").length).toBeGreaterThan(0);
     expect(screen.queryByRole("button", { name: ko.payment_retry })).toBeNull();
+  });
+
+  it("새 요금 주문은 한국·대만 국내 배송비를 나누고 박스 수를 붙인다", async () => {
+    getUserOrderDetail.mockResolvedValue(
+      ok({
+        ...base,
+        shippingFee: 1130,
+        koreaShippingFee: 990,
+        domesticShippingFee: 140,
+        shippingBoxCount: 2,
+        totalAmount: 2600,
+        items: [
+          {
+            ...base.items[0],
+            dispatch: {
+              isOverseas: true,
+              minDays: 7,
+              maxDays: 14,
+              label: "해외배송 · 7~14일 내 출고 예정",
+            },
+          },
+        ],
+      }),
+    );
+
+    render(<OrderDetail orderId={481} />, { wrapper });
+
+    expect(await screen.findByText(ko.korea_shipping_fee)).toBeInTheDocument();
+    expect(screen.getByText("NT$990")).toBeInTheDocument();
+    expect(
+      screen.getByText(`${ko.domestic_shipping_fee} (2박스)`),
+    ).toBeInTheDocument();
+    expect(screen.getByText("NT$140")).toBeInTheDocument();
+    expect(
+      screen.getByText("해외배송 · 7~14일 내 출고 예정"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(ko.order_single_shipping_fee_note)).toBeNull();
+  });
+
+  it("예전 요금 주문은 배송비 한 줄과 기존 안내를 그대로 둔다", async () => {
+    getUserOrderDetail.mockResolvedValue(ok(base));
+
+    render(<OrderDetail orderId={481} />, { wrapper });
+
+    expect(await screen.findByText(ko.shipping_fee)).toBeInTheDocument();
+    expect(screen.getByText("NT$60")).toBeInTheDocument();
+    expect(screen.queryByText(ko.korea_shipping_fee)).toBeNull();
+    expect(screen.queryByText(/박스/)).toBeNull();
+    expect(
+      screen.getByText(ko.order_single_shipping_fee_note),
+    ).toBeInTheDocument();
+  });
+
+  it("결제 수단은 서버가 번역해 준 이름을 그대로 쓴다", async () => {
+    getUserOrderDetail.mockResolvedValue(ok(base));
+
+    render(<OrderDetail orderId={481} />, { wrapper });
+
+    expect(await screen.findByText("ECPay (신용카드)")).toBeInTheDocument();
   });
 
   it("상태 배지는 서버 문구를 쓰고, 결제 완료면 배송 단계 진행바를 그린다", async () => {

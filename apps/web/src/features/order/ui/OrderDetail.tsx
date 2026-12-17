@@ -52,11 +52,6 @@ const INVOICE_TYPE_KEY: Record<UserOrderInvoiceType, string> = {
   COMPANY: "invoice_type_company",
 };
 
-const METHOD_LABEL: Record<string, string> = {
-  ECPAY: "ECPay",
-  LINE_PAY: "LINE Pay",
-};
-
 type Translate = ReturnType<typeof useTranslations>;
 
 interface OrderDetailProps {
@@ -98,6 +93,9 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
   }
 
   if (!order) return <OrderDetailSkeleton />;
+
+  // 새 요금 전에 들어온 주문은 박스 수가 null 이다. 배송비를 나누지 않고 한 줄로 둔다
+  const isBoxFee = order.shippingBoxCount != null;
 
   return (
     <div className="grid gap-2">
@@ -159,7 +157,10 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
       )}
 
       <OrderSection badge={String(order.items.length)} title={t("order_items")}>
-        <OrderItemList groups={toOrderItemGroups(order.items)} />
+        <OrderItemList
+          groups={toOrderItemGroups(order.items)}
+          isBoxFee={isBoxFee}
+        />
       </OrderSection>
 
       <div className={cn("grid grid-cols-2 gap-x-10", "max-lg:grid-cols-1")}>
@@ -185,10 +186,13 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
 
       <OrderSection title={t("payment_amount")}>
         <OrderAmountRows
+          boxCount={order.shippingBoxCount}
           discount={order.internationalDiscount}
+          isBoxFee={isBoxFee}
+          koreaShippingFee={order.koreaShippingFee}
           productAmount={order.totalProductAmount}
           regionLabel={toRegionLabel(order, t)}
-          shippingFee={order.shippingFee}
+          shippingFee={isBoxFee ? order.domesticShippingFee : order.shippingFee}
           totalAmount={order.totalAmount}
         />
       </OrderSection>
@@ -244,17 +248,12 @@ function toPaymentRows(
   order: GetUserOrderDetailRes,
   t: Translate,
 ): StatusInfoRow[] {
-  const method = order.payment?.method ?? order.paymentMethod;
   const paidAt = order.paidAt ?? order.payment?.paidAt;
 
   return [
-    ...(method
-      ? [
-          {
-            label: t("payment_method_label"),
-            value: METHOD_LABEL[method] ?? method,
-          },
-        ]
+    // 서버가 번역해 준 이름을 그대로 쓴다. 고객이 고른 수단을 알면 괄호로 붙어 온다
+    ...(order.paymentMethodLabel
+      ? [{ label: t("payment_method_label"), value: order.paymentMethodLabel }]
       : []),
     ...(paidAt
       ? [{ label: t("payment_paid_at"), value: formatTaipeiDateTime(paidAt) }]
