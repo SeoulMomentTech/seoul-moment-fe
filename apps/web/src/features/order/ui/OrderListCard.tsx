@@ -74,8 +74,8 @@ export function OrderListCard({ order }: { order: UserOrderListItem }) {
         className="group grid gap-4 border border-black/10 p-5 transition-colors hover:border-black/30 max-sm:p-4"
         href={`/mypage/order/${order.orderId}`}
       >
-        <div className="flex items-start justify-between gap-4">
-          <p className="text-body-5 text-neutral min-w-0 py-0.5 font-mono tabular-nums">
+        <div className="flex items-start gap-2">
+          <p className="text-body-5 text-neutral min-w-0 flex-1 py-0.5 font-mono tabular-nums">
             {order.orderNumber} · {formatTaipeiDateTime(order.orderedAt)}
           </p>
 
@@ -96,18 +96,11 @@ export function OrderListCard({ order }: { order: UserOrderListItem }) {
               {order.statusLabel}
             </span>
           </div>
-        </div>
 
-        <div className="flex items-center gap-4">
-          <ul className="grid min-w-0 flex-1 gap-4">
-            {order.items.map((item) => (
-              <OrderListItemRow item={item} key={item.orderItemId} />
-            ))}
-          </ul>
-
+          {/* 상품이 아니라 주문 상세로 간다는 표시라 상품 줄이 아닌 머리에 둔다 */}
           <ChevronRightIcon
             aria-hidden
-            className="size-5 shrink-0 text-black/30 transition-colors group-hover:text-black max-sm:hidden"
+            className="-mr-1 mt-0.5 size-5 shrink-0 text-black/30 transition-colors group-hover:text-black"
           />
         </div>
 
@@ -117,6 +110,12 @@ export function OrderListCard({ order }: { order: UserOrderListItem }) {
             step={order.deliveryStep}
           />
         )}
+
+        <ul className="grid gap-4">
+          {order.items.map((item) => (
+            <OrderListItemRow item={item} key={item.orderItemId} />
+          ))}
+        </ul>
       </Link>
     </li>
   );
