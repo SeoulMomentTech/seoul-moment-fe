@@ -61,9 +61,13 @@ interface UseOrderShippingParams {
 }
 
 /** 미리보기에 넘기는 배송 입력. 편의점은 매장 조회가 끝난 뒤에만 토큰을 품는다 */
-export type OrderPreviewShipping =
-  | { shippingType: "HOME"; city?: string; district?: string }
-  | { shippingType: "CVS"; cvsStoreToken?: string };
+export interface OrderPreviewShipping {
+  shippingType: UserOrderShippingType;
+  /** 편의점에서도 보낸다 — 받는 방법 비교의 택배 금액이 이 주소 기준으로 나온다 */
+  city?: string;
+  district?: string;
+  cvsStoreToken?: string;
+}
 
 /** 주문 생성에 그대로 넣을 배송 분기. `CreateUserOrderReq` 의 유니온과 모양을 맞춘다 */
 export type OrderSubmitShipping =
@@ -367,17 +371,14 @@ export const useOrderShipping = ({
   );
 
   const previewShipping = useMemo<OrderPreviewShipping>(() => {
-    if (shippingMethod === "CVS") {
-      return store
-        ? { shippingType: "CVS", cvsStoreToken: store.storeToken }
-        : { shippingType: "CVS" };
-    }
-
-    return {
-      shippingType: "HOME",
+    const address = {
       city: city || undefined,
       district: district || undefined,
     };
+
+    return shippingMethod === "CVS"
+      ? { shippingType: "CVS", cvsStoreToken: store?.storeToken, ...address }
+      : { shippingType: "HOME", ...address };
   }, [shippingMethod, store, city, district]);
 
   const submitShipping = useMemo<OrderSubmitShipping | null>(() => {

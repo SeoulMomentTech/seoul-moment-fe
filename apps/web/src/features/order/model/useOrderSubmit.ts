@@ -19,6 +19,7 @@ import {
   type CreateUserOrderVariables,
   type OrderSource,
 } from "@entities/order";
+import { SHIPPING_UNAVAILABLE_REASON_KEY } from "@entities/shipping";
 
 import { clearOrderDraft } from "./orderDraft";
 import {
@@ -165,7 +166,13 @@ export const useOrderSubmit = ({
         }
       }
 
-      toast.error(fallbackMessage(info));
+      // 배송 불가 409 의 서버 문구는 영문 고정이라 번역한 이유로 바꿔 보여준다
+      const shippingReason = info.data?.shippingUnavailableReason;
+      toast.error(
+        shippingReason
+          ? t(SHIPPING_UNAVAILABLE_REASON_KEY[shippingReason])
+          : fallbackMessage(info),
+      );
       if (info.status === 409) onPreviewStale();
     },
     // fallbackMessage 는 t 에만 의존한다

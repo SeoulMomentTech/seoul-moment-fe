@@ -17,6 +17,7 @@ import { useOrderSource } from "@entities/order";
 import { useGetUserInfoQuery, useGetUserProfileQuery } from "@entities/user";
 import {
   getCvsChainLabel,
+  getSelectedBoxCount,
   OrderAmountRows,
   OrderBar,
   OrderInvoiceSection,
@@ -27,6 +28,7 @@ import {
   OrderShippingSection,
   OrderStockShortage,
   OrderSummary,
+  toOrderAmounts,
   useOrderCvsReturn,
   useOrderInvoice,
   useOrderItems,
@@ -125,15 +127,14 @@ export function OrderPage() {
     getFreshPreview: async () => (await refetchPreview()).data,
   });
 
-  const canSubmit =
-    shipping.isValid && invoice.isSubmittable && !submit.isSubmitting;
-
-  // 주소(또는 매장)가 없으면 서버가 본섬 기준 예상 배송비를 주지만 주문서는 확정값만 그린다 —
-  // 예상값을 그대로 쓰면 주소를 넣기 전인데 확정 금액처럼 읽힌다.
-  const productAmount = preview?.totalProductAmount ?? 0;
-  // 할인은 상품 합계로만 정해져 배송지와 무관하다. 주소를 넣기 전에도 빼서 보여준다.
-  const discount = preview?.internationalDiscount ?? 0;
+  const shippingOptions = preview?.shippingOptions ?? [];
   const isShippingFixed = preview != null && !preview.isShippingEstimated;
+
+  const canSubmit =
+    shipping.isValid &&
+    invoice.isSubmittable &&
+    !submit.isSubmitting &&
+    !preview?.shippingUnavailableReason;
 
   const cvsStore =
     shipping.shippingMethod === "CVS" ? shipping.cvs.store : undefined;
@@ -146,14 +147,15 @@ export function OrderPage() {
           : `${shipping.city} ${shipping.district}`
       } · ${t(preview.isRemoteIsland ? "remote_island" : "main_island")}`;
 
-  const amounts = {
-    productAmount,
-    shippingFee: isShippingFixed ? preview.shippingFee : null,
+  // 미리보기가 오기 전에는 스켈레톤이라 금액을 그리지 않는다
+  const amounts = preview && {
+    ...toOrderAmounts(preview),
+    boxCount: getSelectedBoxCount(
+      shippingOptions,
+      shipping.shippingMethod,
+      cvsStore?.chain,
+    ),
     regionLabel,
-    discount,
-    totalAmount: isShippingFixed
-      ? preview.totalAmount
-      : productAmount - discount,
     isRecalculating,
   };
 
@@ -182,7 +184,7 @@ export function OrderPage() {
           <OrderSkeleton />
         ) : isError ? (
           <OrderEmpty description={t("please_try_again")} />
-        ) : !groups.length ? (
+        ) : !amounts || !groups.length ? (
           <OrderEmpty description={t("order_items_unavailable")} />
         ) : submit.external ? (
           <OrderPaymentWaiting
@@ -203,7 +205,7 @@ export function OrderPage() {
                   badge={String(itemCount)}
                   title={t("order_items")}
                 >
-                  <OrderItemList groups={groups} />
+                  <OrderItemList groups={groups} isBoxFee={amounts.isBoxFee} />
                 </OrderSection>
 
                 <OrderSection title={t("shipping_address")}>
@@ -211,11 +213,13 @@ export function OrderPage() {
                     canUseDefault={shipping.canUseDefault}
                     cvs={shipping.cvs}
                     form={shipping.form}
+                    isRecalculating={isRecalculating}
                     onCityChange={shipping.handleCityChange}
                     onDistrictChange={shipping.handleDistrictChange}
                     onShippingMethodChange={shipping.setShippingMethod}
                     onUseDefaultChange={shipping.setUseDefaultShipping}
                     shippingMethod={shipping.shippingMethod}
+                    shippingOptions={shippingOptions}
                     useDefaultShipping={shipping.useDefaultShipping}
                   />
                 </OrderSection>

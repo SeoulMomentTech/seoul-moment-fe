@@ -116,6 +116,7 @@ const messages = {
   payment_start_failed: "결제를 시작할 수 없어요",
   payment_opening_window: "결제창을 여는 중…",
   please_try_again: "다시 시도해주세요",
+  shipping_reason_over_size: "상품 크기가 이 방법의 규격을 넘어요",
 };
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -323,6 +324,22 @@ describe("useOrderSubmit", () => {
     await act(() => result.current.submit());
 
     expect(toastError).toHaveBeenCalledWith("line unavailable");
+    expect(onPreviewStale).toHaveBeenCalledTimes(1);
+  });
+
+  it("배송 불가 409 는 서버 영문 대신 번역한 이유를 보여준다", async () => {
+    createUserOrder.mockRejectedValue(
+      httpError(409, {
+        message: "Cannot ship with the selected method",
+        code: "CONFLICT",
+        data: { shippingUnavailableReason: "OVER_SIZE", productItemIds: [] },
+      }),
+    );
+    const { result } = render();
+
+    await act(() => result.current.submit());
+
+    expect(toastError).toHaveBeenCalledWith(messages.shipping_reason_over_size);
     expect(onPreviewStale).toHaveBeenCalledTimes(1);
   });
 

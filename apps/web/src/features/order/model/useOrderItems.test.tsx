@@ -81,17 +81,45 @@ describe("useOrderItems", () => {
     );
   });
 
-  it("매장이 없는 편의점 탭은 배송 입력 없이 예상 배송비만 묻는다", async () => {
+  it("매장을 고르기 전에도 CVS 로 묻고, 입력한 주소를 택배 비교용으로 같이 보낸다", async () => {
     postUserOrderPreview.mockClear();
 
     renderHook(
-      () => useOrderItems({ source, previewShipping: { shippingType: "CVS" } }),
+      () =>
+        useOrderItems({
+          source,
+          previewShipping: {
+            shippingType: "CVS",
+            city: "臺北市",
+            district: "信義區",
+          },
+        }),
       { wrapper },
     );
 
     await waitFor(() => expect(postUserOrderPreview).toHaveBeenCalled());
-    expect(lastRequest()).not.toHaveProperty("shippingType");
+    expect(lastRequest()).toMatchObject({
+      shippingType: "CVS",
+      city: "臺北市",
+      district: "信義區",
+    });
     expect(lastRequest()).not.toHaveProperty("cvsStoreToken");
+  });
+
+  it("區 가 아직 없으면 縣市 도 보내지 않는다", async () => {
+    postUserOrderPreview.mockClear();
+
+    renderHook(
+      () =>
+        useOrderItems({
+          source,
+          previewShipping: { shippingType: "CVS", city: "臺北市" },
+        }),
+      { wrapper },
+    );
+
+    await waitFor(() => expect(postUserOrderPreview).toHaveBeenCalled());
     expect(lastRequest()).not.toHaveProperty("city");
+    expect(lastRequest()).not.toHaveProperty("district");
   });
 });

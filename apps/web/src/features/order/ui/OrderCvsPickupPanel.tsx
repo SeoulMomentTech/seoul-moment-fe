@@ -20,7 +20,7 @@ import {
   INPUT_CLASS,
   TWO_COLUMN_CLASS,
 } from "./orderFields";
-import { CVS_CHAINS } from "../model/cvsChain";
+import { SELECTABLE_CVS_CHAINS } from "../model/cvsChain";
 import {
   CVS_ERROR_KEY,
   toPhoneDigits,
@@ -31,6 +31,8 @@ interface OrderCvsPickupPanelProps {
   form: UseFormReturn<OrderCvsPickupValues>;
   chain: CvsChain | null;
   store: GetLogisticsCvsStoreRes | undefined;
+  /** 상품 크기·무게·금액 때문에 고를 수 없는 체인인지 */
+  isChainBlocked(chain: CvsChain): boolean;
   isStoreLoading: boolean;
   isStoreExpired: boolean;
   isStoreError: boolean;
@@ -52,6 +54,7 @@ export function OrderCvsPickupPanel({
   isStoreLoading,
   isStoreExpired,
   isStoreError,
+  isChainBlocked,
   onOpenMap,
   onReselect,
   onRetry,
@@ -73,10 +76,11 @@ export function OrderCvsPickupPanel({
       <div className="grid gap-2">
         <span className={FIELD_LABEL_CLASS}>{t("cvs_chain")}</span>
         <div className="flex flex-wrap gap-2">
-          {CVS_CHAINS.map((item) => (
+          {SELECTABLE_CVS_CHAINS.map((item) => (
             <Chip
               active={chain === item.chain}
               aria-pressed={chain === item.chain}
+              disabled={isChainBlocked(item.chain)}
               key={item.chain}
               onClick={() => onOpenMap(item.chain)}
               type="button"

@@ -23,9 +23,9 @@ interface UseOrderPreviewQueryParams {
   source: OrderSource | null;
   /** 배송 방법. 생략하면 택배(HOME) */
   shippingType?: UserOrderShippingType;
-  /** 배송지 縣市. 생략하면 서버가 본섬 기준 예상 배송비를 준다 (HOME) */
+  /** 배송지 縣市. 생략하면 서버가 본섬 기준 예상 배송비를 준다. CVS 면 택배 비교 금액용 */
   city?: string;
-  /** 배송지 區/鄉 (HOME) */
+  /** 배송지 區/鄉 */
   district?: string;
   /** 전자지도에서 고른 매장 토큰. 생략하면 본섬 기준 예상 배송비를 준다 (CVS) */
   cvsStoreToken?: string;
@@ -34,15 +34,24 @@ interface UseOrderPreviewQueryParams {
 type PreviewShippingInput = Omit<UseOrderPreviewQueryParams, "source">;
 
 /**
- * 택배는 縣市·區 가 함께 있을 때만 보낸다. 서버가 둘을 같이 받아야 지역을 정할 수 있어서
- * 한쪽만 담긴 요청은 아예 만들어지지 않게 분기한다. 편의점 픽업은 매장 토큰이 지역이다.
+ * 縣市·區 는 함께 있을 때만 보낸다. 서버가 둘을 같이 받아야 지역을 정할 수 있어서 한쪽만
+ * 담긴 요청은 아예 만들어지지 않게 한다. 편의점 픽업의 지역은 매장 토큰이 정하고, 같이 보낸
+ * 주소는 받는 방법 비교의 택배 금액에만 쓰인다.
  */
 const toPreviewRequest = (
   source: OrderSource,
   languageCode: LanguageType,
   { shippingType, city, district, cvsStoreToken }: PreviewShippingInput,
 ): PostUserOrderPreviewReq => {
-  const base = { ...toOrderSourceBody(source), languageCode };
+  const address:
+    | { city: string; district: string }
+    | { city?: never; district?: never } =
+    city && district ? { city, district } : {};
+  const base = {
+    ...toOrderSourceBody(source),
+    languageCode,
+    ...address,
+  };
 
   if (shippingType === "CVS") {
     return cvsStoreToken
@@ -50,7 +59,7 @@ const toPreviewRequest = (
       : { ...base, shippingType: "CVS" };
   }
 
-  return city && district ? { ...base, city, district } : base;
+  return base;
 };
 
 /**
