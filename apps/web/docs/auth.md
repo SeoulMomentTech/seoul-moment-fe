@@ -53,7 +53,6 @@ apps/web/src/
 │   ├── api/
 │   │   ├── usePostUserEmailCodeMutation.ts   # 가입용 이메일 코드 발송
 │   │   ├── useVerifyEmailCodeMutation.ts     # 이메일 코드 검증
-│   │   ├── usePostUserPhoneCodeMutation.ts   # 가입용 휴대폰 코드 발송 (현재 폼 미연동)
 │   │   ├── useVerifyPhoneCodeMutation.ts     # 휴대폰 코드 검증 (현재 폼 미연동)
 │   │   ├── usePostEmailCodeMutation.ts       # legacy (auth/email/code) 폴백
 │   │   └── useUserSignUpMutation.ts          # 최종 가입 제출
@@ -234,7 +233,7 @@ stateDiagram-v2
     Submitted --> [*]: registration_complete → router.replace("/login")
 ```
 
-> **휴대폰 인증 관련 주의**: `usePostUserPhoneCodeMutation` / `useVerifyPhoneCodeMutation` 훅과 `postSignupPhoneCode` / `postSignupPhoneVerify` 등의 service 함수는 `auth.ts`에 정의되어 있으나, **현재 어떤 가입 폼에도 연결되어 있지 않다**. 실제 `SignupForm`은 이메일 인증만 수행한다. 휴대폰 인증은 추후 연동 대비로 준비된 계층이다.
+> **휴대폰 인증 관련 주의**: `useVerifyPhoneCodeMutation` 훅과 `postSignupPhoneCode` / `postSignupPhoneVerify` 등의 service 함수는 `auth.ts`에 정의되어 있으나, **현재 어떤 가입 폼에도 연결되어 있지 않다**. 실제 `SignupForm`은 이메일 인증만 수행한다. 휴대폰 인증은 추후 연동 대비로 준비된 계층이다.
 
 ## 주요 hook / service
 
@@ -257,7 +256,6 @@ stateDiagram-v2
 | `isLineRedirectPending` | URL의 `liffRedirectUri`로 primary redirect 로드 판별 | `features/login/lib/lineIdentity.ts` |
 | `usePostUserEmailCodeMutation` | 가입용 이메일 코드 발송. `toastOnError` | `features/signup/api/usePostUserEmailCodeMutation.ts` |
 | `useVerifyEmailCodeMutation` | 이메일 코드 검증 (legacy `auth/email/verify`) | `features/signup/api/useVerifyEmailCodeMutation.ts` |
-| `usePostUserPhoneCodeMutation` | 가입용 휴대폰 코드 발송 (현재 폼 미연동) | `features/signup/api/usePostUserPhoneCodeMutation.ts` |
 | `useVerifyPhoneCodeMutation` | 휴대폰 코드 검증 (현재 폼 미연동) | `features/signup/api/useVerifyPhoneCodeMutation.ts` |
 | `useUserSignUpMutation` | 최종 회원가입 제출. `toastOnError` | `features/signup/api/useUserSignUpMutation.ts` |
 | `postUserLogin` / `postUserSignUp` | 로그인 / 가입 API 함수 | `shared/services/auth.ts` |
