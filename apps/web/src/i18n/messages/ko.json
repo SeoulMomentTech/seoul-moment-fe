@@ -704,5 +704,8 @@
   "shipping_reason_over_size": "상품 크기가 이 방법의 규격을 넘어요",
   "shipping_reason_over_weight": "상품 무게가 이 방법의 한도를 넘어요",
   "shipping_reason_over_amount": "NT$20,000 을 넘는 상품은 편의점으로 받을 수 없어요",
-  "shipping_reason_unsupported_store": "이 매장으로는 보낼 수 없어요. 다른 매장을 골라 주세요"
+  "shipping_reason_unsupported_store": "이 매장으로는 보낼 수 없어요. 다른 매장을 골라 주세요",
+  "shipping_box_count": "{count}박스",
+  "shipping_fee_estimated_amount": "예상 {amount}",
+  "amount_per_item": "{amount} / 개"
 }
