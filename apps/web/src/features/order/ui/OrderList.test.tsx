@@ -29,6 +29,22 @@ vi.mock("@/i18n/navigation", () => ({
 
 vi.mock("next/navigation", () => ({ useParams: () => ({ locale: "ko" }) }));
 
+const item = (orderItemId: number, extra: object = {}) => ({
+  orderItemId,
+  productItemId: orderItemId,
+  brandId: 1,
+  brandName: "ONDO",
+  productName: "무브 쇼츠",
+  optionText: "레드 / S",
+  imageUrl: "",
+  unitPrice: 1500,
+  unitDiscountPrice: 1280,
+  quantity: 2,
+  totalPrice: 2560,
+  dispatch: null,
+  ...extra,
+});
+
 const order = (id: number, extra: object = {}) => ({
   orderId: id,
   orderNumber: `SM-20261124-0000${id}`,
@@ -40,13 +56,14 @@ const order = (id: number, extra: object = {}) => ({
   deliveryStep: 2,
   totalAmount: 2770,
   internationalDiscount: 0,
-  representativeProductName: "무브 쇼츠",
-  representativeImageUrl: null,
-  representativeOptionText: "레드 / S",
-  itemCount: 2,
+  itemCount: 1,
+  items: [item(901)],
   cancellationRequested: false,
   ...extra,
 });
+
+// 새 키는 로케일 동기화 전이라 여기서 채운다
+const messages = { ...ko, amount_per_item: "{amount} / 개" };
 
 const page = (list: object[], total: number) => ({
   result: true,
@@ -57,7 +74,7 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider
     client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
   >
-    <NextIntlClientProvider locale="ko" messages={ko}>
+    <NextIntlClientProvider locale="ko" messages={messages}>
       {children}
     </NextIntlClientProvider>
   </QueryClientProvider>
@@ -72,18 +89,65 @@ describe("OrderList", () => {
     vi.clearAllMocks();
   });
 
-  it("주문 카드를 그리고 상세로 연결한다 — 대표 상품·외 N건·배지·진행바", async () => {
+  it("주문 카드를 그리고 상세로 연결한다 — 상품·배지·진행바", async () => {
     getUserOrderList.mockResolvedValue(page([order(27)], 1));
 
     render(<OrderList />, { wrapper });
 
     const link = await screen.findByRole("link", { name: /무브 쇼츠/ });
     expect(link).toHaveAttribute("href", "/ko/mypage/order/27");
-    expect(screen.getByText("외 1건")).toBeInTheDocument();
     expect(screen.getByText("결제 완료")).toBeInTheDocument();
     expect(
       screen.getByRole("progressbar", { name: "상품 준비 중" }),
     ).toBeInTheDocument();
+  });
+
+  it("주문 상품을 처음부터 모두 펼치고 총액은 보여주지 않는다", async () => {
+    getUserOrderList.mockResolvedValue(
+      page(
+        [
+          order(27, {
+            itemCount: 2,
+            items: [
+              item(901, {
+                dispatch: {
+                  isOverseas: true,
+                  minDays: 7,
+                  maxDays: 14,
+                  label: "해외배송 · 7~14일 내 출고 예정",
+                },
+              }),
+              item(902, {
+                productName: "캔버스 토트백",
+                optionText: "",
+                unitDiscountPrice: 900,
+                quantity: 1,
+              }),
+            ],
+          }),
+        ],
+        1,
+      ),
+    );
+
+    render(<OrderList />, { wrapper });
+
+    expect(await screen.findByText("무브 쇼츠")).toBeInTheDocument();
+    expect(screen.getByText("레드 / S · 수량 2")).toBeInTheDocument();
+    expect(
+      screen.getByText("해외배송 · 7~14일 내 출고 예정"),
+    ).toBeInTheDocument();
+    // 정가가 아니라 개당 적용가다
+    expect(screen.getByText("NT$1,280 / 개")).toBeInTheDocument();
+
+    expect(screen.getByText("캔버스 토트백")).toBeInTheDocument();
+    expect(screen.getByText("수량 1")).toBeInTheDocument();
+    expect(screen.getByText("NT$900 / 개")).toBeInTheDocument();
+
+    expect(screen.queryByText(/외 \d+건/)).toBeNull();
+    expect(screen.queryByText("NT$2,770")).toBeNull();
+    // 카드 전체가 링크라 줄 안에 상품 링크를 두지 않는다
+    expect(screen.getAllByRole("link")).toHaveLength(1);
   });
 
   it("취소된 주문은 진행바 없이 배지만 그린다", async () => {
