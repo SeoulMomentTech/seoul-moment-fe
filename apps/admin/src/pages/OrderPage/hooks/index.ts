@@ -1,17 +1,25 @@
 import { useAppMutation } from "@shared/hooks/useAppMutation";
 import { useAppQuery } from "@shared/hooks/useAppQuery";
 import {
+  type PostAdminOrderCvsStoreRequest,
+  updateAdminOrderCvsStore,
+} from "@shared/services/logistics";
+import {
+  createAdminOrderParcel,
   createAdminOrderPurchase,
+  deleteAdminOrderParcel,
   deleteAdminOrderCancelRequest,
   getAdminOrderDetail,
   getAdminOrderList,
   getAdminOrderSummary,
-  updateAdminOrderDeliveryStage,
-  updateAdminOrderLocalDelivery,
+  updateAdminOrderParcel,
+  updateAdminOrderParcelStatus,
   type AdminOrderId,
+  type AdminOrderParcelId,
+  type PatchAdminOrderParcelRequest,
+  type PostAdminOrderParcelRequest,
+  type PostAdminOrderParcelStatusRequest,
   type GetAdminOrderListParams,
-  type PatchAdminOrderLocalDeliveryRequest,
-  type PostAdminOrderDeliveryStageRequest,
   type PostAdminOrderPurchaseRequest,
 } from "@shared/services/order";
 import {
@@ -80,7 +88,7 @@ export const useAdminOrderPurchaseMutation = () => {
  * 주문 상태를 바꾸는 작업은 대부분 204 라 본문이 없다. 409(다른 관리자가 먼저 바꿈 등)여도
  * 최신 상태를 보여줘야 하므로 성공·실패 모두 상세·목록·KPI 를 다시 부른다.
  */
-const useOrderActionMutation = <TVariables, TData>(
+export const useOrderActionMutation = <TVariables, TData>(
   mutationFn: (variables: TVariables) => Promise<TData>,
 ) => {
   const queryClient = useQueryClient();
@@ -91,24 +99,6 @@ const useOrderActionMutation = <TVariables, TData>(
       queryClient.invalidateQueries({ queryKey: ORDER_QUERY_KEY }),
   });
 };
-
-/** 배송 단계 변경. 드로어에서도 orderIds: [id] 로 보낸다 */
-export const useAdminOrderDeliveryStageMutation = () =>
-  useOrderActionMutation((payload: PostAdminOrderDeliveryStageRequest) =>
-    updateAdminOrderDeliveryStage(payload),
-  );
-
-/** 대만 국내운송사·운송장 입력. 배송 단계는 바뀌지 않는다 */
-export const useAdminOrderLocalDeliveryMutation = () =>
-  useOrderActionMutation(
-    ({
-      orderId,
-      payload,
-    }: {
-      orderId: AdminOrderId;
-      payload: PatchAdminOrderLocalDeliveryRequest;
-    }) => updateAdminOrderLocalDelivery(orderId, payload),
-  );
 
 /** 취소·계약해제 접수 철회 */
 export const useAdminOrderCancelWithdrawMutation = () =>
@@ -150,4 +140,52 @@ export const useAdminOrderRefundCompleteMutation = () =>
 export const useAdminOrderInvoiceAdjustMutation = () =>
   useOrderActionMutation((orderId: AdminOrderId) =>
     retryAdminOrderInvoiceAdjustment(orderId),
+  );
+
+/** 박스 만들기. 주문상품을 박스에 나눠 담는다 */
+export const useAdminOrderParcelCreateMutation = () =>
+  useOrderActionMutation(
+    ({
+      orderId,
+      payload,
+    }: {
+      orderId: AdminOrderId;
+      payload: PostAdminOrderParcelRequest;
+    }) => createAdminOrderParcel(orderId, payload),
+  );
+
+/** 박스 상태 변경 · 운송사 인계 */
+export const useAdminOrderParcelStatusMutation = () =>
+  useOrderActionMutation((payload: PostAdminOrderParcelStatusRequest) =>
+    updateAdminOrderParcelStatus(payload),
+  );
+
+/** 박스 운송사 · 운송장 · 구매확정 보류 */
+export const useAdminOrderParcelUpdateMutation = () =>
+  useOrderActionMutation(
+    ({
+      parcelId,
+      payload,
+    }: {
+      parcelId: AdminOrderParcelId;
+      payload: PatchAdminOrderParcelRequest;
+    }) => updateAdminOrderParcel(parcelId, payload),
+  );
+
+/** 박스 삭제. 운송사에 넘기기 전만 된다 */
+export const useAdminOrderParcelDeleteMutation = () =>
+  useOrderActionMutation((parcelId: AdminOrderParcelId) =>
+    deleteAdminOrderParcel(parcelId),
+  );
+
+/** 편의점 수령 매장 재지정. 이미 접수한 박스는 ECPay 변경 결과가 박스마다 온다 */
+export const useAdminOrderCvsStoreMutation = () =>
+  useOrderActionMutation(
+    ({
+      orderId,
+      payload,
+    }: {
+      orderId: AdminOrderId;
+      payload: PostAdminOrderCvsStoreRequest;
+    }) => updateAdminOrderCvsStore(orderId, payload),
   );

@@ -19,9 +19,11 @@ export const PATH = {
   ORDERS: "/orders",
   SHIPMENTS: "/shipments",
   REFUNDS: "/refunds",
+  LOGISTICS: "/logistics",
 
   // Settings
   SHIPPING_POLICY: "/settings/shipping",
+  LOGISTICS_SETTING: "/settings/logistics",
   ADMIN_ROLES: "/settings/admins",
 
   // Banner

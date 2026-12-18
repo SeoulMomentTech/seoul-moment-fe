@@ -8,8 +8,8 @@ import { EMPTY_VALUE, formatDateTime } from "@shared/utils/format";
 
 import { cn } from "@seoul-moment/ui";
 
-const HEAD_CLASS = "py-1.5 pr-8 text-left font-medium text-gray-500";
-const CELL_CLASS = "py-1.5 pr-8 align-top text-gray-600";
+const HEAD_CLASS = "py-1.5 pr-4 last:pr-0 text-left font-medium text-gray-500";
+const CELL_CLASS = "py-1.5 pr-4 last:pr-0 align-top text-gray-600";
 
 interface PaymentAttemptTableProps {
   /** 오래된 순. 서버가 준 순서를 그대로 쓴다 */
@@ -39,7 +39,7 @@ export function PaymentAttemptTable({
             상태
           </th>
           <th className={HEAD_CLASS} scope="col">
-            거래번호
+            거래번호 · PG 거래번호
           </th>
         </tr>
       </thead>
@@ -52,7 +52,7 @@ export function PaymentAttemptTable({
             <td className={cn(CELL_CLASS, "whitespace-nowrap")}>
               {PAYMENT_METHOD_LABEL[attempt.method]}
             </td>
-            <td className={CELL_CLASS}>
+            <td className={cn(CELL_CLASS, "min-w-24")}>
               <span
                 className={cn(
                   attempt.status === "PAID" && "font-semibold text-gray-900",
@@ -64,8 +64,12 @@ export function PaymentAttemptTable({
                 <p className="text-gray-500">{attempt.failureMessage}</p>
               )}
             </td>
+            {/* 두 번호 모두 길어 좁은 상세 창에서 칸을 나누면 상태 칸이 눌린다 */}
             <td className={cn(CELL_CLASS, "tabular-nums")}>
-              {attempt.merchantTradeNo ?? EMPTY_VALUE}
+              <p>{attempt.merchantTradeNo ?? EMPTY_VALUE}</p>
+              <p className="text-gray-400">
+                PG {attempt.pgTransactionId ?? EMPTY_VALUE}
+              </p>
             </td>
           </tr>
         ))}

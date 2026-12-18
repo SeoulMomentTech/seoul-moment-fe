@@ -20,3 +20,25 @@ export const getOrderActionErrorMessage = (
 
   return fallback;
 };
+
+/**
+ * 서버가 적어 준 사유. 409 처럼 이유가 여럿인 실패는 서버 문구가 더 정확하다.
+ * 문구가 없으면 getOrderActionErrorMessage 로 돌아간다
+ */
+export const getServerFirstErrorMessage = (
+  error: unknown,
+  fallback: string,
+  messages: StatusMessages = {},
+) => {
+  if (axios.isAxiosError<{ message?: unknown }>(error)) {
+    const message = error.response?.data?.message;
+    if (
+      error.response?.status !== 403 &&
+      typeof message === "string" &&
+      message
+    ) {
+      return message;
+    }
+  }
+  return getOrderActionErrorMessage(error, fallback, messages);
+};

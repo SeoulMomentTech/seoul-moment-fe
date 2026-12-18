@@ -108,7 +108,7 @@ export function OrderFilters({
             )}
             onChange={(event) => onSearchInputChange(event.target.value)}
             onKeyDown={handleSearchKeyDown}
-            placeholder="주문번호 · 받는 분 · 상품명 · 거래번호"
+            placeholder="주문번호 · 받는 분 · 상품명 · 거래번호 · PG 거래번호"
             value={searchInput}
           />
         </div>

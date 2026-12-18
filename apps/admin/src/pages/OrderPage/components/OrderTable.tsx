@@ -132,6 +132,11 @@ export function OrderTable({
                 className={cn(CELL_CLASS, "font-medium text-gray-900")}
               >
                 {order.orderNumber}
+                {order.openRequestCount > 0 && (
+                  <span className="mt-1 block w-fit rounded bg-pink-100 px-1.5 py-0.5 text-xs font-medium text-pink-700">
+                    취소·반품 접수 {order.openRequestCount}
+                  </span>
+                )}
               </TableCell>
 
               <TableCell

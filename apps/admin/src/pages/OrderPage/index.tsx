@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { PageHeader } from "@shared/components/page-header";
 import { Pagination } from "@shared/components/pagination";
+import { useNow } from "@shared/hooks/useNow";
 import type { AdminOrderId, AdminOrderListItem } from "@shared/services/order";
 
 import {
+  type OrderDrawerTab,
   OrderDrawer,
   OrderFilters,
   OrderKpiCards,
@@ -13,22 +15,12 @@ import {
   type OrderKpiKey,
 } from "./components";
 import { useAdminOrderListQuery, useAdminOrderSummaryQuery } from "./hooks";
+import { useCvsStoreReturn } from "./hooks/useCvsStoreReturn";
 import { useOrderListFilters } from "./hooks/useOrderListFilters";
 import { toTaipeiDate } from "./lib/taipeiDate";
 
 /** 남은 시간은 분 단위로 보이므로 30초마다 다시 그리면 충분하다 */
 const COUNTDOWN_TICK_MS = 30_000;
-
-const useNow = (intervalMs: number) => {
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), intervalMs);
-    return () => window.clearInterval(id);
-  }, [intervalMs]);
-
-  return now;
-};
 
 export function OrderListPage() {
   const {
@@ -48,11 +40,16 @@ export function OrderListPage() {
   } = useOrderListFilters();
 
   const now = useNow(COUNTDOWN_TICK_MS);
-  const [detailOrderId, setDetailOrderId] = useState<AdminOrderId | null>(
-    null,
-  );
+  const [detailOrderId, setDetailOrderId] = useState<AdminOrderId | null>(null);
   const [purchaseTarget, setPurchaseTarget] =
     useState<AdminOrderListItem | null>(null);
+  const [drawerTab, setDrawerTab] = useState<OrderDrawerTab>("order");
+
+  // 수령 매장을 고르고 돌아오면 그 주문의 통관·배송 탭을 연다
+  useCvsStoreReturn((orderId) => {
+    setDrawerTab("delivery");
+    setDetailOrderId(orderId);
+  });
 
   const {
     data: listResponse,
@@ -157,8 +154,12 @@ export function OrderListPage() {
       </div>
 
       <OrderDrawer
+        initialTab={drawerTab}
         now={now}
-        onClose={() => setDetailOrderId(null)}
+        onClose={() => {
+          setDetailOrderId(null);
+          setDrawerTab("order");
+        }}
         onStartPurchase={setPurchaseTarget}
         orderId={detailOrderId}
       />

@@ -1,3 +1,4 @@
+import { type AdminLogisticsChannel } from "./logistics";
 import { type ApiResponse, type SortDirection } from "./types";
 
 import { fetcher } from ".";
@@ -30,6 +31,11 @@ export interface AdminProductItemShippingSpec {
   packageLengthCm: number | null;
   packageWidthCm: number | null;
   packageHeightCm: number | null;
+  /**
+   * 이 상품을 보낼 수 없는 배송 채널. 빈 배열·null 이면 모두 가능 (기본). 켜진 채널이 전부 막힌
+   * 편의점 브랜드는 고객이 고를 수 없고, 관리자 접수도 막힌다
+   */
+  blockedChannels?: AdminLogisticsChannel[] | null;
 }
 
 export interface AdminProductItem extends AdminProductItemShippingSpec {

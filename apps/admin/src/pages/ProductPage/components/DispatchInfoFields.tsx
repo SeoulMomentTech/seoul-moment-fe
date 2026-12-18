@@ -4,6 +4,7 @@ import {
   CompactInput,
   CompactSelectTrigger,
 } from "@shared/components/compact-form";
+import { LOGISTICS_CHANNELS } from "@shared/constants/logistics";
 import type { AdminProductItemShipFrom } from "@shared/services/products";
 
 import {
@@ -17,6 +18,7 @@ import {
 import {
   type DispatchFormErrors,
   type DispatchFormValues,
+  type DispatchNumberField,
   parseNumberInput,
 } from "../lib/dispatchInfo";
 
@@ -30,7 +32,7 @@ const SHIP_FROM_OPTIONS: { value: AdminProductItemShipFrom; label: string }[] =
     { value: "TAIWAN_PARTNER", label: "대만 파트너 (대만배송)" },
   ];
 
-type NumberField = Exclude<keyof DispatchFormValues, "shipFrom">;
+type NumberField = DispatchNumberField;
 
 const DAY_FIELDS: { key: NumberField; label: string }[] = [
   { key: "dispatchMinDays", label: "최소" },
@@ -47,10 +49,13 @@ interface DispatchInfoFieldsProps {
   values: DispatchFormValues;
   errors: DispatchFormErrors;
   disabled: boolean;
-  onChange(field: keyof DispatchFormValues, value: string): void;
+  onChange<K extends keyof DispatchFormValues>(
+    field: K,
+    value: DispatchFormValues[K],
+  ): void;
 }
 
-/** 출고 정보 7개 입력칸. 상품 등록·수정과 목록의 빠른 입력 창이 함께 쓴다 */
+/** 출고 정보 7개 입력칸과 보낼 수 없는 배송 방식. 상품 등록·수정과 목록의 빠른 입력 창이 함께 쓴다 */
 export function DispatchInfoFields({
   values,
   errors,
@@ -103,7 +108,10 @@ export function DispatchInfoFields({
             // 폼 안의 Radix Select 는 값이 코드로 채워질 때 "" 로 한 번 더 부른다.
             // 그대로 받으면 저장된 출고처가 지워진다
             if (value === "") return;
-            onChange("shipFrom", value === NOT_SET ? "" : value);
+            onChange(
+              "shipFrom",
+              value === NOT_SET ? "" : (value as AdminProductItemShipFrom),
+            );
           }}
           value={values.shipFrom || NOT_SET}
         >
@@ -147,6 +155,42 @@ export function DispatchInfoFields({
         </div>
         {renderErrors(SIZE_FIELDS.map(({ key }) => key))}
         <p className="text-xs text-gray-500">소수는 올려서 저장합니다.</p>
+      </fieldset>
+
+      <fieldset className="col-span-2 space-y-2">
+        <legend className="text-sm font-medium">보낼 수 없는 배송 방식</legend>
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
+          {LOGISTICS_CHANNELS.map(({ value, label }) => (
+            <label
+              className="flex items-center gap-2 text-sm"
+              htmlFor={`${id}-blocked-${value}`}
+              key={value}
+            >
+              <input
+                checked={values.blockedChannels.includes(value)}
+                className="size-4 accent-gray-900"
+                disabled={disabled}
+                id={`${id}-blocked-${value}`}
+                onChange={(event) =>
+                  onChange(
+                    "blockedChannels",
+                    event.target.checked
+                      ? [...values.blockedChannels, value]
+                      : values.blockedChannels.filter(
+                          (channel) => channel !== value,
+                        ),
+                  )
+                }
+                type="checkbox"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+        <p className="text-xs text-gray-500">
+          고르지 않으면 모든 방식으로 보낼 수 있습니다. 켜 둔 방식이 모두 막힌
+          편의점은 고객이 고를 수 없고 배송 접수도 되지 않습니다.
+        </p>
       </fieldset>
 
       <p className="col-span-2 text-xs text-gray-500">

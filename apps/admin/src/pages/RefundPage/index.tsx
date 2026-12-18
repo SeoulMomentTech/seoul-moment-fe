@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import {
   OrderConfirmDialog,
@@ -20,6 +20,7 @@ import { PageHeader } from "@shared/components/page-header";
 import { PageSizeSelect } from "@shared/components/page-size-select";
 import { Pagination } from "@shared/components/pagination";
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from "@shared/constants/page";
+import { useNow } from "@shared/hooks/useNow";
 import type { AdminOrderId, AdminOrderListItem } from "@shared/services/order";
 import type {
   AdminRefundListItem,
@@ -30,6 +31,7 @@ import { toast } from "sonner";
 
 import { Label, cn } from "@seoul-moment/ui";
 
+import { OrderRequestPanel } from "./components/OrderRequestPanel";
 import { RefundTable } from "./components/RefundTable";
 import { useAdminRefundListQuery } from "./hooks";
 import type { RefundRowAction } from "./lib/rowAction";
@@ -47,37 +49,107 @@ const REFUND_CHIPS: { value: RefundChip; label: string }[] = [
 /** 드로어의 24시간 카드는 분 단위라 30초마다 다시 그리면 충분하다 */
 const COUNTDOWN_TICK_MS = 30_000;
 
-const useNow = (intervalMs: number) => {
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), intervalMs);
-    return () => window.clearInterval(id);
-  }, [intervalMs]);
-
-  return now;
-};
-
 interface PendingAction {
   refund: AdminRefundListItem;
   action: RefundRowAction;
 }
 
+type RefundTab = "requests" | "refunds";
+
+const REFUND_TABS: { value: RefundTab; label: string }[] = [
+  { value: "requests", label: "접수" },
+  { value: "refunds", label: "환불 내역" },
+];
+
 /**
- * 취소/환불 내역. 시작된 환불을 최근순으로 모아 본다(자동 환불 포함 · 부분 환불은 건마다 한 줄).
- * 환불(PG) 결과와 전자발표 정정 결과가 따로 오니 둘이 어긋난 건을 여기서 찾는다.
+ * 취소/환불 내역. 고객이 상품 단위로 낸 취소·반품 접수와, 시작된 환불을 탭으로 나눠 본다.
+ * 두 탭 모두 행에서 주문 드로어를 연다.
  */
 export function RefundListPage() {
-  const [chip, setChip] = useState<RefundChip>("ALL");
-  const [page, setPage] = useState(DEFAULT_PAGE);
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [tab, setTab] = useState<RefundTab>("requests");
   const [detailOrderId, setDetailOrderId] = useState<AdminOrderId | null>(null);
   const [purchaseTarget, setPurchaseTarget] =
     useState<AdminOrderListItem | null>(null);
-  const [pending, setPending] = useState<PendingAction | null>(null);
-  const [reference, setReference] = useState("");
 
   const now = useNow(COUNTDOWN_TICK_MS);
+
+  return (
+    <div className="p-8 pt-24">
+      <PageHeader
+        description="고객의 취소·반품 접수를 처리하고, 시작된 환불(자동 환불 포함)을 모아 봅니다."
+        title="취소/환불 내역"
+      />
+
+      <div
+        aria-label="취소/환불 탭"
+        className="mb-4 flex gap-1 border-b border-gray-200"
+        role="tablist"
+      >
+        {REFUND_TABS.map((item) => (
+          <button
+            aria-selected={tab === item.value}
+            className={cn(
+              "duration-normal -mb-px border-b-2 px-4 py-2 text-sm transition-colors",
+              tab === item.value
+                ? "border-gray-900 font-medium text-gray-900"
+                : "border-transparent text-gray-500 hover:text-gray-900",
+            )}
+            key={item.value}
+            onClick={() => setTab(item.value)}
+            role="tab"
+            type="button"
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "requests" ? (
+        <OrderRequestPanel
+          onOpenDetail={(request) => setDetailOrderId(request.orderId)}
+          selectedOrderId={detailOrderId}
+        />
+      ) : (
+        <RefundHistoryPanel
+          onOpenDetail={setDetailOrderId}
+          selectedOrderId={detailOrderId}
+        />
+      )}
+
+      <OrderDrawer
+        initialTab="refund"
+        now={now}
+        onClose={() => setDetailOrderId(null)}
+        onStartPurchase={setPurchaseTarget}
+        orderId={detailOrderId}
+      />
+
+      <OrderPurchaseDialog
+        onClose={() => setPurchaseTarget(null)}
+        order={purchaseTarget}
+      />
+    </div>
+  );
+}
+
+interface RefundHistoryPanelProps {
+  selectedOrderId: AdminOrderId | null;
+  onOpenDetail(orderId: AdminOrderId): void;
+}
+
+/**
+ * 시작된 환불을 최근순으로 모아 본다(자동 환불 포함 · 부분 환불은 건마다 한 줄).
+ * 환불(PG) 결과와 전자발표 정정 결과가 따로 오니 둘이 어긋난 건을 여기서 찾는다.
+ */
+function RefundHistoryPanel({
+  selectedOrderId,
+  onOpenDetail,
+}: RefundHistoryPanelProps) {
+  const [chip, setChip] = useState<RefundChip>("ALL");
+  const [page, setPage] = useState(DEFAULT_PAGE);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [pending, setPending] = useState<PendingAction | null>(null);
+  const [reference, setReference] = useState("");
 
   const { data, isLoading, isFetching } = useAdminRefundListQuery({
     page,
@@ -212,12 +284,7 @@ export function RefundListPage() {
   const copy = pending ? dialogCopy[pending.action] : null;
 
   return (
-    <div className="p-8 pt-24">
-      <PageHeader
-        description="시작된 환불(자동 환불 포함)을 모아 봅니다. 환불 결과와 전자발표 정정 결과가 어긋난 건을 여기서 처리합니다."
-        title="취소/환불 내역"
-      />
-
+    <>
       <div className="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
         <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-gray-50 px-4 py-3">
           <div className="flex flex-wrap gap-1.5" role="group">
@@ -259,9 +326,9 @@ export function RefundListPage() {
             isFetching={isFetching}
             isLoading={isLoading}
             onAction={(refund, action) => setPending({ refund, action })}
-            onOpenDetail={(refund) => setDetailOrderId(refund.orderId)}
+            onOpenDetail={(refund) => onOpenDetail(refund.orderId)}
             refunds={refunds}
-            selectedOrderId={detailOrderId}
+            selectedOrderId={selectedOrderId}
           />
         </div>
 
@@ -310,19 +377,6 @@ export function RefundListPage() {
           </div>
         )}
       </OrderConfirmDialog>
-
-      <OrderDrawer
-        initialTab="refund"
-        now={now}
-        onClose={() => setDetailOrderId(null)}
-        onStartPurchase={setPurchaseTarget}
-        orderId={detailOrderId}
-      />
-
-      <OrderPurchaseDialog
-        onClose={() => setPurchaseTarget(null)}
-        order={purchaseTarget}
-      />
-    </div>
+    </>
   );
 }

@@ -70,6 +70,7 @@ const menuItems: MenuItemConfig[] = [
       { id: "orders", label: "주문 목록", path: PATH.ORDERS },
       { id: "shipments", label: "통관·물류", path: PATH.SHIPMENTS },
       { id: "refunds", label: "취소/환불 내역", path: PATH.REFUNDS },
+      { id: "logistics", label: "배송 접수", path: PATH.LOGISTICS },
     ],
   },
   //{
@@ -168,6 +169,11 @@ const menuItems: MenuItemConfig[] = [
         id: "shipping-policy",
         label: "배송비 정책",
         path: PATH.SHIPPING_POLICY,
+      },
+      {
+        id: "logistics-setting",
+        label: "배송 접수 설정",
+        path: PATH.LOGISTICS_SETTING,
       },
       { id: "user-roles", label: "관리자 권한", path: PATH.ADMIN_ROLES },
     ],

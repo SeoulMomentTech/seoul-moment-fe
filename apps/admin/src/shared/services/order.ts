@@ -1,3 +1,8 @@
+import { type AdminParcelLogistics } from "./logistics";
+import {
+  type AdminOrderRequestKind,
+  type AdminOrderRequestSummary,
+} from "./orderRequest";
 import {
   type AdminInvoiceAdjustment,
   type AdminInvoiceAdjustStatus,
@@ -42,6 +47,39 @@ export type AdminOrderTimerState =
   | "READY"
   | "ORDERED"
   | "CANCEL_REQUESTED";
+
+/** 박스 배송 상태 */
+export type AdminOrderParcelStatus =
+  | "PREPARING"
+  | "KR_PREPARING"
+  | "KR_SHIPPED"
+  | "INTERNATIONAL_TRANSIT"
+  | "CUSTOMS_CLEARANCE"
+  | "TW_WAREHOUSE_RECEIVED"
+  | "INSPECTING"
+  | "SHIPPED"
+  | "IN_TRANSIT"
+  | "OUT_FOR_DELIVERY"
+  | "READY_FOR_PICKUP"
+  | "DELIVERED"
+  | "PICKUP_EXPIRED"
+  | "POST_OFFICE_HOLD"
+  | "DELIVERY_FAILED"
+  | "DELIVERY_REFUSED"
+  | "RETURN_IN_TRANSIT"
+  | "RETURNED_TO_HUB"
+  | "RETURN_READY_FOR_PICKUP"
+  | "RETURN_COMPLETED"
+  | "SHIPMENT_DELAYED"
+  | "DELIVERY_DELAYED"
+  | "STORE_RESELECTION"
+  | "PACKAGE_OVERSIZED"
+  | "PACKAGE_LOST"
+  | "PACKAGE_DAMAGED"
+  | "DELIVERY_EXCEPTION"
+  | "LOGISTICS_CREATE_FAILED";
+
+export type AdminOrderParcelId = Branded<number, "AdminOrderParcelId">;
 
 export type AdminOrderPurchaseStatus = "NOT_ORDERED" | "ORDERED";
 
@@ -88,6 +126,8 @@ export interface AdminOrderListItem {
   deliveryStageLabel: string;
   /** `한국 발주 시작` 버튼 활성 여부. 정상 발주(24시간 경과) 기준이다 */
   canStartPurchase: boolean;
+  /** 처리를 기다리는 상품 단위 취소(CN)·반품(RF) 접수 수. 0 보다 크면 배지를 보여 준다 */
+  openRequestCount: number;
 }
 
 export interface GetAdminOrderListResponse {
@@ -161,6 +201,8 @@ export interface AdminOrderPayment {
 export interface AdminOrderPaymentAttempt extends AdminOrderPayment {
   /** PG 에 보낸 거래번호 (ECPay MerchantTradeNo · LINE Pay orderId) */
   merchantTradeNo: string | null;
+  /** PG 가 만든 거래번호 (ECPay TradeNo · LINE Pay transactionId). 결제가 끝나기 전이면 null */
+  pgTransactionId: string | null;
   /** 결제를 시작한 시각 */
   requestedAt: string | null;
   /** 실패 사유 문구. failureCode 가 SUPERSEDED 면 고객이 다시 결제를 눌러 밀려난 시도다 */
@@ -229,6 +271,43 @@ export interface AdminOrderItem {
   totalPrice: number;
   /** 출고처 입력 전 주문이면 null */
   dispatch: AdminOrderItemDispatch | null;
+  /** 취소가 확정된 수량. quantity 는 주문한 수량 그대로다 */
+  canceledQuantity: number;
+  /** 반품이 승인된 수량 */
+  returnedQuantity: number;
+  /** 자동 구매확정된 수량 */
+  confirmedQuantity: number;
+  /** 처리를 기다리는 취소·반품 접수 수량 */
+  requestedQuantity: number;
+  /** 지금 취소(CN)를 신청할 수 있는 수량 */
+  cancelableQuantity: number;
+  /** cancelableQuantity 를 모두 취소할 때의 처리 방법. 취소할 수 없으면 null */
+  cancelKind: AdminOrderRequestKind | null;
+  /** 지금 반품(RF)을 신청할 수 있는 수량 (수령한 만큼) */
+  returnableQuantity: number;
+  /** RETURN 기한 안의 반품 / PRODUCT_ISSUE 기한 뒤 상품 문제만 / 신청할 수 없으면 null */
+  returnKind: "RETURN" | "PRODUCT_ISSUE" | null;
+}
+
+/** 박스 하나. 한 상품이 여러 박스에 나뉠 수 있다 */
+export interface AdminOrderParcel {
+  parcelId: AdminOrderParcelId;
+  /** 주문 안에서의 박스 순서 (1부터) */
+  boxNo: number;
+  status: AdminOrderParcelStatus;
+  statusLabel: string;
+  /** 대만 국내운송사 */
+  carrier: string | null;
+  /** 대만 국내운송장 번호 */
+  trackingNo: string | null;
+  /** 운송사에 넘긴 시각. 출고 전이거나 시각을 모르면 null */
+  handedOverAt: string | null;
+  /** 실제 수령 시각. DELIVERED 인데 null 이면 수령일을 아직 확인하지 못한 박스다 */
+  deliveredAt: string | null;
+  /** 자동 구매확정 시각이자 기한 안 반품 마감. 수령일을 모르거나 보류·취소 중이면 null */
+  confirmsAt: string | null;
+  /** 담긴 상품과 수량 */
+  items: Array<{ orderItemId: number; quantity: number }>;
 }
 
 /** 편의점 픽업 매장 */
@@ -321,6 +400,15 @@ export interface AdminOrderCustomerDetail {
   invoice: AdminOrderInvoice | null;
   items: AdminOrderItem[];
   shipping: AdminOrderShipping;
+  /** 상품 단위 취소(CN)·반품(RF) 접수 (최신순) */
+  requests: AdminOrderRequestSummary[];
+  /** 박스를 나누지 않은 주문의 자동 구매확정 시각. 박스가 있으면 null 이고 parcels[].confirmsAt 을 본다 */
+  confirmsAt: string | null;
+  /**
+   * 박스별 배송 상태. 박스를 나누기 전이면 빈 배열이고 그때는 deliveryStage 를 보여 준다.
+   * 박스가 있으면 deliveryStage 는 가장 뒤처진 박스나 아직 담지 않은 상품을 따른다
+   */
+  parcels: AdminOrderParcel[];
 }
 
 /** 발주·매입 */
@@ -346,6 +434,28 @@ export interface AdminOrderDelivery {
   localTrackingNo: string | null;
   /** 이 주문이 실린 국제배송 묶음. 없으면 빈 배열 */
   shipments: AdminShipment[];
+  /** 박스 상태 이력 (최신순). 박스 목록은 order.parcels 에 있고 parcelId 로 잇는다 */
+  parcelEvents: AdminOrderParcelEvent[];
+  /** 박스마다 상품 금액 · ECPay 접수 기록 · 쓸 수 있는 채널. parcelId 로 order.parcels 와 잇는다 */
+  parcelLogistics: AdminParcelLogistics[];
+}
+
+/** 박스 상태 이력 한 건 */
+export interface AdminOrderParcelEvent {
+  eventId: number;
+  parcelId: AdminOrderParcelId;
+  status: AdminOrderParcelStatus;
+  statusLabel: string;
+  /** 실제로 일어난 시각. 모르면 기록한 시각 */
+  occurredAt: string;
+  /** 처리한 관리자 ID */
+  adminId: number | null;
+  /** 무엇이 어떻게 바뀌었는지와 메모 */
+  message: string | null;
+  /** ECPay 상태 코드 원본. 있으면 물류사가 알린 이력이고 message 는 중국어 원문이다 */
+  logisticsCode: string | null;
+  /** 박스 상태에 반영했는지. false 면 늦게 온 과거 알림이거나 상태표에 없는 코드라 기록만 했다 */
+  isApplied: boolean;
 }
 
 /** 취소·환불 탭 중 취소 접수 */
@@ -370,7 +480,17 @@ export type AdminOrderEventType =
   | "REFUND_FAILED"
   | "REFUND_CANCELED"
   | "INVOICE_ADJUSTED"
-  | "INVOICE_ADJUST_FAILED";
+  | "INVOICE_ADJUST_FAILED"
+  | "PARCEL_CREATED"
+  | "PARCEL_UPDATED"
+  | "PARCEL_DELETED"
+  | "PARCEL_REGISTERED"
+  | "PARCEL_REGISTRATION_CANCELED"
+  | "CVS_STORE_CHANGED"
+  | "REQUEST_CREATED"
+  | "REQUEST_APPROVED"
+  | "REQUEST_CLOSED"
+  | "PURCHASE_CONFIRMED";
 
 /** 작업 이력 */
 export interface AdminOrderEvent {
@@ -429,6 +549,43 @@ export interface PatchAdminOrderLocalDeliveryRequest {
   localCarrier?: string | null;
   /** 대만 국내운송장 번호 */
   localTrackingNo?: string | null;
+}
+
+export interface PostAdminOrderParcelRequest {
+  /** 담을 상품 (1~50개). 같은 orderItemId 를 두 번 보내면 400 */
+  items: Array<{
+    orderItemId: number;
+    /** 이 박스에 담을 수량. 다른 박스에 담은 수량까지 더해 주문 수량을 넘을 수 없다 */
+    quantity: number;
+  }>;
+}
+
+export interface PostAdminOrderParcelResponse {
+  parcelId: AdminOrderParcelId;
+}
+
+export interface PostAdminOrderParcelStatusRequest {
+  /** 상태를 바꿀 박스 ID (1~100개). 하나라도 바꿀 수 없으면 전부 바뀌지 않는다 */
+  parcelIds: AdminOrderParcelId[];
+  /** SHIPPED(배송 시작)가 운송사 인계다. 앞·뒤 어느 쪽으로든 바꿀 수 있다 */
+  status: AdminOrderParcelStatus;
+  /**
+   * DELIVERED 일 때 실제 수령 시각 (ISO 8601, 시간대 Z 또는 +08:00 필수). 모르면 생략한다 —
+   * 자동 구매확정도 하지 않는다. 미래 시각·다른 상태와 함께 보내면 400
+   */
+  deliveredAt?: string;
+  /** 박스 이력에 남길 메모 */
+  note?: string;
+}
+
+/** 보낸 필드만 고친다. 박스 상태는 바뀌지 않는다 */
+export interface PatchAdminOrderParcelRequest {
+  /** 대만 국내운송사. 빈 문자열·null 이면 지운다 */
+  carrier?: string | null;
+  /** 대만 국내운송장 번호. 빈 문자열·null 이면 지운다 */
+  trackingNo?: string | null;
+  /** 자동 구매확정 보류. true 면 7일이 지나도 확정하지 않는다 */
+  isConfirmationHeld?: boolean;
 }
 
 /**
@@ -494,3 +651,42 @@ export const updateAdminOrderLocalDelivery = (
   orderId: AdminOrderId,
   payload: PatchAdminOrderLocalDeliveryRequest,
 ) => fetcher.patch(`/admin/order/${orderId}/local-delivery`, payload);
+
+/**
+ * @description 박스 만들기. 주문상품을 박스에 나눠 담는다. 박스를 만들면 주문 배송 단계는
+ * 가장 뒤처진 박스로 계산된다
+ * Swagger: AdminParcelController_postAdminOrderParcel
+ */
+export const createAdminOrderParcel = (
+  orderId: AdminOrderId,
+  payload: PostAdminOrderParcelRequest,
+) =>
+  fetcher.post<ApiResponse<PostAdminOrderParcelResponse>>(
+    `/admin/order/${orderId}/parcel`,
+    payload,
+  );
+
+/**
+ * @description 박스 상태 변경 · 운송사 인계 (여러 박스 한 번에). SHIPPED 로 바꾸는 것이
+ * 운송사 인계다. 주문의 배송 단계는 가장 뒤처진 박스로 다시 계산된다
+ * Swagger: AdminParcelController_postAdminOrderParcelStatus
+ */
+export const updateAdminOrderParcelStatus = (
+  payload: PostAdminOrderParcelStatusRequest,
+) => fetcher.post("/admin/order/parcel/status", payload);
+
+/**
+ * @description 박스 운송사 · 운송장 · 구매확정 보류 수정. 박스 상태는 바뀌지 않는다
+ * Swagger: AdminParcelController_patchAdminOrderParcel
+ */
+export const updateAdminOrderParcel = (
+  parcelId: AdminOrderParcelId,
+  payload: PatchAdminOrderParcelRequest,
+) => fetcher.patch(`/admin/order/parcel/${parcelId}`, payload);
+
+/**
+ * @description 박스 삭제. 이미 운송사에 넘긴 박스는 지울 수 없다
+ * Swagger: AdminParcelController_deleteAdminOrderParcel
+ */
+export const deleteAdminOrderParcel = (parcelId: AdminOrderParcelId) =>
+  fetcher.delete(`/admin/order/parcel/${parcelId}`);

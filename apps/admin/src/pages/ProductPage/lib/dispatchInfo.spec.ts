@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  type DispatchFormValues,
   EMPTY_DISPATCH_VALUES,
   formatDispatchDays,
   formatPackageSize,
@@ -18,7 +19,8 @@ const filled = {
   packageLengthCm: "30",
   packageWidthCm: "25",
   packageHeightCm: "10",
-} as const;
+  blockedChannels: [],
+} satisfies DispatchFormValues;
 
 describe("parseNumberInput", () => {
   it("숫자와 빈 값만 받고 쉼표·공백은 뺀다", () => {
@@ -51,7 +53,18 @@ describe("toDispatchPayload", () => {
       packageLengthCm: null,
       packageWidthCm: null,
       packageHeightCm: null,
+      blockedChannels: [],
     });
+  });
+
+  it("막은 배송 방식을 그대로 보내고, 서버의 null 은 빈 목록으로 읽는다", () => {
+    expect(
+      toDispatchPayload({ ...filled, blockedChannels: ["UNIMARTC2C"] })
+        .blockedChannels,
+    ).toEqual(["UNIMARTC2C"]);
+    expect(
+      toDispatchFormValues({ blockedChannels: null }).blockedChannels,
+    ).toEqual([]);
   });
 
   it("최소일 0 은 그대로 보낸다", () => {
