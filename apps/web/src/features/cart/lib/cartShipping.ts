@@ -1,6 +1,12 @@
 import type { ShippingUnavailableReason } from "@shared/services/shipping";
 import type { GetUserCartRes } from "@shared/services/userCart";
 
+import {
+  toProductNameMap,
+  toShippingReasonMessage,
+  type ShippingReasonMessage,
+} from "@entities/shipping";
+
 /**
  * 장바구니 요약에 그릴 배송비 상태.
  * 무게·박스 수로 정해져 화면에서 추정할 수 없다. 서버 응답이 없으면 없는 이유를 구분해 보여준다.
@@ -9,7 +15,12 @@ export type CartShipping =
   | { status: "empty" }
   | { status: "calculating" }
   | { status: "error" }
-  | { status: "unavailable"; reason: ShippingUnavailableReason }
+  | {
+      status: "unavailable";
+      reason: ShippingUnavailableReason;
+      /** 보여줄 문구. 상품 탓이면 막은 상품 이름이 들어 있다 */
+      message: ShippingReasonMessage;
+    }
   | { status: "ready"; koreaFee: number; domesticFee: number };
 
 interface CartShippingParams {
@@ -30,6 +41,11 @@ export const getCartShipping = ({
     return {
       status: "unavailable",
       reason: preview.shippingUnavailableReason,
+      message: toShippingReasonMessage(
+        preview.shippingUnavailableReason,
+        preview.shippingUnavailableProductItemIds,
+        toProductNameMap(preview.brandGroups),
+      ),
     };
   }
 

@@ -19,7 +19,7 @@ import {
   type CreateUserOrderVariables,
   type OrderSource,
 } from "@entities/order";
-import { SHIPPING_UNAVAILABLE_REASON_KEY } from "@entities/shipping";
+import { toProductNameMap, toShippingReasonMessage } from "@entities/shipping";
 
 import { clearOrderDraft } from "./orderDraft";
 import {
@@ -168,16 +168,23 @@ export const useOrderSubmit = ({
 
       // 배송 불가 409 의 서버 문구는 영문 고정이라 번역한 이유로 바꿔 보여준다
       const shippingReason = info.data?.shippingUnavailableReason;
+      const reasonMessage =
+        shippingReason &&
+        toShippingReasonMessage(
+          shippingReason,
+          info.data?.productItemIds,
+          toProductNameMap(preview?.brandGroups ?? []),
+        );
       toast.error(
-        shippingReason
-          ? t(SHIPPING_UNAVAILABLE_REASON_KEY[shippingReason])
+        reasonMessage
+          ? t(reasonMessage.key, reasonMessage.values)
           : fallbackMessage(info),
       );
       if (info.status === 409) onPreviewStale();
     },
     // fallbackMessage 는 t 에만 의존한다
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [invoice, onStoreExpired, onPreviewStale, t],
+    [invoice, onStoreExpired, onPreviewStale, preview, t],
   );
 
   const handleStartError = useCallback(

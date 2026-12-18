@@ -80,6 +80,8 @@ export interface UserOrderShippingOptionQuote {
   /** 이 방법을 고를 수 있는지 */
   isAvailable: boolean;
   unavailableReason: ShippingUnavailableReason | null;
+  /** 이 방법을 막은 상품 (productItemId). 없으면 빈 배열 */
+  blockedProductItemIds: number[];
   /** 박스 수. 고를 수 없으면 0 */
   boxCount: number;
   /** 대만 국내 배송비 NT$ (박스 합계). 고를 수 없으면 0 */

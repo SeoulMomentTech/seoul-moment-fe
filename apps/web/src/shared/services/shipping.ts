@@ -21,14 +21,16 @@ export interface GetShippingPolicyRes {
 /**
  * 고른 방법으로 보낼 수 없는 이유.
  * MISSING_PRODUCT_INFO 상품 정보 미입력 / OVER_SIZE · OVER_WEIGHT · OVER_AMOUNT 상품 1개가
- * 크기·무게·박스당 금액 초과 / UNSUPPORTED_STORE 보내지 않는 편의점
+ * 크기·무게·박스당 금액 초과 / UNSUPPORTED_STORE 보내지 않는 편의점 /
+ * PRODUCT_RESTRICTED 이 방법으로 보낼 수 없는 상품이 있음 (어느 상품인지는 상품 id 목록으로 온다)
  */
 export type ShippingUnavailableReason =
   | "MISSING_PRODUCT_INFO"
   | "OVER_SIZE"
   | "OVER_WEIGHT"
   | "OVER_AMOUNT"
-  | "UNSUPPORTED_STORE";
+  | "UNSUPPORTED_STORE"
+  | "PRODUCT_RESTRICTED";
 
 /** 배송비 내역. 장바구니 조회와 주문서 미리보기가 같은 필드를 내려준다 */
 export interface ShippingFeeBreakdown {
@@ -38,6 +40,8 @@ export interface ShippingFeeBreakdown {
   domesticShippingFee: number;
   /** 보낼 수 있으면 null. 값이 있으면 배송비가 확정되지 않아 주문할 수 없다 */
   shippingUnavailableReason: ShippingUnavailableReason | null;
+  /** 위 이유를 만든 상품 (productItemId). 따로 주문하거나 빼라고 안내할 때 쓴다. 상품 탓이 아니면 빈 배열 */
+  shippingUnavailableProductItemIds: number[];
 }
 
 /** 배송 구분·예상 출고일. 상품 상세·장바구니·주문이 공유한다 */

@@ -6,7 +6,7 @@ import { cn } from "@shared/lib/style";
 import { toNTCurrency } from "@shared/lib/utils";
 import type { UserOrderShippingOptionQuote } from "@shared/services/userOrder";
 
-import { SHIPPING_UNAVAILABLE_REASON_KEY } from "@entities/shipping";
+import { toShippingReasonMessage } from "@entities/shipping";
 
 import { getCvsChainLabel } from "../model/cvsChain";
 import { getCommonUnavailableReason } from "../model/shippingOptions";
@@ -17,6 +17,8 @@ interface OrderShippingOptionListProps {
   isHomeEstimated: boolean;
   /** 금액을 다시 묻는 중. 지금 보이는 값은 직전 입력 기준이다 */
   isRecalculating: boolean;
+  /** 상품 아이템 id → 상품명. 어느 상품 때문에 막혔는지 알릴 때 쓴다 */
+  productNames: ReadonlyMap<number, string>;
 }
 
 /**
@@ -27,12 +29,25 @@ export function OrderShippingOptionList({
   options,
   isHomeEstimated,
   isRecalculating,
+  productNames,
 }: OrderShippingOptionListProps) {
   const t = useTranslations();
 
   if (!options.length) return null;
 
   const commonReason = getCommonUnavailableReason(options);
+  const reasonText = (
+    reason: NonNullable<UserOrderShippingOptionQuote["unavailableReason"]>,
+    blockedProductItemIds: ReadonlyArray<number>,
+  ) => {
+    const message = toShippingReasonMessage(
+      reason,
+      blockedProductItemIds,
+      productNames,
+    );
+
+    return t(message.key, message.values);
+  };
 
   const toFeeText = ({
     shippingType,
@@ -84,7 +99,10 @@ export function OrderShippingOptionList({
             </div>
             {option.unavailableReason && !commonReason && (
               <p className="text-body-5 text-neutral mt-0.5 whitespace-pre-line">
-                {t(SHIPPING_UNAVAILABLE_REASON_KEY[option.unavailableReason])}
+                {reasonText(
+                  option.unavailableReason,
+                  option.blockedProductItemIds,
+                )}
               </p>
             )}
           </li>
@@ -93,7 +111,10 @@ export function OrderShippingOptionList({
 
       {commonReason && (
         <p className="text-body-5 text-neutral mt-1 whitespace-pre-line">
-          {t(SHIPPING_UNAVAILABLE_REASON_KEY[commonReason])}
+          {reasonText(
+            commonReason,
+            options.flatMap((option) => option.blockedProductItemIds),
+          )}
         </p>
       )}
     </div>

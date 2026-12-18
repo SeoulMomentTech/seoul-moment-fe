@@ -21,6 +21,7 @@ const option = (
   cvsChain,
   isAvailable: !unavailableReason,
   unavailableReason,
+  blockedProductItemIds: [],
   boxCount: unavailableReason ? 0 : cvsChain === "FAMI" ? 3 : 2,
   fee: unavailableReason ? 0 : 140,
 });

@@ -10,11 +10,13 @@ import {
 
 const preview = (overrides: Partial<GetUserCartRes> = {}) =>
   ({
+    brandGroups: [],
     totalProductAmount: 3460,
     estimatedShippingFee: 1150,
     koreaShippingFee: 990,
     domesticShippingFee: 160,
     shippingUnavailableReason: null,
+    shippingUnavailableProductItemIds: [],
     estimatedTotalAmount: 4610,
     ...overrides,
   }) as GetUserCartRes;
@@ -71,7 +73,11 @@ describe("getCartShipping", () => {
         }),
       }),
     ).toEqual({
-      shipping: { status: "unavailable", reason: "MISSING_PRODUCT_INFO" },
+      shipping: {
+        status: "unavailable",
+        reason: "MISSING_PRODUCT_INFO",
+        message: { key: "shipping_reason_missing_info" },
+      },
       total: null,
     });
   });
@@ -83,13 +89,18 @@ describe("isCartOrderBlocked", () => {
       isCartOrderBlocked({
         status: "unavailable",
         reason: "MISSING_PRODUCT_INFO",
+        message: { key: "shipping_reason_missing_info" },
       }),
     ).toBe(true);
   });
 
   it("받는 방법을 바꾸면 풀릴 수 있는 사유나 일시적인 실패는 막지 않는다", () => {
     expect(
-      isCartOrderBlocked({ status: "unavailable", reason: "OVER_SIZE" }),
+      isCartOrderBlocked({
+        status: "unavailable",
+        reason: "OVER_SIZE",
+        message: { key: "shipping_reason_over_size" },
+      }),
     ).toBe(false);
     expect(isCartOrderBlocked({ status: "error" })).toBe(false);
     expect(isCartOrderBlocked({ status: "calculating" })).toBe(false);

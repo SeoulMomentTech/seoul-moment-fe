@@ -9,6 +9,7 @@ const boxOption = {
   cvsChain: null,
   isAvailable: true,
   unavailableReason: null,
+  blockedProductItemIds: [],
   boxCount: 2,
   fee: 140,
 };
@@ -22,6 +23,7 @@ const preview = (
   koreaShippingFee: 990,
   domesticShippingFee: 140,
   shippingUnavailableReason: null,
+  shippingUnavailableProductItemIds: [],
   shippingOptions: [boxOption],
   isRemoteIsland: false,
   isShippingEstimated: false,
@@ -75,7 +77,7 @@ describe("toOrderAmounts", () => {
       koreaShippingFee: 0,
       shippingFee: null,
       totalAmount: null,
-      unavailableReason: "MISSING_PRODUCT_INFO",
+      unavailableMessage: { key: "shipping_reason_missing_info" },
     });
   });
 
