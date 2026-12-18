@@ -12,13 +12,6 @@ Every rule below comes from a real bug or a broken build. Add a line when a new 
   `getTranslations` that is missing there fails prerender with `MISSING_MESSAGE`.
   Flag only when the diff introduces a key that is obviously new (and the PR touches no
   `messages/*.json`). Do not guess about keys that may already exist.
-- **Fetch failure inside `"use cache"`.** With `cacheComponents: true`, a
-  `fetchX(...).catch(() => notFound())` inside a cached scope no longer protects the build:
-  one API timeout during prerender aborts the export.
-- **`Sentry.captureException` reachable during prerender** without the `isPrerendering()` guard
-  (it calls `crypto.randomUUID()`, which cacheComponents blocks).
-- **Client URL hooks outside a Suspense boundary** in layouts: `usePathname`, `useParams`,
-  `useSearchParams`, and `useTranslations` (uses `useParams` internally).
 
 ### Auth
 - **LINE login: reading `sns:linePending` and clearing it in the same step.** StrictMode and the

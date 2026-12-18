@@ -105,6 +105,9 @@ App-scoped shortcuts (`dev:web`, `dev:admin`, `build:ui`, `test:web-e2e`, etc.) 
 
 ## Detailed References
 
+What **breaks** here (build breakers, auth pitfalls, review rules) lives in
+[`REVIEW.md`](../REVIEW.md) at the repo root — read it before reviewing or touching auth/i18n.
+
 For deeper conventions with code examples, see `.claude/references/`:
 
 - **[general.md](references/general.md)** — TypeScript rules, ESLint conventions, import ordering, restricted imports, FSD layer rules, React rules, Toss frontend principles

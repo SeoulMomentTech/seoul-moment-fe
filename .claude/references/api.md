@@ -18,16 +18,28 @@ export interface PublicLanguageCode {
   languageCode: LanguageType; // "ko" | "en" | "zh-TW"
 }
 
+export const API_PREFIX_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL ?? "https://api.seoulmoment.com.tw";
+
 export const api = ky.create({
-  prefixUrl: "https://api.seoulmoment.com.tw",
+  prefixUrl: API_PREFIX_URL,
   headers: { "Content-Type": "application/json" },
   timeout: 10000,
   hooks: {
     beforeRequest: [beforeRequestHandler],  // languageCode param → Accept-Language header
+    afterResponse: [afterResponseHandler],  // 401 → refresh token → retry once
     beforeError: [beforeErrorHandler],       // 500+ errors → Sentry
   },
 });
 ```
+
+### Token Refresh (Web)
+
+1. On **401**: `GET user/auth/one-time-token` with `Bearer <refreshToken>` (from `useUserAuthStore`)
+2. The refresh call uses a separate `refreshApi` instance with no auth hooks — calling the main
+   `api` would re-enter the 401 hook and loop
+3. Concurrent 401s share one in-flight `refreshPromise`
+4. Success: `updateAccessToken()` and the original request is retried **once**; refresh failure → `logout()`
 
 ### Service File Pattern
 
@@ -208,7 +220,7 @@ const { mutate } = useAppMutation({
 | HTTP Client      | `ky` (fetch wrapper)            | `axios`                            |
 | Base Instance    | `api` (ky.create)               | `fetcher` object (wraps axios)     |
 | Response Type    | `CommonRes<T>`                  | `ApiResponse<T>`                   |
-| Auth             | None (public API)               | Bearer token + refresh interceptor |
+| Auth             | Bearer token + 401 refresh hook | Bearer token + refresh interceptor |
 | Error Reporting  | Sentry (beforeError hook)       | Toast via query meta               |
 | i18n             | `languageCode` param → header   | N/A (admin is not localized)       |
 | ID Type Safety   | Plain `number`                  | `Branded<number, Tag>`             |
