@@ -1,3 +1,4 @@
+import type { AdminLogisticsChannel } from "@shared/services/logistics";
 import type {
   AdminProductItemShipFrom,
   AdminProductItemShippingSpec,
@@ -12,10 +13,12 @@ export interface DispatchFormValues {
   packageLengthCm: string;
   packageWidthCm: string;
   packageHeightCm: string;
+  /** 이 상품을 보낼 수 없는 배송 방식. 비어 있으면 모든 방식으로 보낼 수 있다 */
+  blockedChannels: AdminLogisticsChannel[];
 }
 
 export type DispatchFormErrors = Partial<
-  Record<keyof DispatchFormValues, string>
+  Record<Exclude<keyof DispatchFormValues, "blockedChannels">, string>
 >;
 
 export const EMPTY_DISPATCH_VALUES: DispatchFormValues = {
@@ -26,6 +29,7 @@ export const EMPTY_DISPATCH_VALUES: DispatchFormValues = {
   packageLengthCm: "",
   packageWidthCm: "",
   packageHeightCm: "",
+  blockedChannels: [],
 };
 
 export const SHIP_FROM_LABEL: Record<AdminProductItemShipFrom, string> = {
@@ -33,6 +37,12 @@ export const SHIP_FROM_LABEL: Record<AdminProductItemShipFrom, string> = {
   TAIWAN_WAREHOUSE: "대만 창고",
   TAIWAN_PARTNER: "대만 파트너",
 };
+
+/** 숫자를 입력하는 칸 */
+export type DispatchNumberField = Exclude<
+  keyof DispatchFormValues,
+  "shipFrom" | "blockedChannels"
+>;
 
 export const PACKAGE_SIZE_KEYS = [
   "packageLengthCm",
@@ -45,10 +55,7 @@ export const PACKAGE_SIZE_KEYS = [
  * 글자만 골라 지우면 붙여넣은 "0.85" 가 "085" 로 바뀌므로 통째로 받지 않는다.
  * 소수점은 올림해서 저장하는 포장 크기에만 허용한다
  */
-export const parseNumberInput = (
-  field: Exclude<keyof DispatchFormValues, "shipFrom">,
-  value: string,
-) => {
+export const parseNumberInput = (field: DispatchNumberField, value: string) => {
   const next = value.replace(/[,\s]/g, "");
   const isSize = PACKAGE_SIZE_KEYS.some((key) => key === field);
   return (isSize ? /^(\d+\.?\d*)?$/ : /^\d*$/).test(next) ? next : null;
@@ -67,6 +74,7 @@ export const toDispatchFormValues = (
   packageLengthCm: toInput(spec.packageLengthCm),
   packageWidthCm: toInput(spec.packageWidthCm),
   packageHeightCm: toInput(spec.packageHeightCm),
+  blockedChannels: spec.blockedChannels ?? [],
 });
 
 /** Number("") 는 0 이라 빈 칸을 먼저 거른다. 최소일은 0 도 유효해 조용히 저장된다 */
@@ -90,6 +98,8 @@ export const toDispatchPayload = (
   packageLengthCm: toPackageSize(values.packageLengthCm),
   packageWidthCm: toPackageSize(values.packageWidthCm),
   packageHeightCm: toPackageSize(values.packageHeightCm),
+  // [] 를 보내면 막아 둔 방식을 모두 푼다
+  blockedChannels: values.blockedChannels,
 });
 
 const isBlank = (value: string) => value.trim() === "";
@@ -153,7 +163,7 @@ export const validateDispatchInfo = (
 
 /** 화면 순서대로 첫 오류 문구를 찾는다 */
 export const getFirstDispatchError = (errors: DispatchFormErrors) =>
-  (Object.keys(EMPTY_DISPATCH_VALUES) as (keyof DispatchFormValues)[])
+  (Object.keys(EMPTY_DISPATCH_VALUES) as (keyof DispatchFormErrors)[])
     .map((key) => errors[key])
     .find(Boolean);
 

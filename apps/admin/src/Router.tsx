@@ -35,6 +35,8 @@ import { BrandPromotionPage } from "@pages/BrandPromotionPage";
 import { HomeBannersPage } from "@pages/HomeBannerPage";
 import HomePage from "@pages/HomePage";
 import LoginPage from "@pages/LoginPage";
+import { LogisticsPage } from "@pages/LogisticsPage";
+import { LogisticsSettingPage } from "@pages/LogisticsSettingPage";
 import NewsPage from "@pages/NewsPage";
 import { OrderListPage } from "@pages/OrderPage";
 import { ProductBannerPage } from "@pages/ProductBannerPage";
@@ -119,8 +121,16 @@ const privateRoutes: RouteObject[] = [
         element: <RefundListPage />,
       },
       {
+        path: PATH.LOGISTICS,
+        element: <LogisticsPage />,
+      },
+      {
         path: PATH.SHIPPING_POLICY,
         element: <ShippingPolicyPage />,
+      },
+      {
+        path: PATH.LOGISTICS_SETTING,
+        element: <LogisticsSettingPage />,
       },
       {
         path: PATH.PRODUCTS,
