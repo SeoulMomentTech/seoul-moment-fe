@@ -25,6 +25,9 @@ pnpm test:web-e2e:ui      # With UI
 
 # i18n
 pnpm i18n:sync            # Sync translations from Google Sheets
+
+# Product option types
+pnpm option:sync          # scripts/syncProductOptionTypes.js
 ```
 
 ## Architecture — FSD (Feature-Sliced Design)
@@ -38,8 +41,8 @@ app/ → views/ → widgets/ → features/ → entities/ → shared/
 - **app/** — Next.js App Router routes (`[locale]/` prefix for i18n), providers, global config
 - **views/** — Page-level compositions (one per route)
 - **widgets/** — Reusable blocks (Header, Footer)
-- **features/** — User interaction modules (About, FindPassword, Home, Inquiry, Login, Mypage, News, Product, Promotion, Search, Signup)
-- **entities/** — Domain models (Article, Brand, Lookbook, Magazine, News, Partner, Product). Note: `magazine` and `megazine` dirs coexist — `megazine` is a legacy/typo slice, prefer `magazine`.
+- **features/** — User interaction modules (About, Cart, FindPassword, Home, Inquiry, Login, Mypage, News, Order, Payment, Product, Promotion, Search, Signup)
+- **entities/** — Domain models (Article, Brand, Cart, Invoice, Logistics, Lookbook, Magazine, News, Order, Partner, Payment, Product, Shipping, User). Note: `magazine` and `megazine` dirs coexist — `megazine` is a legacy/typo slice, prefer `magazine`.
 - **shared/** — Services, hooks, constants, UI re-exports
 
 ### Path Aliases
@@ -57,7 +60,8 @@ app/ → views/ → widgets/ → features/ → entities/ → shared/
 
 **Location**: `src/shared/services/`
 
-- HTTP client: `ky` with base URL `https://api.seoulmoment.com.tw`, 10s timeout
+- HTTP client: `ky` with base URL `NEXT_PUBLIC_API_BASE_URL` (fallback `https://api.seoulmoment.com.tw`), 10s timeout
+- Auth: 401 → refresh via `user/auth/one-time-token` and retry once (see `.claude/references/api.md`)
 - Response type: `CommonRes<T>` (`{ result: boolean; data: T }`)
 - i18n: pass `languageCode` as query param — `beforeRequest` hook converts it to `Accept-Language` header automatically
 - Errors: 500+ auto-reported to Sentry via `beforeError` hook
@@ -82,7 +86,7 @@ available, falling back to `err.message` otherwise.
 ## i18n — next-intl v4
 
 - Proxy-based locale detection (`src/proxy.ts` — Next 16 renamed the Middleware convention to Proxy; uses next-intl `createMiddleware`)
-- Messages in `messages/{locale}.json`
+- Messages in `src/i18n/messages/{locale}.json` — `next build` does not run `i18n:sync`, so a new key must be committed here or prerender fails with `MISSING_MESSAGE`
 - Translations sync from Google Sheets via `scripts/syncLocaleFromSheet.js`
 - Request interfaces extend `PublicLanguageCode` when locale-aware
 

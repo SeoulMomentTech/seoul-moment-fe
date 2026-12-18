@@ -30,7 +30,7 @@ Traditional page-based SPA structure (not FSD).
 
 ```
 src/
-  pages/          # 16 page modules (User, Product, Article, News, Brand, Promotion, etc.)
+  pages/          # 23 page modules (Product*, Order, Refund, Shipment, Logistics*, ShippingPolicy, Member, User, Article, News, Brand, Promotion, etc.)
   shared/
     services/     # API layer (Axios)
     hooks/        # useAppQuery, useAppMutation, useAuth
@@ -52,7 +52,12 @@ src/
 
 - **React Router v7** with `PublicRoute` (Login, SignUp) and `PrivateRoute` guards
 - Auth state: `useAuthStore` (Zustand with localStorage persistence)
-- On 401: automatic token refresh via interceptor; on 403: forced logout
+- On 401: automatic token refresh via interceptor; on 403: forced logout — **unless** the request
+  sets `skipForbiddenLogout: true`. super_admin-only APIs (`orderRequest`, `refund`, parts of
+  `user`) use it because their 403 means "insufficient role", not "not an admin"; the caller
+  handles the error.
+- **Expired access token can come back as `500` + `TokenExpiredError`, not 401.** The refresh
+  never runs and lists just render empty — check the response body before blaming the page.
 
 ## API Layer — Axios
 
