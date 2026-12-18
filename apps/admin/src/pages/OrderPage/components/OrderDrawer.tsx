@@ -72,7 +72,7 @@ export function OrderDrawer({
       onOpenChange={(open) => !open && onClose()}
       open={orderId !== null}
     >
-      <DrawerContent className="w-full overflow-y-auto overflow-x-hidden rounded-none bg-white data-[vaul-drawer-direction=right]:sm:max-w-xl">
+      <DrawerContent className="w-full overflow-y-auto overflow-x-hidden rounded-none bg-white data-[vaul-drawer-direction=right]:sm:max-w-3xl">
         {isLoading || !detail ? (
           <DrawerSkeleton />
         ) : (

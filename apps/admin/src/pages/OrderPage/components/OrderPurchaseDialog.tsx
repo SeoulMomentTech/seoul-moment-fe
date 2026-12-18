@@ -24,9 +24,13 @@ import { EARLY_REASON_MAX, SUPPLIER_ORDER_NO_MAX } from "../constants";
 import { useAdminOrderPurchaseMutation } from "../hooks";
 import { isEarlyPurchase } from "../lib/purchase";
 
-const getPurchaseErrorMessage = (error: unknown) => {
+const getPurchaseErrorMessage = (error: unknown, order: AdminOrderListItem) => {
   if (axios.isAxiosError(error)) {
     if (error.response?.status === 409) {
+      // 한국 출고 상품의 취소 접수가 남아 있으면 서버가 발주를 막는다
+      if (order.openRequestCount > 0) {
+        return "처리하지 않은 취소·반품 접수가 있어 발주할 수 없습니다. 취소/환불 내역에서 접수를 승인하거나 종료해주세요.";
+      }
       return "이미 발주됐거나 취소가 접수된 주문입니다. 최신 상태로 다시 불러왔습니다.";
     }
     if (error.response?.status === 400) {
@@ -94,7 +98,7 @@ function PurchaseForm({
           onClose();
         },
         onError: (error) => {
-          toast.error(getPurchaseErrorMessage(error));
+          toast.error(getPurchaseErrorMessage(error, order));
           onClose();
         },
       },
