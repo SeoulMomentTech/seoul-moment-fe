@@ -1,5 +1,7 @@
 import type { PostUserOrderPreviewRes } from "@shared/services/userOrder";
 
+import { toProductNameMap, toShippingReasonMessage } from "@entities/shipping";
+
 /**
  * 미리보기 응답을 주문서 금액 줄로 바꾼다. 배송비는 서버만 계산한다 — 여기서는 확정되지 않은
  * 값을 가려낼 뿐이다.
@@ -14,7 +16,13 @@ export const toOrderAmounts = (preview: PostUserOrderPreviewRes) => {
     discount: preview.internationalDiscount,
     /** 박스 단위 새 요금인지. 꺼져 있으면 비교 목록이 빈 배열로 온다 */
     isBoxFee: preview.shippingOptions.length > 0,
-    unavailableReason: preview.shippingUnavailableReason,
+    unavailableMessage: preview.shippingUnavailableReason
+      ? toShippingReasonMessage(
+          preview.shippingUnavailableReason,
+          preview.shippingUnavailableProductItemIds,
+          toProductNameMap(preview.brandGroups),
+        )
+      : null,
   };
 
   if (preview.shippingUnavailableReason) {

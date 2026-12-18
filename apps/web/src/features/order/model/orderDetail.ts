@@ -1,7 +1,9 @@
 import type { CvsChain, CvsStore } from "@shared/services/logistics";
 import type {
+  UserOrderDetailItem,
   UserOrderItem,
   UserOrderPreviewBrandGroup,
+  UserOrderPreviewItem,
   UserOrderStatus,
 } from "@shared/services/userOrder";
 
@@ -32,14 +34,33 @@ export const canRepay = (status: UserOrderStatus): boolean =>
   status === "PENDING";
 
 /**
+ * 라인 목록 한 줄. 주문서 라인에 주문 뒤 줄어든 수량이 더 붙는다. 주문 수량(quantity)은 그대로
+ * 두고 취소·반품·접수 중 수량을 따로 보여준다 — 빼서 "주문 수량"으로 보이지 않는다.
+ */
+export type OrderLineItem = UserOrderPreviewItem &
+  Partial<
+    Pick<
+      UserOrderDetailItem,
+      "canceledQuantity" | "returnedQuantity" | "requestedQuantity"
+    >
+  >;
+
+export interface OrderLineGroup
+  extends Omit<UserOrderPreviewBrandGroup, "items"> {
+  items: OrderLineItem[];
+}
+
+/**
  * 주문 라인을 주문서의 라인 목록(`OrderItemList`)이 받는 브랜드 묶음으로 옮긴다. 주문 시점
  * 스냅샷이라 재고·품절 같은 장바구니 필드는 의미가 없어 기본값으로 둔다. 브랜드는 처음 나온
  * 순서를 지킨다.
  */
 export const toOrderItemGroups = (
-  items: ReadonlyArray<UserOrderItem>,
-): UserOrderPreviewBrandGroup[] => {
-  const groups = new Map<number, UserOrderPreviewBrandGroup>();
+  items: ReadonlyArray<
+    UserOrderItem & Partial<Pick<UserOrderDetailItem, "requestedQuantity">>
+  >,
+): OrderLineGroup[] => {
+  const groups = new Map<number, OrderLineGroup>();
 
   for (const item of items) {
     const group = groups.get(item.brandId) ?? {
@@ -66,6 +87,10 @@ export const toOrderItemGroups = (
       isSoldOut: false,
       isAvailable: true,
       dispatch: item.dispatch,
+      // 필드를 하나씩 옮기므로 새 수량도 여기서 꼭 넘긴다
+      canceledQuantity: item.canceledQuantity,
+      returnedQuantity: item.returnedQuantity,
+      requestedQuantity: item.requestedQuantity,
     });
     group.productAmount += item.totalPrice;
     groups.set(item.brandId, group);

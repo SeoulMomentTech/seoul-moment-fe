@@ -4,9 +4,8 @@ import { useTranslations } from "next-intl";
 
 import { cn } from "@shared/lib/style";
 import { toNTCurrency } from "@shared/lib/utils";
-import type { ShippingUnavailableReason } from "@shared/services/shipping";
 
-import { SHIPPING_UNAVAILABLE_REASON_KEY } from "@entities/shipping";
+import type { ShippingReasonMessage } from "@entities/shipping";
 
 export interface OrderAmountValues {
   productAmount: number;
@@ -17,7 +16,7 @@ export interface OrderAmountValues {
   /** 새 요금의 박스 수. 정해지지 않았으면 `null` */
   boxCount?: number | null;
   /** 보낼 수 없는 이유. 있으면 배송비 자리에 이유를 적는다 */
-  unavailableReason?: ShippingUnavailableReason | null;
+  unavailableMessage?: ShippingReasonMessage | null;
   /** 확정 (대만 국내) 배송비. 배송지가 정해지기 전에는 `null` — 0(무료)과 구분해야 한다 */
   shippingFee: number | null;
   /** 배송비가 정해진 근거 표기 (예: `臺北市 信義區 · 본섬`). 미확정이면 `null` */
@@ -44,7 +43,7 @@ export function OrderAmountRows({
   isBoxFee = false,
   koreaShippingFee = 0,
   boxCount = null,
-  unavailableReason = null,
+  unavailableMessage = null,
   shippingFee,
   regionLabel,
   discount = 0,
@@ -60,7 +59,7 @@ export function OrderAmountRows({
       : t("domestic_shipping_fee");
 
   const getShippingText = () => {
-    if (unavailableReason) return "-";
+    if (unavailableMessage) return "-";
     if (shippingFee == null) return t("shipping_fee_pending");
 
     return shippingFee > 0 ? toNTCurrency(shippingFee) : t("free_shipping");
@@ -103,14 +102,14 @@ export function OrderAmountRows({
       </div>
 
       {/* 크기 클래스는 cn 밖에 둔다 — 안에서는 색 클래스와 충돌로 보고 지워진다 */}
-      {unavailableReason && (
+      {unavailableMessage && (
         <p
           className={`text-body-5 ${cn(
             "text-danger whitespace-pre-line py-0.5 transition-opacity",
             isRecalculating && "opacity-40",
           )}`}
         >
-          {t(SHIPPING_UNAVAILABLE_REASON_KEY[unavailableReason])}
+          {t(unavailableMessage.key, unavailableMessage.values)}
         </p>
       )}
 

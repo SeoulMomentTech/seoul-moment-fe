@@ -14,6 +14,7 @@ import FixedBox from "@shared/ui/fixed-box";
 import { Link } from "@/i18n/navigation";
 
 import { useOrderSource } from "@entities/order";
+import { toProductNameMap } from "@entities/shipping";
 import { useGetUserInfoQuery, useGetUserProfileQuery } from "@entities/user";
 import {
   getCvsChainLabel,
@@ -128,6 +129,10 @@ export function OrderPage() {
   });
 
   const shippingOptions = preview?.shippingOptions ?? [];
+  const productNames = useMemo(
+    () => toProductNameMap(preview?.brandGroups ?? []),
+    [preview?.brandGroups],
+  );
   const isShippingFixed = preview != null && !preview.isShippingEstimated;
 
   const canSubmit =
@@ -218,6 +223,7 @@ export function OrderPage() {
                     onDistrictChange={shipping.handleDistrictChange}
                     onShippingMethodChange={shipping.setShippingMethod}
                     onUseDefaultChange={shipping.setUseDefaultShipping}
+                    productNames={productNames}
                     shippingMethod={shipping.shippingMethod}
                     shippingOptions={shippingOptions}
                     useDefaultShipping={shipping.useDefaultShipping}

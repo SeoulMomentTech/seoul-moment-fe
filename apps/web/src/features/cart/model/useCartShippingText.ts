@@ -2,10 +2,7 @@ import { useTranslations } from "next-intl";
 
 import { toNTCurrency } from "@shared/lib/utils";
 
-import {
-  SHIPPING_UNAVAILABLE_REASON_KEY,
-  useShippingPolicyQuery,
-} from "@entities/shipping";
+import { useShippingPolicyQuery } from "@entities/shipping";
 
 import type { CartShipping } from "../lib/cartShipping";
 
@@ -46,7 +43,7 @@ export const useCartShippingText = (shipping: CartShipping) => {
     /** 보낼 수 없는 이유. 금액 칸에 넣기엔 길어 따로 한 줄로 그린다. 문장 사이 개행이 들어 있다 */
     reasonText:
       shipping.status === "unavailable"
-        ? t(SHIPPING_UNAVAILABLE_REASON_KEY[shipping.reason])
+        ? t(shipping.message.key, shipping.message.values)
         : null,
   };
 };

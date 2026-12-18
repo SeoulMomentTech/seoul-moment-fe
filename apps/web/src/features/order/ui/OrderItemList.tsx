@@ -4,18 +4,28 @@ import { useTranslations } from "next-intl";
 
 import { cn } from "@shared/lib/style";
 import { toNTCurrency } from "@shared/lib/utils";
-import type {
-  UserOrderPreviewBrandGroup,
-  UserOrderPreviewItem,
-} from "@shared/services/userOrder";
 import { BaseImage } from "@shared/ui/base-image";
 
 import { Link } from "@/i18n/navigation";
 
 import { isCartItemUnavailable } from "@entities/cart";
 
-function OrderLine({ item }: { item: UserOrderPreviewItem }) {
+import type { OrderLineGroup, OrderLineItem } from "../model/orderDetail";
+
+function OrderLine({ item }: { item: OrderLineItem }) {
   const t = useTranslations();
+  // 주문 뒤 줄어든 수량. 주문서 라인에는 없어 아무것도 그리지 않는다
+  const settled = [
+    item.canceledQuantity
+      ? t("order_item_canceled", { count: item.canceledQuantity })
+      : null,
+    item.returnedQuantity
+      ? t("order_item_returned", { count: item.returnedQuantity })
+      : null,
+    item.requestedQuantity
+      ? t("order_item_requested", { count: item.requestedQuantity })
+      : null,
+  ].filter(Boolean);
 
   return (
     <div
@@ -53,6 +63,11 @@ function OrderLine({ item }: { item: UserOrderPreviewItem }) {
         <p className="text-body-5 text-neutral mt-1.5 tabular-nums">
           {t("quantity")} {item.quantity}
         </p>
+        {settled.length > 0 && (
+          <p className="text-body-5 mt-1 tabular-nums text-[#b5541a]">
+            {settled.join(" · ")}
+          </p>
+        )}
         {/* 장바구니에서는 고를 수 없는 라인이지만 URL 로 들어올 수 있다. 조용히 빼지 않고 알린다. */}
         {isCartItemUnavailable(item) && (
           <p className="text-body-5 mt-1.5 font-semibold text-black/70">
@@ -69,7 +84,7 @@ function OrderLine({ item }: { item: UserOrderPreviewItem }) {
 }
 
 interface OrderItemListProps {
-  groups: ReadonlyArray<UserOrderPreviewBrandGroup>;
+  groups: ReadonlyArray<OrderLineGroup>;
   /** 박스 단위 새 요금인지. 출고처가 다르면 배송비가 따로 붙어 "한 번만 청구" 안내를 숨긴다 */
   isBoxFee?: boolean;
 }

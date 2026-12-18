@@ -42,6 +42,9 @@ const item = (orderItemId: number, extra: object = {}) => ({
   quantity: 2,
   totalPrice: 2560,
   dispatch: null,
+  canceledQuantity: 0,
+  returnedQuantity: 0,
+  confirmedQuantity: 0,
   ...extra,
 });
 
@@ -59,11 +62,17 @@ const order = (id: number, extra: object = {}) => ({
   itemCount: 1,
   items: [item(901)],
   cancellationRequested: false,
+  parcels: [],
   ...extra,
 });
 
 // 새 키는 로케일 동기화 전이라 여기서 채운다
-const messages = { ...ko, amount_per_item: "{amount} / 개" };
+const messages = {
+  ...ko,
+  amount_per_item: "{amount} / 개",
+  order_item_count: "{count}개",
+  order_item_canceled: "취소 {count}개",
+};
 
 const page = (list: object[], total: number) => ({
   result: true,
@@ -259,5 +268,47 @@ describe("OrderList", () => {
     expect(getUserOrderList).toHaveBeenLastCalledWith(
       expect.objectContaining({ status: "CANCELED", page: 1 }),
     );
+  });
+
+  it("박스에 나뉜 상품은 상품 옆에 박스마다 상태를 붙이고, 취소 수량은 따로 적는다", async () => {
+    getUserOrderList.mockResolvedValue(
+      page(
+        [
+          order(1, {
+            items: [
+              item(901, { quantity: 3, canceledQuantity: 1 }),
+              item(902, { productName: "캔버스 토트백", quantity: 1 }),
+            ],
+            parcels: [
+              {
+                parcelId: 1,
+                boxNo: 1,
+                status: "READY_FOR_PICKUP",
+                statusLabel: "픽업 대기 중",
+                items: [
+                  { orderItemId: 901, quantity: 1 },
+                  { orderItemId: 902, quantity: 1 },
+                ],
+              },
+              {
+                parcelId: 2,
+                boxNo: 2,
+                status: "DELIVERED",
+                statusLabel: "수령 완료",
+                items: [{ orderItemId: 901, quantity: 1 }],
+              },
+            ],
+          }),
+        ],
+        1,
+      ),
+    );
+
+    render(<OrderList />, { wrapper });
+
+    expect(
+      await screen.findByText("1개 픽업 대기 중 · 1개 수령 완료 · 취소 1개"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("픽업 대기 중")).toBeInTheDocument();
   });
 });

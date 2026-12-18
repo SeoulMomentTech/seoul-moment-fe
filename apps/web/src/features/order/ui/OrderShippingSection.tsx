@@ -62,6 +62,8 @@ interface OrderShippingSectionProps {
   cvs: ReturnType<typeof useOrderShipping>["cvs"];
   /** 받는 방법별 박스 수·배송비. 새 요금이 꺼져 있으면 빈 배열이고 비교 목록을 숨긴다 */
   shippingOptions: ReadonlyArray<UserOrderShippingOptionQuote>;
+  /** 상품 아이템 id → 상품명. 배송 방법을 막은 상품을 알릴 때 쓴다 */
+  productNames: ReadonlyMap<number, string>;
   isRecalculating: boolean;
 }
 
@@ -83,6 +85,7 @@ export function OrderShippingSection({
   onShippingMethodChange,
   cvs,
   shippingOptions,
+  productNames,
   isRecalculating,
 }: OrderShippingSectionProps) {
   const t = useTranslations();
@@ -114,6 +117,7 @@ export function OrderShippingSection({
         isHomeEstimated={!values.city || !values.district}
         isRecalculating={isRecalculating}
         options={shippingOptions}
+        productNames={productNames}
       />
       <OrderShippingMethodTabs
         isMethodBlocked={(method) =>

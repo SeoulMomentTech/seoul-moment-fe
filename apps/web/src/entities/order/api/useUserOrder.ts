@@ -11,11 +11,16 @@ import {
   createUserOrder,
   getUserOrderDetail,
   getUserOrderList,
-  postUserOrderCancelRequest,
+  postUserOrderCancel,
+  postUserOrderCancelPreview,
   postUserOrderPayment,
+  postUserOrderReturn,
   type CreateUserOrderReq,
   type GetUserOrderDetailRes,
   type GetUserOrderListRes,
+  type PostUserOrderCancelPreviewRes,
+  type PostUserOrderCancelReq,
+  type PostUserOrderReturnReq,
   type UserOrderListStatusFilter,
 } from "@shared/services/userOrder";
 
@@ -181,26 +186,85 @@ export function useUserOrderPaymentMutation({
   });
 }
 
-export interface UserOrderCancelRequestVariables {
-  orderId: number;
-  /** 취소 사유 (선택, 500자) */
-  reason?: string;
+export type UserOrderCancelVariables = Omit<
+  PostUserOrderCancelReq,
+  "languageCode"
+>;
+
+export type UserOrderReturnVariables = Omit<
+  PostUserOrderReturnReq,
+  "languageCode"
+>;
+
+/**
+ * @description 취소 환불 금액 미리보기. DB 를 바꾸지 않는 POST 라 쿼리로 둔다 — 고른 상품·수량이
+ * 키라서 바뀔 때마다 다시 묻고, 응답 전에는 신청 버튼을 막는다. 고른 상품이 없으면 부르지 않는다.
+ */
+export function useUserOrderCancelPreviewQuery(
+  orderId: number,
+  items: ReadonlyArray<{ orderItemId: number; quantity: number }>,
+  { enabled }: { enabled?: boolean } = {},
+) {
+  const id = useUserAuthStore((state) => state.id);
+  const languageCode = useLanguage();
+
+  return useAppQuery<
+    Awaited<ReturnType<typeof postUserOrderCancelPreview>>,
+    HTTPError,
+    PostUserOrderCancelPreviewRes
+  >({
+    queryKey: orderQueryKeys.cancelPreview(id, orderId, items, languageCode),
+    queryFn: () =>
+      postUserOrderCancelPreview({ orderId, items: [...items], languageCode }),
+    select: (res) => res.data,
+    enabled: enabled !== false && items.length > 0 && !!id,
+    // 금액은 주문 상태에 따라 바뀐다. 창을 다시 열면 새로 묻는다
+    staleTime: 0,
+    gcTime: 0,
+    retry: false,
+  });
 }
 
 /**
- * @description 취소·계약해제 신청. 응답은 204 뿐이라, 자동 환불이 시작됐는지는 주문 상세를
- * 다시 불러 refund 로 본다 — 그래서 주문 상세·목록 캐시를 함께 무효화한다.
- * 409(결제 완료 주문이 아님)는 화면이 문구를 정하도록 토스트를 기본으로 끈다.
+ * @description 상품 단위 취소 신청. 409(수량·금액이 바뀜)는 화면이 풀어야 해서 토스트를 기본으로
+ * 끈다. 성공하면 주문 상세·목록을 다시 부른다.
  */
-export function useUserOrderCancelRequestMutation({
+export function useUserOrderCancelMutation({
   toastOnError = false,
 }: UserOrderMutationArgs = {}) {
   const queryClient = useQueryClient();
   const languageCode = useLanguage();
 
-  return useAppMutation<void, HTTPError, UserOrderCancelRequestVariables>({
-    mutationFn: ({ orderId, reason }) =>
-      postUserOrderCancelRequest({ orderId, reason, languageCode }),
+  return useAppMutation<
+    Awaited<ReturnType<typeof postUserOrderCancel>>,
+    HTTPError,
+    UserOrderCancelVariables
+  >({
+    mutationFn: (variables) =>
+      postUserOrderCancel({ ...variables, languageCode }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: ORDER_QUERY_KEY }),
+    toastOnError,
+    logOnError: !toastOnError,
+  });
+}
+
+/**
+ * @description 반품 신청. 미리보기·금액이 없다. 성공하면 주문 상세·목록을 다시 부른다.
+ */
+export function useUserOrderReturnMutation({
+  toastOnError = false,
+}: UserOrderMutationArgs = {}) {
+  const queryClient = useQueryClient();
+  const languageCode = useLanguage();
+
+  return useAppMutation<
+    Awaited<ReturnType<typeof postUserOrderReturn>>,
+    HTTPError,
+    UserOrderReturnVariables
+  >({
+    mutationFn: (variables) =>
+      postUserOrderReturn({ ...variables, languageCode }),
     onSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ORDER_QUERY_KEY }),
     toastOnError,

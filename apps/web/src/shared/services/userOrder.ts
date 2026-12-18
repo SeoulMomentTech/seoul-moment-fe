@@ -80,6 +80,8 @@ export interface UserOrderShippingOptionQuote {
   /** 이 방법을 고를 수 있는지 */
   isAvailable: boolean;
   unavailableReason: ShippingUnavailableReason | null;
+  /** 이 방법을 막은 상품 (productItemId). 없으면 빈 배열 */
+  blockedProductItemIds: number[];
   /** 박스 수. 고를 수 없으면 0 */
   boxCount: number;
   /** 대만 국내 배송비 NT$ (박스 합계). 고를 수 없으면 0 */
@@ -334,6 +336,142 @@ export interface UserOrderItem {
   totalPrice: number;
   /** 주문 시점의 배송 구분·예상 출고일. 출고처 입력 전 주문이면 null */
   dispatch: DispatchInfo | null;
+  /** 취소가 확정된 수량. quantity 는 주문한 수량 그대로다 */
+  canceledQuantity: number;
+  /** 반품이 승인된 수량 */
+  returnedQuantity: number;
+  /** 자동 구매확정된 수량 */
+  confirmedQuantity: number;
+}
+
+/** 취소 처리 방법. INSTANT_CANCEL 바로 취소 / CANCEL_REVIEW 확인 뒤 취소 / WITHDRAWAL 배송 시작 뒤 철회 */
+export type UserOrderCancelKind =
+  | "INSTANT_CANCEL"
+  | "CANCEL_REVIEW"
+  | "WITHDRAWAL";
+
+/** 반품 처리 방법. RETURN 기한 안 / PRODUCT_ISSUE 기한(수령 다음 날부터 7일)이 지나 상품 문제만 */
+export type UserOrderReturnKind = "RETURN" | "PRODUCT_ISSUE";
+
+export type UserOrderRequestKind = UserOrderCancelKind | UserOrderReturnKind;
+
+/** 주문 상세의 상품 줄. 목록 줄에 지금 신청할 수 있는 수량이 더 온다 */
+export interface UserOrderDetailItem extends UserOrderItem {
+  /** 처리를 기다리는 취소·반품 접수 수량 */
+  requestedQuantity: number;
+  /** 지금 취소를 신청할 수 있는 수량. 0 이면 취소할 수 없다 */
+  cancelableQuantity: number;
+  /** cancelableQuantity 를 모두 취소할 때의 처리 방법. 확정 문구는 cancel/preview 로 정한다 */
+  cancelKind?: UserOrderRequestKind | null;
+  /** 지금 반품을 신청할 수 있는 수량 (수령한 만큼). 0 이면 반품할 수 없다 */
+  returnableQuantity: number;
+  returnKind?: UserOrderReturnKind | null;
+}
+
+/** 박스 배송 상태. 화면에는 서버가 번역한 statusLabel 을 그대로 쓴다 */
+export type UserOrderParcelStatus =
+  | "PREPARING"
+  | "KR_PREPARING"
+  | "KR_SHIPPED"
+  | "INTERNATIONAL_TRANSIT"
+  | "CUSTOMS_CLEARANCE"
+  | "TW_WAREHOUSE_RECEIVED"
+  | "INSPECTING"
+  | "SHIPPED"
+  | "IN_TRANSIT"
+  | "OUT_FOR_DELIVERY"
+  | "READY_FOR_PICKUP"
+  | "DELIVERED"
+  | "PICKUP_EXPIRED"
+  | "POST_OFFICE_HOLD"
+  | "DELIVERY_FAILED"
+  | "DELIVERY_REFUSED"
+  | "RETURN_IN_TRANSIT"
+  | "RETURNED_TO_HUB"
+  | "RETURN_READY_FOR_PICKUP"
+  | "RETURN_COMPLETED"
+  | "SHIPMENT_DELAYED"
+  | "DELIVERY_DELAYED"
+  | "STORE_RESELECTION"
+  | "PACKAGE_OVERSIZED"
+  | "PACKAGE_LOST"
+  | "PACKAGE_DAMAGED"
+  | "DELIVERY_EXCEPTION"
+  | "LOGISTICS_CREATE_FAILED";
+
+/** 박스 하나. 한 상품이 여러 박스에 나뉠 수 있다 */
+export interface UserOrderParcel {
+  parcelId: number;
+  /** 주문 안에서의 박스 순서 (1부터) */
+  boxNo: number;
+  status: UserOrderParcelStatus;
+  /** 박스 배송 상태 문구 (Accept-language 로 번역) */
+  statusLabel: string;
+  /** 대만 국내운송사 */
+  carrier?: string | null;
+  /** 대만 국내운송장 번호 */
+  trackingNo?: string | null;
+  /** 운송사에 넘긴 시각 */
+  handedOverAt?: string | null;
+  /** 실제 수령 시각. 수령 완료인데 null 이면 수령일을 아직 확인하지 못한 박스다 */
+  deliveredAt?: string | null;
+  /**
+   * 자동 구매확정 시각이자 기한 안 반품 마감 (수령 다음 날부터 7일이 지난 대만 0시).
+   * 수령일을 모르거나 확정이 보류된 박스, 취소됐거나 취소 중인 주문이면 null
+   */
+  confirmsAt?: string | null;
+  items: { orderItemId: number; quantity: number }[];
+}
+
+export type UserOrderCancelReason =
+  | "CHANGE_OF_MIND"
+  | "CHANGE_OPTION"
+  | "CHANGE_ADDRESS"
+  | "CHANGE_PAYMENT"
+  | "DELIVERY_DELAY"
+  | "OTHER";
+
+export type UserOrderReturnReason =
+  | "CHANGE_OF_MIND"
+  | "DEFECTIVE"
+  | "WRONG_ITEM"
+  | "DAMAGED"
+  | "MISSING"
+  | "NOT_AS_DESCRIBED"
+  | "OTHER";
+
+/** 환불 금액 내역 NT$ */
+export interface UserOrderRefundBreakdown {
+  productAmount: number;
+  koreaShippingFee: number;
+  domesticShippingFee: number;
+  totalAmount: number;
+}
+
+/** 상품 단위 취소(CN)·반품(RF) 접수 */
+export interface UserOrderRequest {
+  requestId: number;
+  /** 접수번호. 취소는 CN, 반품은 RF 로 시작한다 */
+  requestNumber: string;
+  type: "CANCEL" | "RETURN";
+  kind: UserOrderRequestKind;
+  /** REQUESTED 확인 중 / APPROVED 승인 (환불 진행은 refundStatus) / CLOSED 환불 없이 종료 */
+  status: "REQUESTED" | "APPROVED" | "CLOSED";
+  requestedAt: string;
+  /** 승인·종료 시각 */
+  handledAt?: string | null;
+  /** REQUESTED 면 접수 때 안내한 예상액, APPROVED 면 확정액. 정해지지 않았거나 CLOSED 면 null */
+  refund?: UserOrderRefundBreakdown | null;
+  /** 이 접수로 시작된 환불의 상태. 승인 전이거나 돌려줄 금액이 0이면 null */
+  refundStatus?: UserOrderRefundStatus | null;
+  items: {
+    orderItemId: number;
+    quantity: number;
+    reason?: UserOrderCancelReason | UserOrderReturnReason | null;
+    reasonDetail?: string | null;
+    /** 반품 기한이 지난 뒤 접수한 상품인지 */
+    isOverdue: boolean;
+  }[];
 }
 
 /**
@@ -419,7 +557,16 @@ export interface GetUserOrderDetailRes {
   payment?: UserOrderPayment | null;
   /** 전자발표. 결제가 확정되면 서버가 발행해 invoiceNo 가 채워진다 */
   invoice?: UserOrderInvoiceInfo | null;
-  items: UserOrderItem[];
+  items: UserOrderDetailItem[];
+  /** 상품 단위 취소·반품 접수 (최신순) */
+  requests: UserOrderRequest[];
+  /** 박스를 나누지 않은 주문의 자동 구매확정 시각. 박스가 있으면 null 이고 parcels[].confirmsAt 을 본다 */
+  confirmsAt?: string | null;
+  /**
+   * 박스별 배송 상태. 박스를 나누기 전이면 빈 배열이고 그때는 deliveryStage 를 보여 준다.
+   * 박스가 있으면 deliveryStage 는 가장 뒤처진 박스나 아직 담지 않은 상품을 따른다
+   */
+  parcels: UserOrderParcel[];
   shipping: UserOrderShippingInfo;
   /** 실제 수령·배송 완료 시각. 배송 완료 전이면 null */
   deliveredAt?: string | null;
@@ -518,6 +665,8 @@ export interface UserOrderListItem {
   items: UserOrderItem[];
   /** 취소·계약해제가 접수된 주문인지. 배송 진행바에 섞지 않고 배지로 보여준다 */
   cancellationRequested: boolean;
+  /** 박스별 배송 상태. 상품 줄에는 orderItemId 가 같은 박스의 statusLabel 을 보여 준다. 나누기 전이면 빈 배열 */
+  parcels: UserOrderParcel[];
 }
 
 export interface GetUserOrderListRes {
@@ -589,25 +738,101 @@ export const postUserOrderPayment = ({
     })
     .json<CommonRes<PostUserOrderPaymentRes>>();
 
-export interface PostUserOrderCancelRequestReq extends PublicLanguageCode {
+/** 환불 금액 미리보기·신청에 쓰는 상품 한 줄 */
+export interface UserOrderCancelItemReq {
+  orderItemId: number;
+  quantity: number;
+  /** 상품마다 하나, 고르지 않아도 된다 */
+  reason?: UserOrderCancelReason | null;
+  /** 상세 사유 (500자). reason 이 OTHER 일 때만 저장된다 */
+  reasonDetail?: string | null;
+}
+
+export interface PostUserOrderCancelPreviewReq extends PublicLanguageCode {
   orderId: number;
-  /** 취소·계약해제 사유 (선택, 500자). 없어도 접수된다 */
-  reason?: string;
+  items: Pick<UserOrderCancelItemReq, "orderItemId" | "quantity">[];
+}
+
+export interface PostUserOrderCancelPreviewRes {
+  kind: UserOrderCancelKind;
+  /** INSTANT_CANCEL 이면 확정, CANCEL_REVIEW 면 예상 금액. WITHDRAWAL 이면 관리자가 정하므로 null */
+  refund?: UserOrderRefundBreakdown | null;
 }
 
 /**
- * @description 취소·계약해제 신청 (통지 접수). 결제 완료(PAID) 주문이면 발주·배송·수령과 무관하게
- * 접수되고 한국 발주를 막는다. 결제 후 24시간 안 · 발주 전이면 자동 환불도 시작하지만 응답은
- * 그대로 204 라 주문 상세를 다시 불러 refund 를 본다. 이미 접수된 주문에 다시 보내도 204.
- * 409 는 결제 완료 주문이 아님(결제 전·입금 대기·취소·실패).
+ * @description 취소 환불 금액 미리보기. DB 를 바꾸지 않는다. 고른 상품·수량이 바뀔 때마다 다시
+ * 부른다. 배송비는 줄어든 만큼만 돌려주고 늘어도 더 받지 않는다. 409 는 취소할 수 있는 수량 초과
+ * (data.items 에 상품별 availableQuantity)
  */
-export const postUserOrderCancelRequest = async ({
+export const postUserOrderCancelPreview = ({
   orderId,
-  reason,
+  items,
   languageCode,
-}: PostUserOrderCancelRequestReq) => {
-  await api.post(`user/order/${orderId}/cancel-request`, {
-    headers: acceptLanguageHeaders(languageCode),
-    json: reason ? { reason } : {},
-  });
-};
+}: PostUserOrderCancelPreviewReq) =>
+  api
+    .post(`user/order/${orderId}/cancel/preview`, {
+      headers: acceptLanguageHeaders(languageCode),
+      json: { items },
+    })
+    .json<CommonRes<PostUserOrderCancelPreviewRes>>();
+
+export interface PostUserOrderCancelReq extends PublicLanguageCode {
+  orderId: number;
+  /** 신청 창을 열 때 한 번 만든 UUID. 같은 값으로 다시 보내면 처음 접수를 돌려준다 */
+  requestKey: string;
+  /** 고객에게 보여 준 미리보기의 refund.totalAmount. refund 가 null 이었으면 null */
+  expectedRefundAmount: number | null;
+  items: UserOrderCancelItemReq[];
+}
+
+/**
+ * @description 상품 단위 취소 신청. 한 번에 고른 상품은 접수번호 하나로 묶이고 가장 까다로운 처리
+ * 방법을 따른다. 409 는 수량 초과(data.items) · 안내한 환불액과 다름(data.preview 에 새 미리보기) ·
+ * 결제 완료 주문이 아님. 환불이 FAILED 여도 취소는 확정이다
+ */
+export const postUserOrderCancel = ({
+  orderId,
+  requestKey,
+  expectedRefundAmount,
+  items,
+  languageCode,
+}: PostUserOrderCancelReq) =>
+  api
+    .post(`user/order/${orderId}/cancel`, {
+      headers: acceptLanguageHeaders(languageCode),
+      json: { requestKey, expectedRefundAmount, items },
+    })
+    .json<CommonRes<UserOrderRequest>>();
+
+export interface UserOrderReturnItemReq {
+  orderItemId: number;
+  quantity: number;
+  /** 기한이 지난 상품(returnKind=PRODUCT_ISSUE)은 CHANGE_OF_MIND 로 접수할 수 없다 */
+  reason?: UserOrderReturnReason | null;
+  /** 상세 사유 (500자). reason 이 OTHER 일 때만 저장된다 */
+  reasonDetail?: string | null;
+}
+
+export interface PostUserOrderReturnReq extends PublicLanguageCode {
+  orderId: number;
+  /** 신청 창을 열 때 한 번 만든 UUID */
+  requestKey: string;
+  items: UserOrderReturnItemReq[];
+}
+
+/**
+ * @description 반품 신청. 수령한 상품만 된다. 미리보기도 금액도 없고 환불액은 관리자가 확인한 뒤
+ * 정한다. 409 는 수량 초과(data.items) · 기한 지난 단순 변심(data.orderItemIds) · 결제 완료 주문이 아님
+ */
+export const postUserOrderReturn = ({
+  orderId,
+  requestKey,
+  items,
+  languageCode,
+}: PostUserOrderReturnReq) =>
+  api
+    .post(`user/order/${orderId}/return`, {
+      headers: acceptLanguageHeaders(languageCode),
+      json: { requestKey, items },
+    })
+    .json<CommonRes<UserOrderRequest>>();

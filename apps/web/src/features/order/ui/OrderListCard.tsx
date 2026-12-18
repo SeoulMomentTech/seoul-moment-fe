@@ -7,6 +7,7 @@ import { toNTCurrency } from "@shared/lib/utils";
 import type {
   UserOrderItem,
   UserOrderListItem,
+  UserOrderParcel,
 } from "@shared/services/userOrder";
 import { BaseImage } from "@shared/ui/base-image";
 
@@ -19,13 +20,42 @@ import { OrderDeliveryProgress } from "./OrderDeliveryProgress";
 import { showsCancelRequestedBadge } from "../model/orderCancel";
 import { ORDER_STATUS_TONE } from "../model/orderDetail";
 import { showsDeliveryProgress } from "../model/orderList";
+import { getItemParcelStatuses } from "../model/orderRequest";
 
 /**
  * 주문 상품 한 줄. 이름·가격·이미지 모두 주문 시점 스냅샷이라 상품 API 로 다시 조회하지 않는다.
  * 카드 전체가 상세로 가는 링크라 줄 안에는 상품 링크를 두지 않는다.
  */
-function OrderListItemRow({ item }: { item: UserOrderItem }) {
+function OrderListItemRow({
+  item,
+  parcels,
+}: {
+  item: UserOrderItem;
+  parcels: ReadonlyArray<UserOrderParcel>;
+}) {
   const t = useTranslations();
+  // 상품마다 다른 박스에 실릴 수 있어 상태를 상품 옆에 둔다. 여러 박스면 박스마다 수량을 붙인다
+  const statuses = getItemParcelStatuses(item.orderItemId, parcels);
+  const statusText =
+    statuses.length === 1
+      ? statuses[0].statusLabel
+      : statuses
+          .map(
+            ({ quantity, statusLabel }) =>
+              `${t("order_item_count", { count: quantity })} ${statusLabel}`,
+          )
+          .join(" · ");
+  const status = [
+    statusText,
+    item.canceledQuantity
+      ? t("order_item_canceled", { count: item.canceledQuantity })
+      : "",
+    item.returnedQuantity
+      ? t("order_item_returned", { count: item.returnedQuantity })
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <li className="flex items-start gap-4">
@@ -56,6 +86,7 @@ function OrderListItemRow({ item }: { item: UserOrderItem }) {
         {item.dispatch?.label && (
           <p className="text-body-4 text-neutral">{item.dispatch.label}</p>
         )}
+        {status && <p className="text-body-4 font-semibold">{status}</p>}
         <p className="text-body-3 tabular-nums">
           {t("amount_per_item", {
             amount: toNTCurrency(item.unitDiscountPrice),
@@ -113,7 +144,11 @@ export function OrderListCard({ order }: { order: UserOrderListItem }) {
 
         <ul className="grid gap-4">
           {order.items.map((item) => (
-            <OrderListItemRow item={item} key={item.orderItemId} />
+            <OrderListItemRow
+              item={item}
+              key={item.orderItemId}
+              parcels={order.parcels}
+            />
           ))}
         </ul>
       </Link>
