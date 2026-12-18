@@ -21,7 +21,11 @@ import {
 import { Link } from "@/i18n/navigation";
 
 import { useUserOrderDetailQuery } from "@entities/order";
-import { formatTaipeiDateTime, PaymentDepositInfo } from "@entities/payment";
+import {
+  formatTaipeiDate,
+  formatTaipeiDateTime,
+  PaymentDepositInfo,
+} from "@entities/payment";
 import { Button, Skeleton } from "@seoul-moment/ui";
 
 import { OrderAmountRows } from "./OrderAmountRows";
@@ -29,6 +33,7 @@ import { OrderCancelRequestedBadge } from "./OrderCancelRequestedBadge";
 import { OrderCancelSection } from "./OrderCancelSection";
 import { OrderDeliveryProgress } from "./OrderDeliveryProgress";
 import { OrderItemList } from "./OrderItemList";
+import { OrderParcelList } from "./OrderParcelList";
 import { OrderSection } from "./OrderSection";
 import { showsCancelRequestedBadge } from "../model/orderCancel";
 import {
@@ -130,12 +135,23 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
         </div>
       </header>
 
+      {/* 박스가 있으면 진행바는 전체 요약이고, 박스마다 상태는 아래 배송 영역에 있다 */}
       {showsDeliveryProgress(order.status) && (
         <OrderDeliveryProgress
           className="pb-4"
           label={order.deliveryStageLabel}
           step={order.deliveryStep}
         />
+      )}
+      {/* 박스를 안 나눈 주문의 반품 마감. 취소됐거나 취소 중이면 null 이라 숨는다 */}
+      {order.parcels.length === 0 && order.confirmsAt && (
+        <div className="pb-4">
+          <StatusNotice>
+            {t("order_return_until", {
+              date: formatTaipeiDate(order.confirmsAt, { endOfDay: true }),
+            })}
+          </StatusNotice>
+        </div>
       )}
 
       {canRepay(order.status) && (
@@ -155,6 +171,8 @@ export function OrderDetail({ orderId }: OrderDetailProps) {
           </Button>
         </div>
       )}
+
+      <OrderParcelList order={order} />
 
       <OrderSection badge={String(order.items.length)} title={t("order_items")}>
         <OrderItemList

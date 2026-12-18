@@ -26,6 +26,9 @@ const item = (
   quantity: 2,
   totalPrice: 1800,
   dispatch: null,
+  canceledQuantity: 0,
+  returnedQuantity: 0,
+  confirmedQuantity: 0,
 });
 
 describe("orderDetail", () => {

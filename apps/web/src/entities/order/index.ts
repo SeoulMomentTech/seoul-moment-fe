@@ -1,12 +1,15 @@
 export { useOrderPreviewQuery } from "./api/useOrderPreviewQuery";
 export {
   useCreateUserOrderMutation,
-  useUserOrderCancelRequestMutation,
+  useUserOrderCancelMutation,
+  useUserOrderCancelPreviewQuery,
   useUserOrderDetailQuery,
   useUserOrderListInfiniteQuery,
   useUserOrderPaymentMutation,
+  useUserOrderReturnMutation,
   type CreateUserOrderVariables,
-  type UserOrderCancelRequestVariables,
+  type UserOrderCancelVariables,
+  type UserOrderReturnVariables,
 } from "./api/useUserOrder";
 export { ORDER_QUERY_KEY, orderQueryKeys } from "./api/queryKey";
 export {

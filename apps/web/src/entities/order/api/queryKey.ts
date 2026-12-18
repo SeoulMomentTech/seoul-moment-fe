@@ -52,6 +52,22 @@ export const orderQueryKeys = {
   list: (userId: number, params: OrderListKeyInput) =>
     [...ORDER_QUERY_KEY, "list", userId, params] as const,
 
+  /** 취소 환불 미리보기. 고른 상품·수량이 키라 바뀔 때마다 다시 묻는다 */
+  cancelPreview: (
+    userId: number,
+    orderId: number,
+    items: ReadonlyArray<{ orderItemId: number; quantity: number }>,
+    languageCode: LanguageType,
+  ) =>
+    [
+      ...ORDER_QUERY_KEY,
+      "cancelPreview",
+      userId,
+      orderId,
+      items,
+      languageCode,
+    ] as const,
+
   detail: (
     userId: number,
     orderId: number | null,

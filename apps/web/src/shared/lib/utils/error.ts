@@ -16,6 +16,20 @@ export interface ApiErrorData {
   shippingUnavailableReason?: ShippingUnavailableReason;
   /** 409 — 배송할 수 없는 원인이 된 상품 아이템 */
   productItemIds?: number[];
+  /** 409 — 취소·반품할 수 있는 수량보다 많이 고른 상품 (상품별 지금 가능한 수량) */
+  items?: { orderItemId: number; availableQuantity: number }[];
+  /** 409 — 안내한 환불액이 지금 계산과 달라 새로 계산한 취소 미리보기 */
+  preview?: {
+    kind: "INSTANT_CANCEL" | "CANCEL_REVIEW" | "WITHDRAWAL";
+    refund?: {
+      productAmount: number;
+      koreaShippingFee: number;
+      domesticShippingFee: number;
+      totalAmount: number;
+    } | null;
+  };
+  /** 409 — 반품 기한이 지났는데 단순 변심으로 고른 상품 */
+  orderItemIds?: number[];
 }
 
 export interface ApiErrorBody {
