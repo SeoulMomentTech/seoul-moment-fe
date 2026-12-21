@@ -46,14 +46,51 @@ describe("showsCancelSection", () => {
 });
 
 describe("isPartialRefund", () => {
-  it("결제 금액보다 적으면 부분 환불이다", () => {
+  it("완료된 누적 환불액이 결제 금액보다 적으면 부분 환불이다", () => {
     expect(
-      isPartialRefund({ refund: refund("COMPLETED", 500), totalAmount: 1000 }),
+      isPartialRefund({
+        refund: refund("COMPLETED", 500),
+        refundedAmount: 500,
+        totalAmount: 1000,
+      }),
     ).toBe(true);
     expect(
-      isPartialRefund({ refund: refund("COMPLETED", 1000), totalAmount: 1000 }),
+      isPartialRefund({
+        refund: refund("COMPLETED", 1000),
+        refundedAmount: 1000,
+        totalAmount: 1000,
+      }),
     ).toBe(false);
-    expect(isPartialRefund({ refund: null, totalAmount: 1000 })).toBe(false);
+    expect(
+      isPartialRefund({ refund: null, refundedAmount: 0, totalAmount: 1000 }),
+    ).toBe(false);
+  });
+
+  it("부분 환불 뒤 잔액까지 환불되면 전액 환불이다", () => {
+    expect(
+      isPartialRefund({
+        refund: refund("COMPLETED", 400),
+        refundedAmount: 1000,
+        totalAmount: 1000,
+      }),
+    ).toBe(false);
+  });
+
+  it("진행 중인 마지막 환불은 완료 합계에 더해서 본다", () => {
+    expect(
+      isPartialRefund({
+        refund: refund("REQUESTED", 400),
+        refundedAmount: 600,
+        totalAmount: 1000,
+      }),
+    ).toBe(false);
+    expect(
+      isPartialRefund({
+        refund: refund("REQUESTED", 200),
+        refundedAmount: 600,
+        totalAmount: 1000,
+      }),
+    ).toBe(true);
   });
 });
 

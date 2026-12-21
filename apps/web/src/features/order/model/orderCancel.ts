@@ -28,10 +28,28 @@ export const showsCancelSection = ({
 }: CancelState): boolean =>
   Boolean(cancellationRequestedAt) || Boolean(refund) || refundedAmount > 0;
 
-/** 결제 금액보다 적게 돌려준 환불 */
-export const isPartialRefund = (
-  order: Pick<GetUserOrderDetailRes, "refund" | "totalAmount">,
-): boolean => !!order.refund && order.refund.amount < order.totalAmount;
+/**
+ * 결제 금액보다 적게 돌려준 환불. 마지막 환불 한 건이 아니라 누적액으로 본다 — 부분 환불 뒤
+ * 남은 상품까지 취소하면 마지막 환불은 잔액뿐이라 결제 금액보다 작지만 전액 환불이다.
+ * `refundedAmount` 는 완료된 합계라, 진행 중인 마지막 환불은 더해서 본다
+ */
+export const isPartialRefund = ({
+  refund,
+  refundedAmount,
+  totalAmount,
+}: Pick<
+  GetUserOrderDetailRes,
+  "refund" | "refundedAmount" | "totalAmount"
+>): boolean => {
+  if (!refund) return false;
+
+  const refunded =
+    refund.status === "COMPLETED"
+      ? refundedAmount
+      : refundedAmount + refund.amount;
+
+  return refunded < totalAmount;
+};
 
 /**
  * 영역 아래 안내 한 줄. 지연이면 고객센터 확인, 완료면 카드사 반영 시간,
