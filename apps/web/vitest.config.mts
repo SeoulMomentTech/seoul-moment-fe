@@ -11,7 +11,5 @@ export default defineConfig({
     setupFiles: './vitest.setup.ts',
     include: ['**/*.test.{ts,tsx}', '**/*.spec.{ts,tsx}'],
     exclude: ['node_modules', '.next', 'e2e', 'dist'],
-    // next-intl/middleware 가 확장자 없이 `next/server` 를 import 해 Node ESM 에서 풀리지 않는다
-    server: { deps: { inline: ['next-intl'] } },
   },
 });
